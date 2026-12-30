@@ -298,6 +298,25 @@ button:active{transform:scale(.96)}
 .drawer h2{font-size:24px;font-weight:800}.drawer h4{margin:18px 0 8px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
 .drawer .memberrow{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #232329}
 .drawer input{width:100%;background:#101014;border:1px solid var(--line2);border-radius:10px;padding:11px 13px;color:var(--text)}
+
+/* rail polish + no-github-row layout */
+#rail{width:54px;padding:12px 0;gap:7px}
+#rail button{width:42px;height:42px;border-radius:13px;color:#8e8e99;transition:all .18s ease;position:relative}
+#rail button svg{width:20px;height:20px;display:block}
+#rail button:hover{color:#f5f5f7;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.04));border-color:rgba(255,255,255,.14);transform:translateY(-1px);box-shadow:0 6px 18px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)}
+#rail button:active{transform:scale(.96)}
+#rail button.on{color:#fff;background:linear-gradient(180deg,rgba(255,138,42,.22),rgba(255,255,255,.06));border-color:rgba(255,166,88,.45);box-shadow:0 0 0 1px rgba(255,166,88,.18),0 8px 22px rgba(255,120,20,.16),inset 0 1px 0 rgba(255,255,255,.18)}
+#rail button.on::before{content:'';position:absolute;left:-7px;top:50%;transform:translateY(-50%);width:3px;height:20px;border-radius:3px;background:linear-gradient(180deg,#ffb25e,#ff7a1a);box-shadow:0 0 12px rgba(255,138,42,.8)}
+#rail [data-tip]::after{content:attr(data-tip);position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%) translateX(-4px);white-space:nowrap;padding:6px 10px;border-radius:9px;font-size:12px;font-weight:600;color:#f2f2f5;background:rgba(28,28,34,.92);border:1px solid rgba(255,255,255,.13);box-shadow:0 10px 28px rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:all .16s ease;z-index:60;backdrop-filter:blur(10px)}
+#rail [data-tip]:hover::after{opacity:1;transform:translateY(-50%) translateX(0)}
+#rail>div[data-tip]{position:relative}
+.rows{gap:0}
+.leadrow .card{height:158px}
+.factoryrow .card,.newfactory{min-height:196px}
+.band{min-height:210px}
+.rows{justify-content:center;flex:1}
+.mapfoot{margin-top:10px}
+@media(max-height:900px){.leadrow .card{height:148px}.factoryrow .card,.newfactory{min-height:182px}.band{min-height:168px}}
 </style>
 </head>
 <body>
@@ -351,10 +370,19 @@ function headerHtml(){
   </header>`;
 }
 function railHtml(){
-  const items=[['▣','map'],['◎','outer-loop'],['✦','slop-patrol'],['▦','build-loop'],['✓','proof-lab'],['☾','night-shift'],['⬡','agents']];
-  return `<nav id="rail">${items.map(([icon,v])=>`<button title="${v==='agents'?(lang==='zh'?'组织图 · Agent 配置':'Org chart · Agent config'):v}" class="${(state.view==='map'&&v==='map')||state.factory===v||(state.view==='agents'&&v==='agents')?'on':''}" data-action="nav" data-arg="${v}">${icon}</button>`).join('')}
-  <button style="margin-top:auto" data-action="openBudget">⚙</button>
-  <div data-action="openProfile" style="cursor:pointer">${avatarHtml(state.profile,38)}</div></nav>`;
+  const ic=(d)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const items=[
+    [ic('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M4 12h16M12 4v16"/>'),'map',lang==='zh'?'Factory map 总览':'Factory map'],
+    [ic('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>'),'outer-loop','Outer loop'],
+    [ic('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>'),'slop-patrol','Slop patrol'],
+    [ic('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9.3 4v16M14.7 4v16"/>'),'build-loop','Build loop'],
+    [ic('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),'proof-lab','Proof lab'],
+    [ic('<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/>'),'night-shift','Night shift'],
+    [ic('<path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z"/><circle cx="12" cy="12" r="2.6"/>'),'agents',lang==='zh'?'组织图 · Agent 配置':'Org chart · Agent config']];
+  const gear=ic('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/>');
+  return `<nav id="rail">${items.map(([icon,v,label])=>`<button aria-label="${label}" data-tip="${label}" class="${(state.view==='map'&&v==='map')||state.factory===v||(state.view==='agents'&&v==='agents')?'on':''}" data-action="nav" data-arg="${v}">${icon}</button>`).join('')}
+  <button style="margin-top:auto" aria-label="${lang==='zh'?'预算':'Budget'}" data-tip="${lang==='zh'?'预算':'Budget'}" data-action="openBudget">${gear}</button>
+  <div data-action="openProfile" style="cursor:pointer" data-tip="${lang==='zh'?'人物卡':'Profile'}">${avatarHtml(state.profile,38)}</div></nav>`;
 }
 function wiresHtml(dots){
   const pos=[10,30,50,70,90];
@@ -393,7 +421,7 @@ function mapHtml(){
     const map={'converted':lang==='zh'?'条反馈已转工单':'reports converted','rules':lang==='zh'?'条规则生效':'lint rules live','merged':lang==='zh'?'张工单已合并':'merged','proofs passed':lang==='zh'?'份证明通过':'proofs passed'};
     return map[f.outputLabel]||f.outputLabel;};
   const factories4=o.factories.slice(0,4);
-  return `<div class="statsline"><b>${L.factoryMap}</b><span>5 ${L.leadBots} · ${totalAgents} ${L.agents} · 4 ${L.factories} · 5 ${L.repos}</span>
+  return `<div class="statsline"><b>${L.factoryMap}</b><span>5 ${L.leadBots} · ${totalAgents} ${L.agents} · 4 ${L.factories}</span>
     ${o.needsYou?`<button class="white small" style="margin-left:auto" data-action="approveAll">${L.approveAll}</button>`:''}
     <span class="pill ${o.needsYou?'wait':'ok'}" ${o.needsYou?'style="margin-left:0"':''}>${o.needsYou?'● '+L.waitYes(o.needsYou):L.allApproved}</span></div>
   <section class="band">
@@ -432,13 +460,6 @@ function mapHtml(){
       <div class="outputline"><b>${f.output}</b> ${esc(outputText(f))}</div>
     </div>`).join('')}
     <div class="newfactory" data-action="openNewFactory"><div class="plusbox">+</div><b>${L.newFactory}</b><span>${lang==='zh'?'它该做什么？':'What should it do?'}</span></div></div>
-    ${shortWires()}
-    <div class="row reporow">${o.repos.map(r=>`<a class="card click" href="${r.url}" target="_blank" rel="noreferrer">
-      <div class="cardhead"><span class="tile brown" style="font-size:21px">◉</span>
-      <div style="min-width:0"><h3>${esc(r.name)}</h3><div class="sub">GitHub · ★ —</div></div></div>
-      <div class="divider"></div>
-      <div class="actionrow"><span class="green" style="font-size:11px">●</span><span>${esc(lang==='zh'?r.dutyZh:r.dutyEn)}</span></div>
-    </a>`).join('')}</div>
   </section>
   <div class="mapfoot"><span>${lang==='zh'?'没证明，不许合并 · 同一个错误，只许犯一次':'No proof, no merge · Same mistake only once'}</span><span>${lang==='zh'?'回滚不算修好的 bug':'Reverts do not count bugs fixed later'}</span></div>`;
 }

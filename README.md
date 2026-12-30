@@ -10,6 +10,7 @@
 灵感来自土豆姐（poteto）的软件工厂配置（noodle / pstack / how / verification-skill + Playwright +
 bombadil / brainmaxxing）。本项目为独立实现，只借鉴方法论，不复制上述项目代码；
 正式集成前须逐项核对各项目 license（见 `docs/design.md` §11）。
+完整规格见 [docs/spec.md](docs/spec.md)，迭代先对规格再动手。
 
 ## 五条流水线（各管一件事，不是五份看板）
 
@@ -69,6 +70,7 @@ src/services/                   工单/拆活/验证/记忆/预算/模型层
 src/routes/router.js            REST API + 静态页
 public/index.html               单屏 Factory map 控制台（中英 i18n）
 docs/design.md                  详细设计文档
+docs/spec.md                    完整规格书（16 章：产品/组织/流水线/门禁/数据/API/界面/沙箱/夜班/预算/安全/工程/路线图/验收）
 test/                           13 个测试：门禁/拆活/验证/记忆/预算 + 五工厂/沙箱/HTTP
 ```
 

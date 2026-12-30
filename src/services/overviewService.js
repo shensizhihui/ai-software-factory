@@ -11,15 +11,15 @@ const REPOS = [
   { name: 'poteto/how', url: 'https://github.com/poteto/how', dutyZh: '改代码前先讲清', dutyEn: 'Explain code before edits' },
   { name: 'poteto/brainmaxxing', url: 'https://github.com/poteto/brainmaxxing', dutyZh: '教训沉淀得住', dutyEn: 'Lessons that stick' },
   { name: 'cursor/plugins', url: 'https://github.com/cursor/plugins/tree/main/pstack', dutyZh: 'pstack 全部技能', dutyEn: 'pstack, all her skills' },
-  { name: 'poteto/verification-skill-example', url: 'https://github.com/poteto/verification-skill-example', dutyZh: '整个应用的功能地图', dutyEn: 'A map of the whole app' },
+  { name: 'verification-skill', url: 'https://github.com/poteto/verification-skill-example', dutyZh: '整个应用的功能地图', dutyEn: 'A map of the whole app' },
   { name: 'poteto/noodle', url: 'https://github.com/poteto/noodle', dutyZh: '终端里编排 Agent', dutyEn: 'Agents from a terminal' },
 ];
 
 function monthKey(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; }
 
 class OverviewService {
-  constructor({ store, feedback, patrol, proof, night, budget }) {
-    Object.assign(this, { store, feedback, patrol, proof, night, budget });
+  constructor({ store, feedback, patrol, proof, night, budget, agents }) {
+    Object.assign(this, { store, feedback, patrol, proof, night, budget, agents });
   }
   overview() {
     const db = this.store.db;
@@ -41,16 +41,27 @@ class OverviewService {
     const thisMonth = months[4].merged;
     const lastMonth = months[3].merged;
     const proof = this.proof.stats();
+    const leadName = (factory, fallback) => {
+      const lead = this.agents && this.agents.leads().find((a) => a.factory === factory);
+      return lead ? lead.name : fallback;
+    };
     const factories = [
-      { id: 'outer-loop', name: 'Outer loop', lead: 'Daifuku', working: this.feedback.summary().inbox, needYou: 0, output: this.feedback.summary().converted, outputLabel: 'converted' },
-      { id: 'slop-patrol', name: 'Slop patrol', lead: 'Crumb', working: this.patrol.summary().activeRules, needYou: 0, output: this.patrol.summary().totalRules, outputLabel: 'rules' },
-      { id: 'build-loop', name: 'Build loop', lead: 'Matcha', working, needYou: needsYou, output: tickets.filter((t) => t.status === 'merged').length, outputLabel: 'merged' },
-      { id: 'proof-lab', name: 'Proof lab', lead: 'Gyoza', working: proof.provingTickets, needYou: needsYou, output: proof.passed, outputLabel: 'proofs passed' },
-      { id: 'night-shift', name: 'Night shift', lead: 'Katsu', working: this.night.summary().queued, needYou: 0, output: db.nightReports.length, outputLabel: 'morning reports', enabled: this.night.settings().enabled },
+      { id: 'outer-loop', name: 'Outer loop', lead: leadName('outer-loop', 'Daifuku'), working: this.feedback.summary().inbox, needYou: 0, output: this.feedback.summary().converted, outputLabel: 'converted' },
+      { id: 'slop-patrol', name: 'Slop patrol', lead: leadName('slop-patrol', 'Crumb'), working: this.patrol.summary().activeRules, needYou: 0, output: this.patrol.summary().totalRules, outputLabel: 'rules' },
+      { id: 'build-loop', name: 'Build loop', lead: leadName('build-loop', 'Matcha'), working, needYou: needsYou, output: tickets.filter((t) => t.status === 'merged').length, outputLabel: 'merged' },
+      { id: 'proof-lab', name: 'Proof lab', lead: leadName('proof-lab', 'Gyoza'), working: proof.provingTickets, needYou: needsYou, output: proof.passed, outputLabel: 'proofs passed' },
+      { id: 'night-shift', name: 'Night shift', lead: leadName('night-shift', 'Katsu'), working: this.night.summary().queued, needYou: 0, output: db.nightReports.length, outputLabel: 'morning reports', enabled: this.night.settings().enabled },
     ];
     return {
       needsYou, working,
-      leadBots: LEAD_BOTS, repos: REPOS, factories,
+      leadBots: this.agents ? this.agents.leads().map((a) => ({
+        id: a.id, name: a.name, color: a.color, factory: a.factory, enabled: a.enabled, model: a.model,
+        roleZh: a.roleZh, roleEn: a.roleEn, dutyZh: a.roleZh, dutyEn: a.roleEn,
+        capabilities: a.capabilities, playbooks: a.playbooks, sandboxMode: a.sandboxMode,
+        effectiveTools: a.runtimePlan.effectiveTools, conditionalTools: a.runtimePlan.conditionalTools,
+        runtimeWarnings: a.runtimePlan.warnings,
+      })) : LEAD_BOTS,
+      repos: REPOS, factories,
       dataBand: {
         mergedThisMonth: thisMonth,
         ratioVsLastMonth: lastMonth ? thisMonth / lastMonth : null,

@@ -18,8 +18,8 @@ input,textarea,select{font:inherit;color:var(--text);background:#101114;border:1
 input:focus,textarea:focus{outline:none;border-color:rgba(255,122,26,.7);box-shadow:0 0 0 3px rgba(255,122,26,.14)}
 a{color:inherit;text-decoration:none}
 .muted{color:var(--muted)}.dim{color:var(--dim)}.orange{color:var(--orange)}.green{color:var(--green)}.amber{color:var(--amber)}
-#app{position:relative;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:12px 18px 10px;gap:8px}
-header{display:flex;align-items:center;gap:14px;flex:none;padding:2px 2px 4px}
+#app{position:relative;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:12px 18px 10px;gap:8px;width:100%;max-width:1720px;margin:0 auto;overflow:hidden}
+header{display:flex;align-items:center;gap:14px;flex:none;padding:2px 2px 4px;min-width:0}header>div{min-width:0}h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.subtitle{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.search{flex:none}.brand,.lang,header>button{flex:none}
 .dots{display:flex;gap:7px}.dots i{width:12px;height:12px;border-radius:50%}
 .avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;overflow:hidden;flex:none;border:2px solid rgba(255,255,255,.14);cursor:pointer;background:#333}
 .avatar img{width:100%;height:100%;object-fit:cover}
@@ -36,37 +36,37 @@ h1{font-size:22px;font-weight:800;letter-spacing:-.02em}.subtitle{color:var(--di
 #rail button{width:38px;height:38px;padding:0;display:grid;place-items:center;background:transparent;border:1px solid transparent;color:var(--muted);font-size:17px;position:relative;border-radius:11px}
 #rail button:hover{color:var(--text);background:rgba(255,255,255,.05)}
 #rail button.on{background:#22232a;color:var(--text);border-color:var(--line)}
-#view{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:10px}
-.statsline{display:flex;align-items:center;gap:12px;flex:none;color:var(--muted)}
+#view{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.statsline{display:flex;align-items:center;gap:12px;flex:none;color:var(--muted);min-width:0}.statsline span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pill{flex:none;white-space:nowrap}
 .statsline b{color:var(--text);font-size:17px;font-weight:800}
 .pill{margin-left:auto;border-radius:10px;padding:7px 16px;font-weight:700;border:1px solid}
 .pill.ok{color:#7ee2a3;border-color:rgba(74,222,128,.35);background:rgba(20,83,45,.35)}
 .pill.wait{color:#fcd9a0;border-color:rgba(245,176,76,.4);background:rgba(113,63,18,.35)}
-.band{flex:none;height:clamp(118px,16vh,150px);display:grid;grid-template-columns:1.55fr 1fr 1.25fr;gap:28px;align-items:center;padding:12px 6px 10px;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:24px 24px;border-bottom:1px solid rgba(255,255,255,.05)}
+.band{flex:none;height:152px;display:grid;grid-template-columns:1.55fr 1fr 1.25fr;gap:28px;align-items:center;padding:12px 6px 10px;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:24px 24px;border-bottom:1px solid rgba(255,255,255,.05)}
 .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.metric .num{font-size:clamp(38px,5.2vh,52px);font-weight:800;line-height:1;letter-spacing:-.03em}
+.metric .num{font-size:50px;font-weight:800;line-height:1;letter-spacing:-.03em}
 .metric .num.orange{color:var(--orange)}
 .metric .lab{color:var(--muted);font-size:13px;margin-top:7px}
 .person{display:flex;gap:16px;align-items:center;background:linear-gradient(180deg,#1e1f24,#17181c);border:1px solid var(--line2);border-radius:18px;padding:16px 20px;cursor:pointer;box-shadow:0 18px 40px rgba(0,0,0,.5);transition:transform .15s,border-color .15s}
 .person:hover{transform:translateY(-2px);border-color:rgba(255,160,77,.45)}
-.person .avatar{width:64px;height:64px;font-size:22px}
+.person .avatar{width:64px;height:64px;font-size:20px}
 .person h2{font-size:25px;font-weight:800;letter-spacing:-.02em}.person .tag{color:var(--muted);font-size:14px}
-.chart{display:flex;align-items:flex-end;gap:14px;height:100%;max-height:130px;padding-top:2px}
+.chart{display:flex;align-items:flex-end;gap:12px;height:100%;max-height:160px;padding-top:2px}
 .bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:5px;justify-content:flex-end;height:100%}
 .bar .v{font-size:12px;font-weight:700}.bar .m{color:var(--dim);font-size:12px}
 .bar i{display:block;width:100%;border-radius:8px;background:linear-gradient(180deg,#7c4a2a,#5f3a20);min-height:5px}
 .bar:last-child i{background:linear-gradient(180deg,#ff9a3d,#ff7a1a)}
-.rows{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px}
-.rowwrap{flex:1;min-height:0;display:flex;flex-direction:column;gap:6px}
-.rowlabel{display:flex;align-items:baseline;gap:10px}.rowlabel b{font-size:15px;font-weight:800}.rowlabel span{color:var(--dim);font-size:12px}.rowlabel em{margin-left:auto;color:var(--dim);font-size:12px;font-style:normal}
+.rows{flex:none;display:flex;flex-direction:column;justify-content:flex-start;gap:6px}
+.rowwrap{flex:none;display:flex;flex-direction:column;gap:7px}
+.rowlabel{display:flex;align-items:baseline;gap:10px;min-width:0}.rowlabel em{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}.rowlabel b{font-size:15px;font-weight:800}.rowlabel span{color:var(--dim);font-size:12px}.rowlabel em{margin-left:auto;color:var(--dim);font-size:12px;font-style:normal}
 .connector{flex:none;height:14px;display:grid;place-items:center}.connector i{width:1px;height:100%;background:linear-gradient(180deg,transparent,#4a3a28);position:relative}.connector i::after{content:'';position:absolute;bottom:-1px;left:-2.5px;width:6px;height:6px;border-radius:50%;background:var(--orange);box-shadow:0 0 8px var(--orange)}
 .drop{width:30px;height:34px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;display:grid;place-items:center;flex:none;box-shadow:inset 0 2px 3px rgba(255,255,255,.5),0 4px 12px rgba(0,0,0,.4)}
 .roleline{font-size:12px;font-weight:600;margin:5px 0 0 40px}
 .carddesc{color:var(--muted);font-size:13px;margin-top:10px;line-height:1.5}
 .winwrap{display:flex;flex-direction:column;gap:6px;min-height:0}.wincap{display:flex;gap:7px;align-items:center;font-size:13px;padding:0 2px}.wincap span{color:var(--muted)}
 
-.row{flex:1;min-height:0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.row .card{height:100%;min-height:0;justify-content:space-between}
-.card{background:linear-gradient(180deg,#1a1b20,#141519);border:1px solid var(--line);border-radius:15px;padding:13px 15px;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.row .card{height:150px;justify-content:flex-start;min-width:0}.row.row-factories .card{height:148px}.row.row-repos .card{height:138px}.card>*{flex:none}.card{padding:12px 15px}.agents{margin:7px 0 6px}.agents i{width:13px;height:13px}.carddesc{margin-top:6px;font-size:12.5px}.roleline{margin-top:3px}.cardfoot{padding-top:7px}.drop{width:27px;height:30px}.card h3{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.agents span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.card{background:linear-gradient(180deg,#1c1d22,#141519);border:1px solid #2b2c34;border-radius:14px;padding:14px 16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 10px 26px rgba(0,0,0,.35);position:relative;overflow:hidden;display:flex;flex-direction:column}
 .card.click{cursor:pointer;transition:transform .16s,border-color .16s,box-shadow .16s}
 .card.click:hover{transform:translateY(-3px);border-color:var(--line2);box-shadow:0 18px 40px rgba(0,0,0,.5)}
 .card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent,transparent),transparent)}
@@ -92,7 +92,7 @@ h1{font-size:22px;font-weight:800;letter-spacing:-.02em}.subtitle{color:var(--di
 .side li{list-style:none;padding:4px 0;color:#e7e7ea;font-size:13px}
 .member{display:flex;gap:9px;align-items:center;padding:3px 0}
 .member b{font-size:13px;color:var(--text)}.member span{display:block;color:var(--muted);font-size:12px}
-.board{flex:1.55;display:grid;grid-template-columns:repeat(5,1fr);gap:11px;min-height:0}
+.board{flex:1.55;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;min-height:0}
 .col{background:#111214;border:1px solid var(--line);border-radius:15px;padding:12px;display:flex;flex-direction:column;gap:10px;min-height:0}
 .col.needs{background:linear-gradient(180deg,#2b1d0e,#1d1409);border-color:rgba(245,176,76,.4)}
 .col h3{font-size:14px;display:flex;justify-content:space-between;font-weight:750}.col.needs h3{color:var(--amber)}
@@ -109,7 +109,7 @@ h1{font-size:22px;font-weight:800;letter-spacing:-.02em}.subtitle{color:var(--di
 .empty{border:1.5px dashed var(--line);border-radius:13px;padding:14px;margin:auto 0;color:var(--dim);text-align:center;font-size:12px}
 .computers{flex:1;min-height:0;display:flex;flex-direction:column}
 .computers h4{margin-bottom:8px;font-size:15px}.computers h4 span{color:var(--muted);font-weight:400;font-size:13px}
-.windows{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.windows{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .win{flex:1;min-height:0;border-radius:17px;padding:3px;background:linear-gradient(165deg,#4a5fa5,#7c3aed 45%,#c2622d 90%);cursor:pointer;transition:transform .16s}
 .win:hover{transform:translateY(-3px)}
 .win .inner{display:flex;flex-direction:column;background:linear-gradient(180deg,#15161e,#0e0f16 62%,#24365e 88%,#6b4a35);border-radius:14px;padding:10px 13px;height:100%;overflow:hidden}
@@ -145,7 +145,7 @@ form.inline{display:flex;gap:9px}form.inline input{flex:1}
 ::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-thumb{background:#33343c;border-radius:8px}::-webkit-scrollbar-track{background:transparent}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-height:940px){
- .band{height:112px}.person{padding:10px 16px}.person .avatar{width:52px;height:52px}.person h2{font-size:21px}
+ .band{height:118px}.row .card{height:138px}.row.row-factories .card{height:134px}.row.row-repos .card{height:122px}.agents span{display:none}.person{padding:10px 16px}.person .avatar{width:52px;height:52px}.person h2{font-size:21px}
  .avatar{width:38px;height:38px}h1{font-size:19px}.card{padding:11px 13px}.bignum{font-size:22px}
  .agents{margin:6px 0 5px}.side{gap:9px}.member{padding:2px 0}
 }
@@ -158,6 +158,146 @@ form.inline{display:flex;gap:9px}form.inline input{flex:1}
  .grid2,.bigstats{grid-template-columns:1fr 1fr}h1{font-size:16px}.brand{display:none}
  #app{padding:10px}#rail{width:40px}
 }
+
+/* ===== Video Factory map replica — premium pass ===== */
+:root{--bg:#050506;--card:#161619;--line:#26262c;--line2:#33333b;--text:#fafafa;--muted:#a3a3ad;--dim:#73737e}
+body{background:radial-gradient(1100px 500px at 85% -20%,rgba(255,122,26,.07),transparent 55%),radial-gradient(800px 500px at -10% 115%,rgba(80,90,160,.08),transparent 55%),#050506}
+#app{max-width:1880px;padding:14px 20px 12px;gap:10px}
+header{gap:16px;padding:0 2px}
+header .avatar{width:54px;height:54px;border:1.5px solid rgba(255,255,255,.35);box-shadow:0 4px 18px rgba(0,0,0,.5)}
+h1{font-size:29px;font-weight:800;letter-spacing:-.025em}
+.subtitle{font-size:14px;color:#8b8b95;margin-top:1px}
+.search{width:380px}.search input{background:#17171a;border-color:#26262c;border-radius:12px;padding:11px 54px 11px 16px;font-size:15px}
+.search span{top:11px;right:14px}
+.brand{font-size:19px;font-weight:750}.brand i{width:32px;height:32px}
+#main{gap:12px}
+#rail{width:46px;padding:10px 0;gap:8px}
+#rail button{width:42px;height:42px;font-size:19px;border-radius:12px;color:#8b8b95}
+#rail button.on{background:#1f1f24;border-color:#2e2e36;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+#view{background:linear-gradient(180deg,#0d0d0f,#0a0a0c);border:1px solid #232329;border-radius:20px;padding:20px 24px 14px;gap:0;justify-content:flex-start;box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 30px 80px rgba(0,0,0,.55);background-image:radial-gradient(rgba(255,255,255,.045) 1px,transparent 1.2px),linear-gradient(180deg,#0d0d0f,#0a0a0c);background-size:26px 26px,100% 100%}
+.statsline{font-size:15px;color:#8b8b95;gap:8px}
+.statsline b{font-size:16px}
+.pill.wait{color:#f2b26b;border-color:rgba(245,176,76,.45);background:rgba(92,52,14,.42);border-radius:11px;padding:8px 18px;font-size:15px;font-weight:650}
+.pill.ok{border-radius:11px;padding:8px 18px;font-size:15px}
+.band{height:158px;grid-template-columns:1.5fr .92fr 1.18fr;gap:34px;padding:8px 2px 0;border-bottom:none;background-image:none}
+.metric .num{font-size:54px;font-weight:800}
+.metric .lab{font-size:14.5px;color:#9d9da7;margin-top:8px}
+.person{background:linear-gradient(180deg,#1d1d21,#17171b);border-color:#2c2c34;border-radius:18px;padding:18px 22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 22px 48px rgba(0,0,0,.55)}
+.person .avatar{width:82px;height:82px}
+.person h2{font-size:27px}
+.person .tag{font-size:15.5px;line-height:1.45;color:#a3a3ad}
+.chart{gap:14px;max-height:150px}
+.bar .v{font-size:13.5px}.bar .m{font-size:13.5px;color:#8b8b95}
+.bar i{border-radius:7px;background:linear-gradient(180deg,#8a5636,#6f4429)}
+.bar:last-child i{background:linear-gradient(180deg,#ff8b2d,#ff730f)}
+.wires{flex:none;height:30px;position:relative;margin:2px 0 0}
+.wires .hline{position:absolute;top:14px;left:10%;right:10%;height:1px;background:#2e2e36}
+.wires .stem{position:absolute;top:0;left:50%;width:1px;height:14px;background:#2e2e36}
+.wires .drop-line{position:absolute;top:14px;width:1px;height:16px;background:#2e2e36}
+.wires .dot{position:absolute;top:11px;width:7px;height:7px;border-radius:50%;transform:translateX(-50%);box-shadow:0 0 10px currentColor}
+.wires.short{height:20px}.wires.short .hline{display:none}.wires.short .drop-line{top:0;height:20px}
+.rows{gap:0;flex:1;min-height:0;display:flex;flex-direction:column}
+.row{gap:16px}
+.card{background:linear-gradient(180deg,#19191d,#141417);border:1px solid #27272f;border-radius:16px;padding:17px 19px;box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 14px 34px rgba(0,0,0,.42)}
+.card::before{display:none}
+.card.click:hover{transform:translateY(-2px);border-color:#3a3a44;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 22px 46px rgba(0,0,0,.55)}
+.tile{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:900;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -8px 14px rgba(0,0,0,.22),0 8px 18px rgba(0,0,0,.4);letter-spacing:1px}
+.tile.gray{background:linear-gradient(180deg,#2a2a31,#1f1f25);color:#d6d6dd;box-shadow:inset 0 1px 0 rgba(255,255,255,.09),0 8px 18px rgba(0,0,0,.35)}
+.tile.brown{background:linear-gradient(180deg,#4a3826,#37281a);color:#f3e2cf}
+.cardhead{display:flex;gap:14px;align-items:center;min-width:0}
+.cardhead h3{font-size:17.5px;font-weight:750;letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cardhead .sub{color:#9d9da7;font-size:14.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cardhead .arrow{margin-left:auto;color:#73737e;font-size:15px;align-self:flex-start}
+.minirow{display:flex;align-items:center;gap:6px;margin-top:15px;min-height:22px}
+.mini{width:21px;height:21px;border-radius:6px;display:grid;place-items:center;color:#fff;font-size:8px;font-weight:900;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.minirow .cnt{font-size:15px;color:#e4e4e9;margin-left:6px}
+.minirow .right{margin-left:auto;font-size:14px;display:flex;gap:12px}
+.divider{height:1px;background:#26262e;margin:13px 0 12px;flex:none}
+.actionrow{display:flex;align-items:center;gap:9px;color:#a3a3ad;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.actionrow .mini{width:19px;height:19px}
+.leadrow .card{height:146px}
+.factoryrow{flex:1;min-height:0}
+.factoryrow .card{height:100%;min-height:196px}
+.factoryrow .minirow{flex-wrap:wrap;row-gap:7px}
+.factoryrow .spacer{flex:1}
+.workline{font-size:15px;display:flex;gap:16px;align-items:center}
+.outputline{font-size:15px;color:#d8d8de;margin-top:9px}
+.outputline b{font-size:16.5px;color:#fff}
+.newfactory{border:1.5px dashed #3d3d47;border-radius:16px;background:rgba(255,255,255,.012);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:100%;min-height:196px}
+.newfactory .plusbox{width:56px;height:56px;border-radius:16px;background:#222229;display:grid;place-items:center;font-size:30px;color:#fafafa;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.newfactory b{font-size:18px;color:#fafafa;margin-top:6px}
+.newfactory span{color:#9d9da7;font-size:15px}
+.reporow .card{height:124px;background:linear-gradient(180deg,#1d1712,#171310);border-color:#2e2620}
+.reporow .cardhead h3{font-size:16.5px}
+.reporow .sub{color:#b8a894}
+.mapfoot{flex:none;display:flex;justify-content:space-between;gap:20px;color:#62626c;font-size:13.5px;padding-top:12px}
+@media(max-height:940px){
+ .band{height:126px}.metric .num{font-size:42px}.person .avatar{width:62px;height:62px}.person h2{font-size:22px}
+ .leadrow .card{height:126px}.factoryrow .card,.newfactory{min-height:168px}.reporow .card{height:108px}
+ .tile{width:40px;height:40px}.card{padding:14px 16px}.minirow{margin-top:11px}.divider{margin:10px 0 9px}
+ h1{font-size:24px}header .avatar{width:46px;height:46px}#view{padding:16px 20px 10px}
+}
+
+.leadrow .card{height:160px}
+.band{height:166px;align-items:center}
+.person{padding:15px 20px}.person .avatar{width:74px;height:74px}
+.metric .num{height:56px;display:flex;align-items:flex-end}
+.reporow .cardhead h3{font-size:15px;letter-spacing:-.02em}
+.reporow .tile{width:42px;height:42px}
+@media(max-height:940px){.leadrow .card{height:140px}.band{height:134px}.person .avatar{width:58px;height:58px}.metric .num{height:44px}}
+
+@media(max-height:940px){.person{padding:11px 16px;gap:7px}.person .avatar{width:52px;height:52px}.person .tag{font-size:14px}.band{height:140px}}
+@media(max-width:1500px){.reporow .cardhead h3{font-size:13.5px}.reporow .tile{width:38px;height:38px}}
+.factorygoal{color:#8b8b95;font-size:13.5px;margin-top:12px}
+.factoryrow .minirow{flex-wrap:nowrap;overflow:hidden}.factoryrow .mini{flex:none}
+.cfg{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px}
+.cfghead{display:flex;align-items:center;gap:12px;flex:none}.cfghead h2{font-size:20px;font-weight:800}
+.orgstrip{flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.orglead{background:linear-gradient(180deg,#1c1d22,#141519);border:1px solid #2b2c34;border-radius:14px;padding:11px 14px;cursor:pointer;transition:transform .15s,border-color .15s}
+.orglead:hover{transform:translateY(-2px);border-color:var(--line2)}
+.orglead.sel{border-color:rgba(255,160,77,.65);box-shadow:0 0 0 1px rgba(255,160,77,.35)}
+.orglead.off,.agentrow.off{opacity:.45}
+.cfgbody{flex:1;min-height:0;display:grid;grid-template-columns:340px minmax(0,1fr);gap:14px}
+.agentlist{overflow-y:auto;min-height:0;display:flex;flex-direction:column;gap:4px;padding-right:4px;scrollbar-width:thin}
+.agentlist h5{color:var(--dim);font-size:11px;text-transform:uppercase;letter-spacing:.09em;margin:12px 2px 5px}
+.agentlist h5:first-child{margin-top:0}
+.agentrow{display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid transparent;border-radius:12px;cursor:pointer;background:rgba(255,255,255,.02)}
+.agentrow:hover{background:rgba(255,255,255,.05)}
+.agentrow.sel{border-color:rgba(255,160,77,.55);background:rgba(255,122,26,.07)}
+.agentrow .grow{flex:1;min-width:0}.agentrow b{font-size:13.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agentrow .grow span{color:var(--muted);font-size:12px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.agentrow .icon{display:grid;place-items:center;color:#111}
+.leadb{font-size:10px;font-weight:800;color:#1d0e02;background:linear-gradient(180deg,#ffa04d,#ff7a1a);border-radius:6px;padding:2px 6px;flex:none}
+.agentedit{overflow-y:auto;overflow-x:hidden;min-height:0;background:linear-gradient(180deg,#1a1b20,#141519);border:1px solid #2b2c34;border-radius:16px;padding:20px 22px;scrollbar-width:thin}
+.agentedit h3{font-size:19px;font-weight:800}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.formgrid .full{grid-column:1/-1}
+.cfgsec{margin:18px 0 8px;padding-top:16px;border-top:1px solid #26272f}
+.cfgsec h4{font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:#c9c9d1;margin-bottom:4px}
+.cfgsec p{color:var(--muted);font-size:12.5px;line-height:1.55;margin-bottom:10px}
+.chipgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.chipgrid.small{grid-template-columns:repeat(3,minmax(0,1fr))}
+.chip{display:flex;gap:9px;align-items:flex-start;min-width:0;overflow:hidden;background:rgba(255,255,255,.025);border:1px solid #2b2c34;border-radius:12px;padding:10px 11px;cursor:pointer}
+.chip:has(input:checked){border-color:rgba(255,160,77,.65);background:rgba(255,122,26,.08)}
+.chip input{width:16px;height:16px;padding:0;margin-top:3px;accent-color:#ff7a1a;flex:none}
+.chip>span{min-width:0;flex:1}.chip b{font-size:13px;display:block;overflow-wrap:anywhere}.chip span{color:var(--muted);font-size:11.5px;line-height:1.45;display:block}
+.chip .status{display:inline-block}.status{font-size:10px;font-weight:800;border-radius:999px;padding:2px 7px;background:#2a2b33;color:#c9c9d1;white-space:nowrap}
+.status.local-logic{background:rgba(34,197,94,.16);color:#4ade80}.status.simulated,.status.configured-only{background:rgba(245,158,11,.16);color:#fbbf24}.status.not-connected{background:rgba(248,113,113,.16);color:#f87171}
+.plan{background:#101014;border:1px solid #2b2c34;border-radius:14px;padding:14px 16px;font-size:12.5px;line-height:1.65}
+.plan b{color:#ffb26b}.plan .warn{color:#fbbf24}.plan .blocked{color:#f87171}
+.capline{color:#8b8b95;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:5px}
+.drawer .capline{white-space:normal;line-height:1.55}
+@media(max-width:900px){.cfgbody{grid-template-columns:1fr}.agentlist{max-height:34vh}.orgstrip{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}}
+[data-action]{cursor:pointer;-webkit-tap-highlight-color:transparent}
+[data-action]:active{transform:scale(.97);filter:brightness(1.25)}
+button:active{transform:scale(.96)}
+@media(max-width:900px){.row{grid-template-columns:repeat(5,minmax(0,1fr));overflow:hidden;gap:6px}.row .card{min-width:0;padding:8px}.row .card h3{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row .card p,.row .card .agents span{display:none}.band{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr)}}
+.drawerwrap{position:fixed;inset:0;background:rgba(4,4,6,.55);backdrop-filter:blur(6px);z-index:50}
+.drawer{position:absolute;top:0;right:0;height:100%;width:min(420px,94vw);background:linear-gradient(180deg,#1c1d22,#141418);border-left:1px solid var(--line2);padding:22px;overflow-y:auto;box-shadow:-30px 0 80px rgba(0,0,0,.6);animation:slideIn .22s cubic-bezier(.2,.9,.3,1)}
+@keyframes slideIn{from{transform:translateX(40px);opacity:0}}
+.drawer h2{font-size:24px;font-weight:800}.drawer h4{margin:18px 0 8px;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.drawer .memberrow{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #232329}
+.drawer input{width:100%;background:#101014;border:1px solid var(--line2);border-radius:10px;padding:11px 13px;color:var(--text)}
 </style>
 </head>
 <body>
@@ -172,7 +312,7 @@ en:{factoryMap:'Factory map',leadBots:'lead bots',agents:'agents',factories:'fac
 };
 let lang = localStorage.getItem('factory-lang') || 'zh';
 const t = () => I18N[lang];
-let state = { view:'map', factory:null, overview:null, board:null, feedback:null, patrol:null, rules:[], proof:null, night:null, sandbox:null, profile:null };
+let state = { view:'map', factory:null, agents:[], registry:null, agentSel:null, overview:null, board:null, feedback:null, patrol:null, rules:[], proof:null, night:null, sandbox:null, profile:null };
 const $ = (s, el=document) => el.querySelector(s);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function api(path, opts={}) {
@@ -184,10 +324,10 @@ async function api(path, opts={}) {
 function toast(msg){ const el=$('#toast'); el.innerHTML=`<div class="toast">${esc(msg)}</div>`; setTimeout(()=>el.innerHTML='',3200); }
 async function act(fn){ try{ await fn(); await load(); render(); }catch(e){ toast(e.message); } }
 async function load(){
-  const [overview, board, feedback, patrol, proof, night, sandbox] = await Promise.all([
+  const [overview, board, feedback, patrol, proof, night, sandbox, agents] = await Promise.all([
     api('/api/overview'), api('/api/board'), api('/api/feedback'), api('/api/patrol'),
-    api('/api/proof'), api('/api/night'), api('/api/sandbox/sessions')]);
-  Object.assign(state, { overview, board, feedback, patrol, proof, night, sandbox, profile: overview.profile });
+    api('/api/proof'), api('/api/night'), api('/api/sandbox/sessions'), api('/api/agents')]);
+  Object.assign(state, { overview, board, feedback, patrol, proof, night, sandbox, agents: agents.agents, registry: agents.registry, profile: overview.profile });
   state.rules = (await api('/api/memory-rules')).rules;
 }
 const COLORS=['#3b82f6','#f97316','#22c55e','#eab308','#a855f7','#06b6d4','#ec4899','#f43f5e'];
@@ -203,74 +343,121 @@ function headerHtml(){
   const p = state.profile;
   return `<header>
     <div class="dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
-    <div onclick="openProfile()">${avatarHtml(p)}</div>
-    <div><h1>${esc(p.displayName)} Software Factory</h1><div class="subtitle">@factory · ${esc(t().nothingWaits)}</div></div>
-    <div class="search"><input id="search" placeholder="⌕ ${t().search}" onkeydown="if(event.key==='Enter')doSearch(this.value)"><span>⌘K</span></div>
+    <div data-action="openProfile">${avatarHtml(p)}</div>
+    <div><h1>${esc(p.displayName)} Software Factory</h1><div class="subtitle">@factory</div></div>
+    <div class="search"><input id="search" placeholder="⌕ ${t().search}" data-search="1"><span>⌘K</span></div>
     <div class="brand"><i></i>AI Factory</div>
-    <div class="lang"><button class="${lang==='zh'?'on':''}" onclick="setLang('zh')">中</button><button class="${lang==='en'?'on':''}" onclick="setLang('en')">EN</button></div>
-    <button class="white" style="border-radius:999px;padding:9px 18px" onclick="openNewFactory()">+ ${t().newFactory}</button>
+    <div class="lang"><button class="${lang==='zh'?'on':''}" data-action="setLang" data-arg="zh">中</button><button class="${lang==='en'?'on':''}" data-action="setLang" data-arg="en">EN</button></div>
   </header>`;
 }
 function railHtml(){
-  const items=[['▦','map'],['◎','outer-loop'],['✦','slop-patrol'],['⬢','build-loop'],['✓','proof-lab'],['☾','night-shift']];
-  return `<nav id="rail">${items.map(([icon,v])=>`<button class="${(state.view==='map'&&v==='map')||state.factory===v?'on':''}" onclick="${v==='map'?'goMap()':`openFactory('${v}')`}">${icon}</button>`).join('')}
-  <button style="margin-top:auto" onclick="openBudget()">⚙</button></nav>`;
+  const items=[['▣','map'],['◎','outer-loop'],['✦','slop-patrol'],['▦','build-loop'],['✓','proof-lab'],['☾','night-shift'],['⬡','agents']];
+  return `<nav id="rail">${items.map(([icon,v])=>`<button title="${v==='agents'?(lang==='zh'?'组织图 · Agent 配置':'Org chart · Agent config'):v}" class="${(state.view==='map'&&v==='map')||state.factory===v||(state.view==='agents'&&v==='agents')?'on':''}" data-action="nav" data-arg="${v}">${icon}</button>`).join('')}
+  <button style="margin-top:auto" data-action="openBudget">⚙</button>
+  <div data-action="openProfile" style="cursor:pointer">${avatarHtml(state.profile,38)}</div></nav>`;
 }
+function wiresHtml(dots){
+  const pos=[10,30,50,70,90];
+  return `<div class="wires"><span class="stem"></span><span class="hline"></span>${pos.map((x,i)=>`<span class="drop-line" style="left:${x}%"></span><span class="dot" style="left:${x}%;color:${dots[i]};background:${dots[i]}"></span>`).join('')}</div>`;
+}
+function shortWires(){
+  const pos=[10,30,50,70,90];
+  return `<div class="wires short">${pos.map(x=>`<span class="drop-line" style="left:${x}%"></span>`).join('')}</div>`;
+}
+function miniIcons(n,offset){
+  const glyphs=['❚❚','▲','⬢','●','◆','✦'];
+  return Array.from({length:Math.max(1,n)},(_,i)=>`<span class="mini" style="background:linear-gradient(180deg,${COLORS[(i+offset)%COLORS.length]},${COLORS[(i+offset)%COLORS.length]}cc)">${glyphs[(i+offset)%glyphs.length]}</span>`).join('');
+}
+const FACTORY_IDS=['outer-loop','slop-patrol','build-loop','proof-lab','night-shift'];
+const FACTORY_NAMES={'outer-loop':'Outer loop','slop-patrol':'Slop patrol','build-loop':'Build loop','proof-lab':'Proof lab','night-shift':'Night shift'};
+function agentsOf(factory){ return state.agents.filter(a=>a.factory===factory&&a.enabled); }
+function leadOf(factory){ return state.agents.find(a=>a.isLead&&a.factory===factory); }
 function mapHtml(){
   const o=state.overview, L=t(), p=state.profile, band=o.dataBand;
   const maxBar=Math.max(1,...band.months.map(m=>m.merged));
-  return `<div class="statsline"><b>${L.factoryMap}</b><span>5 lead bots · ${o.working+o.needsYou+37} agents · 5 factories · 5 GitHub repos</span>
-    ${o.needsYou?`<button class="white small" onclick="approveAll()">${L.approveAll} (${o.needsYou})</button>`:''}
-    <span class="pill ${o.needsYou?'wait':'ok'}">${o.needsYou?L.waitYes(o.needsYou):L.allApproved}</span></div>
+  const memberCount=id=>agentsOf(id).length;
+  const totalAgents=o.leadBots.reduce((sum,b)=>sum+memberCount(b.factory),0);
+  const leadAction={
+    'outer-loop':lang==='zh'?`读反馈收件箱 · ${o.factories[0].working} 条待处理`:`Reading the feedback inbox · ${o.factories[0].working} open`,
+    'slop-patrol':lang==='zh'?`巡检存量 · ${o.factories[1].working} 条规则生效`:`Patrolling the stock · ${o.factories[1].working} rules live`,
+    'build-loop':lang==='zh'?'复述目标 · 拆活派活':'Restating the goal',
+    'proof-lab':lang==='zh'?'打开真实应用验证':'Opening the real app',
+    'night-shift':lang==='zh'?'检查夜班队列':'Checking the queue'};
+  const factoryAction={
+    'outer-loop':lang==='zh'?'把反馈分组排优先级':'Grouping complaints',
+    'slop-patrol':lang==='zh'?'拦截重复错误':'Blocking repeat mistakes',
+    'build-loop':lang==='zh'?'跑真实应用':'Running the app',
+    'proof-lab':lang==='zh'?'逐项验证证明':'Testing the proof',
+    'night-shift':lang==='zh'?'夜里排队干活':'Working the night queue'};
+  const outputText=f=>{
+    const map={'converted':lang==='zh'?'条反馈已转工单':'reports converted','rules':lang==='zh'?'条规则生效':'lint rules live','merged':lang==='zh'?'张工单已合并':'merged','proofs passed':lang==='zh'?'份证明通过':'proofs passed'};
+    return map[f.outputLabel]||f.outputLabel;};
+  const factories4=o.factories.slice(0,4);
+  return `<div class="statsline"><b>${L.factoryMap}</b><span>5 ${L.leadBots} · ${totalAgents} ${L.agents} · 4 ${L.factories} · 5 ${L.repos}</span>
+    ${o.needsYou?`<button class="white small" style="margin-left:auto" data-action="approveAll">${L.approveAll}</button>`:''}
+    <span class="pill ${o.needsYou?'wait':'ok'}" ${o.needsYou?'style="margin-left:0"':''}>${o.needsYou?'● '+L.waitYes(o.needsYou):L.allApproved}</span></div>
   <section class="band">
     <div class="metrics">
-      <div class="metric"><div class="num orange">${band.mergedThisMonth}</div><div class="lab">${L.mergedMonth}</div></div>
-      <div class="metric"><div class="num">${band.ratioVsLastMonth==null?'—':band.ratioVsLastMonth.toFixed(1)+'x'}</div><div class="lab">${L.vsLast}</div></div>
-      <div class="metric"><div class="num">${band.rejectRate==null?'—':'~'+(band.rejectRate*100).toFixed(1)+'%'}</div><div class="lab">${L.rejectRate}</div></div>
+      <div class="metric"><div class="num orange">${band.mergedThisMonth}</div><div class="lab">${lang==='zh'?'本月已合并工单':'Tickets merged this month'}</div></div>
+      <div class="metric"><div class="num">${band.ratioVsLastMonth==null?'<span style="font-size:44px;color:var(--muted)">—</span>':band.ratioVsLastMonth.toFixed(1)+'x'}</div><div class="lab">${lang==='zh'?'较上月倍数':'more than last month'}</div></div>
+      <div class="metric"><div class="num">${band.rejectRate==null?'<span style="font-size:44px;color:var(--muted)">—</span>':'~'+(band.rejectRate*100).toFixed(1)+'%'}</div><div class="lab">${lang==='zh'?'验证打回率':'rolled back'}</div></div>
     </div>
-    <div class="person" onclick="openProfile()" style="flex-direction:column;align-items:stretch;gap:8px">
-      <div style="display:flex;gap:16px;align-items:center">${avatarHtml(p,72)}
+    <div class="person" data-action="openProfile" style="flex-direction:column;align-items:stretch;gap:10px">
+      <div style="display:flex;gap:18px;align-items:center">${avatarHtml(p,82)}
       <div><h2>${esc(p.displayName)}</h2><div class="tag">${esc(lang==='zh'?p.taglineZh:p.taglineEn)}</div></div></div>
-      <div class="${o.needsYou?'amber':'green'}">${o.needsYou?L.waitYes(o.needsYou):L.everythingYes}</div>
+      <div class="${o.needsYou?'amber':'green'}" style="font-size:15.5px">● ${o.needsYou?(lang==='zh'?`点头通过 ${o.needsYou} 处变更？`:`Say yes to ${o.needsYou} changes?`):L.everythingYes}</div>
     </div>
-    <div class="chart">${band.months.map(m=>`<div class="bar"><span class="v">${m.merged}</span><i style="height:${Math.max(4,m.merged/maxBar*72)}px"></i><span class="m">${m.label}</span></div>`).join('')}</div>
+    <div class="chart">${band.months.map(m=>`<div class="bar"><span class="v">${m.merged}</span><i style="height:${Math.max(9,m.merged/maxBar*86)}px"></i><span class="m">${m.label}</span></div>`).join('')}</div>
   </section>
+  ${wiresHtml(o.leadBots.map(b=>b.color))}
   <section class="rows">
-    <div class="rowwrap"><div class="rowlabel"><b>Lead bots</b><span>${lang==='zh'?'领队与四岗':'Lead + four posts'}</span><em>${lang==='zh'?'一个机器人管一摊 · 出了事一眼知道是谁的锅':'One bot, one area — blame is traceable'}</em></div><div class="row">${o.leadBots.map((b,i)=>`<div class="card click" style="--accent:${b.color}" onclick="openLead(${i})">
-      <h3><span class="drop" style="background:radial-gradient(circle at 35% 28%,#ffffff88,transparent 42%),${b.color}"></span>${b.name}</h3>
-      <div class="roleline" style="color:${b.color}">${esc(lang==='zh'?b.dutyZh:b.dutyEn)} · ${esc(o.factories[i].name)}</div>
-      <div class="carddesc">${esc(L.factoryGoal[b.factory])}</div>
-      <div class="cardfoot" style="display:block"><div class="statusline"><b>${o.factories[i].output}</b> <span class="muted">tickets</span> <span class="green">● +${o.factories[i].working} ${L.working}</span></div>
-      <div class="action">${o.factories[i].working?esc(o.factories[i].name):(lang==='zh'?'暂无工单':'No tickets yet')}</div></div></div>`).join('')}</div></div>
-    <div class="connector"><i></i></div><div class="rowwrap"><div class="rowlabel"><b>Factories</b><span>${lang==='zh'?'五条流水线':'Five pipelines'}</span><em>${L.flow}</em></div><div class="row">${o.factories.map((f,i)=>`<div class="card click" style="--accent:${COLORS[i]}" onclick="openFactory('${f.id}')">
-      <h3><span style="color:${COLORS[i]};font-size:17px">${['◆','⬢','▣','▲','●'][i]}</span>${f.name}<span style="margin-left:auto" class="dim">›</span></h3>
-      <div class="muted" style="font-size:12px;margin-top:4px">${esc(L.factoryGoal[f.id])}</div>
-      <div style="display:flex;gap:4px;margin-top:10px">${COLORS.slice(0,5).map(c=>`<i style="width:13px;height:13px;border-radius:4px;background:${c};display:inline-block"></i>`).join('')}</div>
-      <div class="cardfoot" style="display:block"><div class="statusline">${f.id==='night-shift'&&!f.enabled?`<span class="dim">○ not running</span>`:`<span class="green">● ${f.working} ${L.working}</span>`}${f.needYou?` <span class="amber">· ${f.needYou} ${L.needYes}</span>`:''}</div>
-      <div class="action">${esc(f.lead)} ${L.runsIt} · ${f.output} ${esc(L.output[f.outputLabel.replace(/ /g,'').replace('proofspassed','proofsPassed').replace('morningreports','morningReports')]||f.outputLabel)}</div></div></div>`).join('')}</div></div>
-<div class="connector"><i></i></div><div class="rowwrap"><div class="rowlabel"><b>Open source</b><span>${lang==='zh'?'工厂的开源组件':'Factory components'}</span><em>${lang==='zh'?'土豆姐公开配置 · 点开 GitHub':'Public config · open GitHub'}</em></div><div class="row">${o.repos.map(r=>`<a class="card repo click" href="${r.url}" target="_blank" rel="noreferrer">
-      <h3><span class="icon" style="background:#8a5632;color:#fff">◆</span>${esc(r.name)}</h3>
-      <div class="duty" style="margin-left:0">GitHub</div><div class="action" style="white-space:normal">${esc(lang==='zh'?r.dutyZh:r.dutyEn)}</div>
-      <div class="cardfoot"><span class="muted" style="font-size:12px">github.com ↗</span></div></a>`).join('')}</div></div>
+    <div class="row leadrow">${o.leadBots.map((b,i)=>{const f=o.factories[i];return `<div class="card click" data-action="openLead" data-arg="${i}" ${b.enabled===false?'style="opacity:.45"':''}>
+      <div class="cardhead"><span class="tile" style="background:linear-gradient(160deg,${b.color},${b.color}b8);border-radius:${i===2?'38% 38% 42% 42%':i===3?'30%':'50% 50% 50% 50% / 62% 62% 38% 38%'}">❚❚</span>
+      <div style="min-width:0"><h3>${esc(b.name)}</h3><div class="sub">${esc(lang==='zh'?b.dutyZh:b.dutyEn)}${b.enabled===false?' · '+(lang==='zh'?'已停用':'disabled'):''}</div></div></div>
+      <div class="minirow">${miniIcons(2,i)}<span class="cnt">${memberCount(b.factory)} agents</span>
+        <span class="right"><span class="green">● ${f.working}</span>${f.needYou?`<span class="amber">● ${f.needYou}</span>`:''}</span></div>
+      <div class="divider"></div>
+      <div class="actionrow"><span class="mini" style="background:${b.color}">❚❚</span><span style="overflow:hidden;text-overflow:ellipsis">${esc(leadAction[b.factory])}</span></div>
+      <div class="capline" title="${esc((b.capabilities||[]).join(' + '))}">${esc((b.capabilities||[]).join(' + '))} · ${esc(b.sandboxMode||'')} · ${esc((b.effectiveTools||[]).join('/'))}</div>
+    </div>`;}).join('')}</div>
+    ${shortWires()}
+    <div class="row factoryrow">${factories4.map((f,i)=>`<div class="card click" data-action="openFactory" data-arg="${f.id}">
+      <div class="cardhead"><span class="tile gray">▦</span>
+      <div style="min-width:0"><h3>${f.name}</h3><div class="sub">Factory · ${memberCount(f.id)} agents</div></div><span class="arrow">↗</span></div>
+      <div class="minirow">${miniIcons(memberCount(f.id),i)}</div><div class="factorygoal">${esc(L.factoryGoal[f.id])}</div>
+      <div class="spacer"></div>
+      <div class="workline"><span class="green">● ${f.working} ${L.working}</span>${f.needYou?`<span class="amber">● ${f.needYou} ${L.needYes}</span>`:''}</div>
+      <div class="divider"></div>
+      <div class="actionrow"><span class="mini" style="background:${COLORS[i]}">❚❚</span><span>${esc(factoryAction[f.id])}</span></div>
+      <div class="outputline"><b>${f.output}</b> ${esc(outputText(f))}</div>
+    </div>`).join('')}
+    <div class="newfactory" data-action="openNewFactory"><div class="plusbox">+</div><b>${L.newFactory}</b><span>${lang==='zh'?'它该做什么？':'What should it do?'}</span></div></div>
+    ${shortWires()}
+    <div class="row reporow">${o.repos.map(r=>`<a class="card click" href="${r.url}" target="_blank" rel="noreferrer">
+      <div class="cardhead"><span class="tile brown" style="font-size:21px">◉</span>
+      <div style="min-width:0"><h3>${esc(r.name)}</h3><div class="sub">GitHub · ★ —</div></div></div>
+      <div class="divider"></div>
+      <div class="actionrow"><span class="green" style="font-size:11px">●</span><span>${esc(lang==='zh'?r.dutyZh:r.dutyEn)}</span></div>
+    </a>`).join('')}</div>
   </section>
-`;
+  <div class="mapfoot"><span>${lang==='zh'?'没证明，不许合并 · 同一个错误，只许犯一次':'No proof, no merge · Same mistake only once'}</span><span>${lang==='zh'?'回滚不算修好的 bug':'Reverts do not count bugs fixed later'}</span></div>`;
 }
 function sideHtml(factory){
   const L=t();
-  const members=L.members[factory]||[];
+  const members=agentsOf(factory);
   const needs=state.overview.needsYou;
   return `<aside class="side">
     <div><h4>${L.goal}</h4><div class="goal">${esc(L.factoryGoal[factory])}</div></div>
     <div><h4>${L.memory}</h4><ul>${state.rules.slice(0,5).map((r,i)=>`<li>✓ ${esc(r.title.slice(0,42))}${i===0?' <span class="green" style="font-size:11px">New</span>':''}</li>`).join('')||`<li class="dim">${L.empty}</li>`}</ul></div>
-    <div><h4>${L.workingHere}</h4>${members.map(([name,act],i)=>`<div class="member"><span class="icon" style="background:${COLORS[i%COLORS.length]};width:22px;height:22px;font-size:11px">${esc(name[0])}</span><div><b>${esc(name)}</b><span class="${name==='Gatekeeper'&&needs?'amber':''}">${name==='Gatekeeper'&&needs?L.waitYes(needs):esc(act)}</span></div></div>`).join('')}</div>
+    <div><h4>${L.workingHere}</h4>${members.map((a,i)=>`<div class="member"><span class="icon" style="background:${esc(a.color)};width:22px;height:22px;font-size:11px">${esc(a.name[0])}</span><div><b>${esc(a.name)}</b><span class="${a.id==='gatekeeper'&&needs?'amber':''}">${a.id==='gatekeeper'&&needs?L.waitYes(needs):esc(lang==='zh'?a.roleZh:a.roleEn)}</span></div></div>`).join('')}</div>
   </aside>`;
 }
 function detailShell(factory, body){
   const L=t(), f=state.overview.factories.find(x=>x.id===factory);
-  return `<div class="detailhead"><button onclick="goMap()">${L.back}</button>
-    <span class="icon" style="background:#22c55e">⬢</span><h2>${f.name}</h2><span class="muted">Factory · ${(t().members[factory]||[]).length} agents</span>
+  return `<div class="detailhead"><button data-action="goMap">${L.back}</button>
+    <span class="icon" style="background:#22c55e">⬢</span><h2>${f.name}</h2><span class="muted">Factory · ${agentsOf(factory).length} agents</span>
     <span style="margin-left:auto" class="muted">${esc(f.lead)} ${L.runsIt} · <span class="green">● ${f.working} ${L.working}</span>${f.needYou?` · <span class="amber">● ${f.needYou} ${L.needYes}</span>`:''}</span>
-    ${factory==='build-loop'?`<button onclick="const f=document.getElementById('ticketForm');f.style.display=f.style.display==='none'?'flex':'none'">${L.addTicket}</button><button class="white" onclick="approveAll()">${L.approveAll}</button>`:''}
+    ${factory==='build-loop'?`<button data-action="toggleTicketForm">${L.addTicket}</button><button class="white" data-action="approveAll">${L.approveAll}</button>`:''}
   </div><div class="detail">${sideHtml(factory)}${body}</div>`;
 }
 function ticketCard(tk){
@@ -279,15 +466,15 @@ function ticketCard(tk){
   const pct={planned:0,building:55,proving:80,needs_you:100,merged:100}[tk.status];
   const color=COLORS[Math.abs([...tk.id].reduce((s,c)=>s+c.charCodeAt(0),0))%COLORS.length];
   const ops=[];
-  if(tk.status==='planned')ops.push(`<button class="small" onclick="transition('${tk.id}','building')">${L.start}</button>`);
-  if(tk.status==='building')ops.push(`<button class="small" onclick="transition('${tk.id}','proving')">${L.submitProof}</button>`);
-  if(tk.status==='proving')ops.push(`<button class="small" onclick="transition('${tk.id}','needs_you')">${L.tryNeeds}</button>`,
-    `<button class="small" onclick="verify('${tk.id}','pass')">${L.verifyPass}</button>`,
-    `<button class="small" onclick="verify('${tk.id}','fail')">${L.verifyFail}</button>`);
-  if(tk.status==='needs_you')ops.push(`<button class="small primary" onclick="transition('${tk.id}','merged')">${L.merge}</button>`);
-  if(tk.status!=='merged')ops.push(`<button class="small" onclick="enqueueNight('${tk.id}')">☾</button>`);
-  ops.push(`<button class="small" onclick="delTicket('${tk.id}')">${L.del}</button>`);
-  return `<div class="tcard" draggable="true" ondragstart="event.dataTransfer.setData('text/plain','${tk.id}')">
+  if(tk.status==='planned')ops.push(`<button class="small" data-action="transition" data-arg="${tk.id}" data-arg2="building">${L.start}</button>`);
+  if(tk.status==='building')ops.push(`<button class="small" data-action="transition" data-arg="${tk.id}" data-arg2="proving">${L.submitProof}</button>`);
+  if(tk.status==='proving')ops.push(`<button class="small" data-action="transition" data-arg="${tk.id}" data-arg2="needs_you">${L.tryNeeds}</button>`,
+    `<button class="small" data-action="verify" data-arg="${tk.id}" data-arg2="pass">${L.verifyPass}</button>`,
+    `<button class="small" data-action="verify" data-arg="${tk.id}" data-arg2="fail">${L.verifyFail}</button>`);
+  if(tk.status==='needs_you')ops.push(`<button class="small primary" data-action="transition" data-arg="${tk.id}" data-arg2="merged">${L.merge}</button>`);
+  if(tk.status!=='merged')ops.push(`<button class="small" data-action="enqueueNight" data-arg="${tk.id}">☾</button>`);
+  ops.push(`<button class="small" data-action="delTicket" data-arg="${tk.id}">${L.del}</button>`);
+  return `<div class="tcard" draggable="true" data-drag="${tk.id}">
     <b>${esc(tk.title)}</b>
     <div class="meta"><span class="icon" style="background:${color};width:18px;height:18px;font-size:10px">${esc((tk.assignee||'B')[0])}</span>${esc(tk.assignee)}<span class="no">#${esc(tk.id.slice(-4))}</span></div>
     <div class="${tk.status==='merged'?'green':'muted'}" style="font-size:12px">${statusText}</div>
@@ -297,18 +484,18 @@ function ticketCard(tk){
 function buildLoopHtml(){
   const L=t(), cols=state.board.columns;
   const board=`<div class="board">${Object.entries(cols).map(([status,col])=>`
-    <div class="col ${status==='needs_you'?'needs':''}" ondragover="event.preventDefault()" ondrop="dropTicket(event,'${status}')">
+    <div class="col ${status==='needs_you'?'needs':''}" data-drop="${status}">
       <h3>${col.label}<span class="dim">${col.tickets.length}</span></h3>
       <div class="list">${col.tickets.map(ticketCard).join('')||`<div class="empty">${L.empty}</div>`}</div>
     </div>`).join('')}</div>`;
-  const wins=state.sandbox.sessions.map(s=>`<div class="winwrap"><div class="win" onclick="openSandbox('${s.id}')"><div class="inner">
+  const wins=state.sandbox.sessions.map(s=>`<div class="winwrap"><div class="win" data-action="openSandbox" data-arg="${s.id}"><div class="inner">
     <div class="whead"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><b>${esc(s.title)}</b><span class="${s.status==='running'?'green':'dim'}">●</span></div>
     ${s.kind==='code'?`<pre>${esc(s.code||s.lines.join('\n'))}</pre>`
       : s.kind==='chat'?s.lines.map((l,i)=>`<div><span class="bubble ${i===0?'blue':''}">${esc(l)}</span></div>`).join('')
       : s.lines.map(l=>`<div class="line">${esc(l)}</div>`).join('')}
   </div></div><div class="wincap"><span style="color:${COLORS[state.sandbox.sessions.indexOf(s)%COLORS.length]}">⬢</span><b>${esc(s.agent||'')}</b><span>${esc(s.caption||s.status||'')}</span><span class="${s.status==='running'?'green':'dim'}" style="margin-left:auto">● ${esc(s.status||'idle')}</span></div></div>`).join('');
   return `<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;min-height:0">
-    <form class="inline" id="ticketForm" style="display:none" onsubmit="return addTicket(event)"><input name="title" placeholder="${L.ticketTitle}" required><input name="criteria" placeholder="${L.criteria}"><button class="primary">${L.create}</button></form>
+    <form class="inline" id="ticketForm" style="display:none" data-submit="addTicket"><input name="title" placeholder="${L.ticketTitle}" required><input name="criteria" placeholder="${L.criteria}"><button class="primary">${L.create}</button></form>
     ${board}
     <section class="computers"><h4>${L.computers} <span>${state.sandbox.sessions.length} ${L.onOneAgent} · ${L.simulated}</span></h4><div class="windows">${wins}</div></section>
   </div>`;
@@ -316,20 +503,20 @@ function buildLoopHtml(){
 function outerLoopHtml(){
   const L=t(), items=state.feedback.feedback;
   return `<div class="panel">
-    <form class="inline" onsubmit="return addFeedback(event)"><input name="title" placeholder="${L.feedbackTitle}" required><input name="detail" placeholder="${L.feedbackDetail}"><button class="primary">${L.addFeedback}</button></form>
+    <form class="inline" data-submit="addFeedback"><input name="title" placeholder="${L.feedbackTitle}" required><input name="detail" placeholder="${L.feedbackDetail}"><button class="primary">${L.addFeedback}</button></form>
     ${items.map(f=>`<div class="item"><div class="score">${f.score}</div><div class="grow"><b>${esc(f.title)}</b>
       <span class="muted">${esc(f.detail||'')} ${f.scoreReasons?.length?'· '+esc(f.scoreReasons.join(' / ')):''}</span></div>
-      ${f.ticketId?`<span class="green">${L.converted}</span>`:`<button onclick="convertFeedback('${f.id}')">${L.convert}</button>`}</div>`).join('')||`<div class="empty">${L.empty}</div>`}
+      ${f.ticketId?`<span class="green">${L.converted}</span>`:`<button data-action="convertFeedback" data-arg="${f.id}">${L.convert}</button>`}</div>`).join('')||`<div class="empty">${L.empty}</div>`}
   </div>`;
 }
 function slopHtml(){
   const L=t(), last=state.patrol.summary.lastRun;
   return `<div class="panel">
-    <form class="inline" onsubmit="return addRule(event)"><input name="title" placeholder="${L.ruleTitle}" required><button class="primary">${L.addRule}</button>
-    <button type="button" onclick="runPatrol()">${L.runPatrol}</button></form>
+    <form class="inline" data-submit="addRule"><input name="title" placeholder="${L.ruleTitle}" required><button class="primary">${L.addRule}</button>
+    <button type="button" data-action="runPatrol">${L.runPatrol}</button></form>
     <div class="muted">${L.activeRules}: ${state.patrol.summary.activeRules}/${state.patrol.summary.totalRules}</div>
     ${state.rules.map(r=>`<div class="item"><div class="grow"><b>${esc(r.title)}</b><span class="muted">${esc(r.detail||'')} · hits ${r.hits}</span></div>
-      <div class="switch ${r.enabled!==false?'on':''}" onclick="toggleRule('${r.id}',${r.enabled===false})"></div></div>`).join('')||`<div class="empty">${L.empty}</div>`}
+      <div class="switch ${r.enabled!==false?'on':''}" data-action="toggleRule" data-arg="${r.id}" data-arg2="${r.enabled===false}"></div></div>`).join('')||`<div class="empty">${L.empty}</div>`}
     ${last?`<h3>${L.patrolFindings} (${last.findings.length})</h3>${last.findings.map(f=>`<div class="item"><span class="${f.severity==='high'?'amber':'muted'}">${esc(f.severity)}</span><div class="grow"><b>${esc(f.title)}</b><span class="muted">${esc(f.check)} · ${esc(f.detail)}</span></div></div>`).join('')||`<div class="empty">${L.noFindings}</div>`}`:''}
   </div>`;
 }
@@ -344,7 +531,7 @@ function proofHtml(){
       <div class="card"><div class="num orange">${s.proofTokenShare==null?'—':(s.proofTokenShare*100).toFixed(0)+'%'}</div><div class="muted">${L.proofShare}</div></div>
     </div>
     ${proving.map(tk=>`<div class="item"><div class="grow"><b>${esc(tk.title)}</b><span class="muted">Proving</span></div>
-      <button class="primary" onclick="verify('${tk.id}','pass')">${L.verifyNow}</button></div>`).join('')}
+      <button class="primary" data-action="verify" data-arg="${tk.id}" data-arg2="pass">${L.verifyNow}</button></div>`).join('')}
     ${state.proof.reports.map(r=>`<div class="item"><span class="${r.verdict==='passed'?'green':'amber'}" style="font-size:18px">${r.verdict==='passed'?'✓':'✗'}</span>
       <div class="grow"><b>${esc(r.ticketTitle)}</b><span class="muted">${r.checks.map(c=>`${c.passed?'✓':'✗'} ${esc(c.name)}`).join(' · ')}</span></div>
       <span class="dim">${new Date(r.createdAt).toLocaleString()}</span></div>`).join('')||`<div class="empty">${L.empty}</div>`}
@@ -355,16 +542,16 @@ function nightHtml(){
   const candidates=[...state.board.columns.planned.tickets,...state.board.columns.building.tickets];
   return `<div class="panel">
     <div class="item"><div class="grow"><b>${L.enableNight}</b><span class="muted">${s.startTime} · ${L.nightBudget} ${s.budgetTokens}</span></div>
-      <div class="switch ${s.enabled?'on':''}" onclick="toggleNight(${!s.enabled})"></div>
-      <button class="primary" onclick="runNight()">${L.runNight}</button></div>
-    <form class="inline" onsubmit="return saveNight(event)"><input name="startTime" type="time" value="${s.startTime}">
+      <div class="switch ${s.enabled?'on':''}" data-action="toggleNight" data-arg="${!s.enabled}"></div>
+      <button class="primary" data-action="runNight">${L.runNight}</button></div>
+    <form class="inline" data-submit="saveNight"><input name="startTime" type="time" value="${s.startTime}">
       <input name="budgetTokens" type="number" value="${s.budgetTokens}"><button>${L.save}</button></form>
     <h3>${L.nightQueue}</h3>
     ${n.queue.map(q=>`<div class="item"><div class="grow"><b>${esc(q.ticket?q.ticket.title:q.ticketId)}</b>
       <span class="muted">${esc(q.status)} ${esc(q.note||'')}</span></div>
-      ${q.status==='queued'?`<button onclick="dequeueNight('${q.id}')">${L.remove}</button>`:''}</div>`).join('')||`<div class="empty">${L.empty}</div>`}
+      ${q.status==='queued'?`<button data-action="dequeueNight" data-arg="${q.id}">${L.remove}</button>`:''}</div>`).join('')||`<div class="empty">${L.empty}</div>`}
     ${candidates.map(tk=>`<div class="item"><div class="grow"><b>${esc(tk.title)}</b><span class="muted">${esc(tk.status)}</span></div>
-      <button onclick="enqueueNight('${tk.id}')">${L.enqueue}</button></div>`).join('')}
+      <button data-action="enqueueNight" data-arg="${tk.id}">${L.enqueue}</button></div>`).join('')}
     <h3>${L.morningReport}</h3>
     ${n.reports.map(r=>`<div class="item"><div class="grow"><b>${new Date(r.finishedAt).toLocaleString()}</b>
       <span class="muted">processed ${r.processed} · ${L.waitYes(r.waitingForYou)} · ${r.spentTokens} tokens</span>
@@ -377,10 +564,11 @@ function factoryHtml(){
 }
 function render(){
   document.documentElement.lang = lang;
-  $('#app').innerHTML = headerHtml() + `<div id="main">${railHtml()}<div id="view">${state.view==='map'?mapHtml():factoryHtml()}</div></div>`;
+  $('#app').innerHTML = headerHtml() + `<div id="main">${railHtml()}<div id="view">${state.view==='map'?mapHtml():state.view==='agents'?agentsHtml():factoryHtml()}</div></div>`;
 }
 function setLang(l){ lang=l; localStorage.setItem('factory-lang',l); render(); }
 function goMap(){ state.view='map'; state.factory=null; render(); }
+function openAgents(sel){ state.view='agents'; state.factory=null; if(sel)state.agentSel=sel; render(); }
 function openFactory(id){ state.view='factory'; state.factory=id; render(); }
 function approveAll(){ act(async()=>{ const r=await api('/api/approve-all',{method:'POST',body:{}}); toast(`Merged ${r.merged.length}`); }); }
 function transition(id,to){ act(()=>api(`/api/tickets/${id}/transition`,{method:'POST',body:{to}})); }
@@ -403,12 +591,12 @@ function saveNight(ev){ ev.preventDefault(); const f=new FormData(ev.target);
   act(()=>api('/api/night/settings',{method:'POST',body:{startTime:f.get('startTime'),budgetTokens:Number(f.get('budgetTokens'))}})); return false; }
 function runNight(){ act(async()=>{ await api('/api/night/run',{method:'POST',body:{}}); }); }
 function closeModal(){ $('#modal').innerHTML=''; }
-function modal(html){ $('#modal').innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="box">${html}</div></div>`; }
+function modal(html){ $('#modal').innerHTML=`<div class="modal" data-backdrop="1"><div class="box">${html}</div></div>`; }
 function openNewFactory(){
   const L=t();
   modal(`<h2>${L.whatFactory}</h2>
-  <form onsubmit="return splitGoal(event)"><div class="field"><textarea name="goal" rows="3" placeholder="${L.goalPlaceholder}" required></textarea></div>
-  <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" onclick="closeModal()">${L.cancel}</button>
+  <form data-submit="splitGoal"><div class="field"><textarea name="goal" rows="3" placeholder="${L.goalPlaceholder}" required></textarea></div>
+  <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" data-action="closeModal">${L.cancel}</button>
   <button class="primary">${L.split}</button></div></form><div id="splitResult"></div>`);
 }
 async function splitGoal(ev){
@@ -417,7 +605,7 @@ async function splitGoal(ev){
     const r=await api('/api/goals',{method:'POST',body:{goal,lang}});
     $('#splitResult').innerHTML=`<div style="margin-top:14px" class="muted">${esc(r.source)} · ${esc(r.orgChart.leader)}</div>`+
       r.tickets.map(tk=>`<div class="item" style="margin-top:8px"><div class="grow"><b>${esc(tk.title)}</b><span class="muted">${esc(tk.assignee)} · ${tk.acceptanceCriteria.map(esc).join(' / ')}</span></div></div>`).join('')+
-      `<div style="text-align:right;margin-top:12px"><button class="primary" onclick="closeModal();openFactory('build-loop');load().then(render)">Build loop →</button></div>`;
+      `<div style="text-align:right;margin-top:12px"><button class="primary" data-action="closeOpenFactory" data-arg="build-loop" data-arg2="reload">Build loop →</button></div>`;
     await load();
   }catch(e){ toast(e.message); }
   return false;
@@ -427,14 +615,14 @@ function openProfile(){
   const L=t(); profileDraft={...state.profile};
   modal(`<h2>${L.editProfile}</h2>
   <div style="display:flex;gap:14px;align-items:center;margin-bottom:14px"><span id="profilePreview">${avatarHtml(profileDraft,72)}</span>
-  <div class="presets">${Object.entries(PRESETS).map(([k,v])=>`<button type="button" onclick="pickPreset('${k}')">${v}</button>`).join('')}</div></div>
-  <div class="field"><label>${L.upload}</label><input type="file" accept="image/*" onchange="uploadAvatar(this)"></div>
-  <form onsubmit="return saveProfile(event)">
+  <div class="presets">${Object.entries(PRESETS).map(([k,v])=>`<button type="button" data-action="pickPreset" data-arg="${k}">${v}</button>`).join('')}</div></div>
+  <div class="field"><label>${L.upload}</label><input type="file" accept="image/*" data-change="uploadAvatar"></div>
+  <form data-submit="saveProfile">
   <div class="field"><label>${L.displayName}</label><input name="displayName" value="${esc(profileDraft.displayName)}"></div>
   <div class="field"><label>${L.taglineZh}</label><input name="taglineZh" value="${esc(profileDraft.taglineZh)}"></div>
   <div class="field"><label>${L.taglineEn}</label><input name="taglineEn" value="${esc(profileDraft.taglineEn)}"></div>
   <div class="field"><label>${L.textAvatar} · ${L.color}</label><input name="avatarColor" type="color" value="${esc(profileDraft.avatarColor||'#b45309')}" style="height:42px"></div>
-  <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" onclick="closeModal()">${L.cancel}</button><button class="primary">${L.save}</button></div></form>`);
+  <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" data-action="closeModal">${L.cancel}</button><button class="primary">${L.save}</button></div></form>`);
 }
 function pickPreset(k){ profileDraft.avatarType='preset'; profileDraft.avatarValue=k; $('#profilePreview').innerHTML=avatarHtml(profileDraft,72); }
 function uploadAvatar(input){
@@ -452,12 +640,205 @@ function saveProfile(ev){ ev.preventDefault(); const f=new FormData(ev.target);
   const body={...profileDraft,displayName:f.get('displayName'),taglineZh:f.get('taglineZh'),taglineEn:f.get('taglineEn'),avatarColor:f.get('avatarColor')};
   if(profileDraft.avatarType==='text') body.avatarValue='';
   closeModal(); act(()=>api('/api/profile',{method:'POST',body})); return false; }
+function leadDrawerData(b){
+  const zh=lang==='zh';
+  const tickets=Object.values(state.board.columns).flatMap(c=>c.tickets);
+  const when=v=>v?new Date(v).toLocaleString(zh?'zh-CN':'en-US',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'';
+  const byFactory={
+    'outer-loop':{
+      currentTitle:zh?'当前任务 · 待处理反馈':'Current · Open feedback',
+      historyTitle:zh?'历史记录 · 已转工单反馈':'History · Converted feedback',
+      current:(state.feedback?.feedback||[]).filter(f=>f.status==='inbox').map(f=>({title:f.title,meta:`${f.score} · ${when(f.createdAt)}`})),
+      history:(state.feedback?.feedback||[]).filter(f=>f.status==='converted'||f.ticketId).map(f=>({title:f.title,meta:`${zh?'已转工单':'Converted'} · ${f.score}`})),
+      placeholder:zh?'记录一条用户反馈，例如：登录偶发失败':'Record user feedback, e.g. login sometimes fails',
+      button:zh?'记为反馈':'Record feedback', done:zh?'已记入反馈收件箱':'Feedback recorded'},
+    'slop-patrol':{
+      currentTitle:zh?'当前任务 · 生效规则':'Current · Active rules',
+      historyTitle:zh?'历史记录 · 巡检运行':'History · Patrol runs',
+      current:state.rules.filter(r=>r.enabled!==false).map(r=>({title:r.title,meta:`hits ${r.hits}`})),
+      history:(state.patrol?.runs||[]).map(r=>({title:zh?`巡检 ${r.scannedTickets} 张工单 · ${r.findings.length} 项发现`:`Scanned ${r.scannedTickets} tickets · ${r.findings.length} findings`,meta:when(r.createdAt)})),
+      placeholder:zh?'新增一条规则，例如：提交前必须有验收标准':'Add a rule, e.g. criteria required before submit',
+      button:zh?'加为规则':'Add rule', done:zh?'规则已生效':'Rule added'},
+    'build-loop':{
+      currentTitle:zh?'当前任务 · 未合并工单':'Current · Open tickets',
+      historyTitle:zh?'历史记录 · 工单流转':'History · Ticket transitions',
+      current:tickets.filter(tk=>tk.status!=='merged').map(tk=>({title:tk.title,meta:`${tk.assignee} · ${tk.status}`})),
+      history:tickets.flatMap(tk=>(tk.history||[]).map(h=>({title:tk.title,meta:`${h.from||'∅'} → ${h.to}`,at:h.at}))).sort((a,b2)=>String(b2.at).localeCompare(String(a.at))),
+      placeholder:zh?'下达目标，Matcha 拆成四岗工单':'Give a goal; Matcha splits it into tickets',
+      button:zh?'拆活派工':'Split goal', done:zh?'已拆活派工':'Goal split into tickets'},
+    'proof-lab':{
+      currentTitle:zh?'当前任务 · Proving 待验证':'Current · Proving queue',
+      historyTitle:zh?'历史记录 · 验证报告':'History · Verification reports',
+      current:state.board.columns.proving.tickets.map(tk=>({title:tk.title,meta:`${tk.assignee} · Proving`})),
+      history:(state.proof?.reports||[]).map(r=>({title:r.ticketTitle,meta:`${r.verdict==='passed'?'✓':'✗'} ${r.verdict} · ${when(r.createdAt)}`})),
+      placeholder:zh?'建验证单，例如：验证登录全流程':'Create a proof ticket, e.g. verify the login flow',
+      button:zh?'建验证单':'Create proof ticket', done:zh?'验证单已进 Proving':'Proof ticket queued in Proving'},
+    'night-shift':{
+      currentTitle:zh?'当前任务 · 夜班队列':'Current · Night queue',
+      historyTitle:zh?'历史记录 · 晨报':'History · Morning reports',
+      current:(state.night?.queue||[]).filter(q=>q.status==='queued').map(q=>({title:q.ticket?q.ticket.title:q.ticketId,meta:`${q.status} · ${when(q.queuedAt)}`})),
+      history:(state.night?.reports||[]).map(r=>({title:zh?`晨报 · 处理 ${r.processed} · ${r.waitingForYou} 件等你点头`:`Morning report · ${r.processed} processed · ${r.waitingForYou} waiting`,meta:when(r.finishedAt)})),
+      placeholder:zh?'夜里要做的事，例如：跑回归并出晨报':'Tonight’s job, e.g. run regression and report',
+      button:zh?'入夜班队列':'Queue for tonight', done:zh?'已入夜班队列':'Queued for tonight'},
+  };
+  return byFactory[b.factory];
+}
 function openLead(i){
-  const b=state.overview.leadBots[i], L=t();
-  modal(`<h2><span class="icon" style="background:${b.color};display:inline-grid">${b.name[0]}</span> ${b.name}</h2>
-  <p class="muted">${L.duty}: ${esc(lang==='zh'?b.dutyZh:b.dutyEn)}</p>
-  <p style="margin:10px 0">${esc(L.factoryGoal[b.factory])}</p>
-  <div style="text-align:right"><button class="primary" onclick="closeModal();openFactory('${b.factory}')">${esc(b.factory)} →</button></div>`);
+  const b=state.overview.leadBots[i], L=t(), zh=lang==='zh';
+  const members=agentsOf(b.factory);
+  const d=leadDrawerData(b);
+  const rows=(items,empty)=>items.length?items.slice(0,8).map(x=>`<div class="memberrow"><span>${esc(x.title)}</span><span class="muted" style="text-align:right">${esc(x.meta)}</span></div>`).join(''):`<p class="muted">${empty}</p>`;
+  $('#modal').innerHTML=`<div class="drawerwrap" data-backdrop="1"><aside class="drawer">
+  <div style="display:flex;align-items:center;gap:14px"><span class="tile" style="background:linear-gradient(160deg,${b.color},${b.color}b8);width:52px;height:52px;font-size:20px">❚❚</span>
+  <div><h2>${b.name}</h2><div class="muted">${esc(zh?b.dutyZh:b.dutyEn)}</div></div>
+  <button style="margin-left:auto" data-action="closeModal">✕</button></div>
+  <p style="margin-top:14px">${esc(L.factoryGoal[b.factory])}</p>
+  <h4>${zh?'成员':'Members'} · ${members.length} agents</h4>
+  ${members.map(a=>`<div class="memberrow"><b>${esc(a.name)}${a.isLead?' <span class="leadb">LEAD</span>':''}</b><span class="muted" style="text-align:right">${esc(zh?a.roleZh:a.roleEn)}<br><span class="capline">${esc((a.capabilities||[]).join(' + '))} · ${esc(a.sandboxMode||'')} · ${esc((a.runtimePlan?.effectiveTools||[]).join('/'))}</span></span></div>`).join('')}
+  <h4>${zh?'领队运行时装配':'Lead runtime assembly'}</h4>
+  <div class="plan"><b>${esc((b.capabilities||[]).join(' + '))}</b> · ${esc((b.playbooks||[]).join(', '))}<br>
+  ${zh?'沙箱':'Sandbox'}: ${esc(b.sandboxMode||'')} · ${zh?'有效工具':'Effective tools'}: ${esc((b.effectiveTools||[]).join(', ')||'—')}
+  ${(b.conditionalTools||[]).map(x=>`<br><span class="warn">⚠ ${esc(x.tool)}: ${esc(zh?x.conditionZh:x.conditionEn)}</span>`).join('')}
+  ${(b.runtimeWarnings||[]).map(x=>`<br><span class="warn">⚠ ${esc(x.capability)} · ${esc(x.runtimeStatus)}: ${esc(zh?x.boundaryZh:x.boundaryEn)}</span>`).join('')}</div>
+  <h4>${d.currentTitle}</h4>
+  ${rows(d.current,zh?'暂无当前任务':'No current tasks')}
+  <h4>${d.historyTitle}</h4>
+  ${rows(d.history,L.empty)}
+  <h4>${zh?'给它下指令':'Give an instruction'}</h4>
+  <form data-submit="leadInstruction" data-arg="${i}"><input name="instruction" placeholder="${esc(d.placeholder)}" required>
+  <button class="primary" style="margin-top:10px;width:100%">${esc(d.button)}</button></form>
+  <button style="margin-top:14px;width:100%" data-action="closeOpenFactory" data-arg="${b.factory}">${zh?'进入流水线工作区':'Open factory workspace'} ${esc(b.factory)} →</button>
+  <button style="margin-top:8px;width:100%" data-action="closeOpenAgents" data-arg="${esc(b.id)}">${zh?'配置这些 Agent（能力/playbook/权限/沙箱/预算）':'Configure these agents'}</button>
+  </aside></div>`;
+}
+async function leadInstruction(ev){
+  ev.preventDefault();
+  const i=+ev.target.dataset.arg, b=state.overview.leadBots[i];
+  const text=String(new FormData(ev.target).get('instruction')||'').trim();
+  if(!text)return false;
+  try{
+    if(b.factory==='outer-loop'){
+      await api('/api/feedback',{method:'POST',body:{title:text,detail:'',source:'lead-daifuku'}});
+    }else if(b.factory==='slop-patrol'){
+      await api('/api/memory-rules',{method:'POST',body:{title:text,detail:lang==='zh'?'由 Crumb 抽屉下达':'Added from the Crumb drawer',source:'lead-crumb'}});
+    }else if(b.factory==='build-loop'){
+      await api('/api/goals',{method:'POST',body:{goal:text,lang}});
+    }else if(b.factory==='proof-lab'){
+      const {ticket}=await api('/api/tickets',{method:'POST',body:{title:(lang==='zh'?'验证：':'Prove: ')+text,description:lang==='zh'?'由 Gyoza 抽屉建验证单':'Proof ticket from the Gyoza drawer',acceptanceCriteria:[text],role:'verify',assignee:'Prover'}});
+      await api(`/api/tickets/${ticket.id}/transition`,{method:'POST',body:{to:'building',actor:'Gyoza',reason:'建验证单'}});
+      await api(`/api/tickets/${ticket.id}/transition`,{method:'POST',body:{to:'proving',actor:'Gyoza',reason:'提交 Proving 待验证'}});
+    }else if(b.factory==='night-shift'){
+      const {ticket}=await api('/api/tickets',{method:'POST',body:{title:(lang==='zh'?'夜班：':'Night: ')+text,description:lang==='zh'?'由 Katsu 抽屉下达，夜里执行':'Queued from the Katsu drawer',acceptanceCriteria:[text],role:'build',assignee:'Builder'}});
+      await api('/api/night/queue',{method:'POST',body:{ticketId:ticket.id}});
+    }
+    await load(); render(); openLead(i); toast(leadDrawerData(b).done);
+  }catch(e){ toast(e.message); }
+  return false;
+}
+
+function agentsHtml(){
+  const zh=lang==='zh';
+  if(!state.agentSel||!state.agents.find(a=>a.id===state.agentSel)) state.agentSel=(state.agents.find(a=>a.isLead)||state.agents[0]||{}).id;
+  const sel=state.agents.find(a=>a.id===state.agentSel);
+  const totalEnabled=state.agents.filter(a=>a.enabled).length;
+  const org=FACTORY_IDS.map(fid=>{const lead=leadOf(fid);if(!lead)return '';
+    return `<div class="orglead ${sel&&sel.id===lead.id?'sel':''} ${lead.enabled?'':'off'}" data-action="selectAgent" data-arg="${esc(lead.id)}">
+    <div style="display:flex;gap:10px;align-items:center"><span class="tile" style="background:linear-gradient(160deg,${esc(lead.color)},${esc(lead.color)}b8);width:34px;height:34px;font-size:13px">❚❚</span>
+    <div style="min-width:0"><b>${esc(lead.name)}</b> <span class="leadb">LEAD</span><div class="muted" style="font-size:12px">${esc(FACTORY_NAMES[fid])} · ${agentsOf(fid).length} agents · ${esc((lead.capabilities||[]).join('+'))}</div></div></div></div>`;}).join('');
+  const list=FACTORY_IDS.map(fid=>`<h5>${esc(FACTORY_NAMES[fid])} · ${agentsOf(fid).length}/${state.agents.filter(a=>a.factory===fid).length}</h5>`+
+    state.agents.filter(a=>a.factory===fid).map(a=>`<div class="agentrow ${sel&&sel.id===a.id?'sel':''} ${a.enabled?'':'off'}" data-action="selectAgent" data-arg="${esc(a.id)}">
+      <span class="icon" style="background:${esc(a.color)};width:30px;height:30px;font-size:12px">${esc(a.name[0])}</span>
+      <div class="grow"><b>${esc(a.name)}</b><span>${esc(zh?a.roleZh:a.roleEn)} · ${esc((a.capabilities||[]).join('+'))} · ${esc(a.sandboxMode||'')}</span></div>
+      ${a.isLead?'<span class="leadb">LEAD</span>':''}
+      <div class="switch ${a.enabled?'on':''}" title="${zh?'启用/停用':'Enable/disable'}" data-action="toggleAgentEnabled" data-arg="${esc(a.id)}" data-arg2="${!a.enabled}"></div>
+    </div>`).join('')).join('');
+  const f=sel?`<form data-submit="saveAgent" data-arg="${esc(sel.id)}">
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:6px">
+      <span class="tile" style="background:linear-gradient(160deg,${esc(sel.color)},${esc(sel.color)}b8);width:48px;height:48px;font-size:18px">❚❚</span>
+      <div><h3>${esc(sel.name)} ${sel.isLead?'<span class="leadb">LEAD</span>':''}</h3>
+      <div class="muted">${esc(FACTORY_NAMES[sel.factory])}${sel.isLead?(zh?' · Lead 槽位固定，可改名/停用，不可删除':' · Lead slot is fixed; rename or disable, not deletable'):(zh?' · 成员，可增删':' · Member, deletable')}</div></div>
+      <div style="margin-left:auto;display:flex;gap:8px;align-items:center"><span class="muted">${zh?'启用':'Enabled'}</span>
+      <div class="switch ${sel.enabled?'on':''}" data-action="toggleAgentEnabled" data-arg="${esc(sel.id)}" data-arg2="${!sel.enabled}"></div></div>
+    </div>
+    <div class="formgrid">
+      <div class="field"><label>${zh?'名字':'Name'}</label><input name="name" value="${esc(sel.name)}" required></div>
+      <div class="field"><label>${zh?'所属流水线':'Factory'}</label>
+        <select name="factory" ${sel.isLead?'disabled':''}>${FACTORY_IDS.map(fid=>`<option value="${fid}" ${sel.factory===fid?'selected':''}>${esc(FACTORY_NAMES[fid])}</option>`).join('')}</select></div>
+      <div class="field"><label>${zh?'岗位（中文）':'Role (zh)'}</label><input name="roleZh" value="${esc(sel.roleZh)}"></div>
+      <div class="field"><label>Role (en)</label><input name="roleEn" value="${esc(sel.roleEn)}"></div>
+      <div class="field"><label>${zh?'职责（中文）':'Duty (zh)'}</label><input name="dutyZh" value="${esc(sel.dutyZh)}"></div>
+      <div class="field"><label>Duty (en)</label><input name="dutyEn" value="${esc(sel.dutyEn)}"></div>
+      <div class="field"><label>${zh?'模型（留空 = 未配置，走本地规则）':'Model (empty = local rules)'}</label><input name="model" value="${esc(sel.model)}" placeholder="gpt-… / claude-…"></div>
+      <div class="field"><label>${zh?'温度 0–2':'Temperature 0–2'}</label><input name="temperature" type="number" min="0" max="2" step="0.1" value="${esc(sel.temperature)}"></div>
+      <div class="field"><label>${zh?'预算上限 tokens':'Budget cap (tokens)'}</label><input name="budgetTokens" type="number" min="1" step="1" value="${esc(sel.budgetTokens)}"></div>
+      <div class="field"><label>${zh?'沙箱模式':'Sandbox mode'}</label><select name="sandboxMode">${(state.registry?.sandboxModes||[]).map(m=>`<option value="${m.id}" ${sel.sandboxMode===m.id?'selected':''}>${esc(zh?m.labelZh:m.labelEn)} (${m.id})</option>`).join('')}</select></div>
+      <div class="field"><label>${zh?'记忆范围':'Memory scope'}</label><select name="memoryScope">${(state.registry?.memoryScopes||[]).map(m=>`<option value="${m.id}" ${sel.memoryScope===m.id?'selected':''}>${esc(zh?m.labelZh:m.labelEn)} (${m.id})</option>`).join('')}</select></div>
+      <div class="field"><label>${zh?'颜色':'Color'}</label><input name="color" type="color" value="${esc(sel.color)}" style="height:42px"></div>
+    </div>
+    <div class="cfgsec"><h4>1 · ${zh?'绑定项目能力（能力注册表）':'Project capabilities (registry)'}</h4>
+      <p>${zh?'能力决定提供哪些工具与运行时边界；未接真运行时会明示，不冒充已集成。':'Capabilities define provided tools and runtime boundaries; unconnected runtimes are labeled, never faked.'}</p>
+      <div class="chipgrid">${(state.registry?.capabilities||[]).map(c=>`<label class="chip"><input type="checkbox" name="capabilities" value="${c.id}" ${(sel.capabilities||[]).includes(c.id)?'checked':''}><span><b>${esc(c.id)} · ${esc(zh?c.layerZh:c.layerEn)} <span class="status ${c.runtimeStatus}">${esc(c.runtimeStatus)}</span></b><span>${esc(c.project)} — ${esc(zh?c.descZh:c.descEn)}</span><span>${zh?'工具':'Tools'}: ${esc(c.tools.join(', '))}</span><span>${esc(zh?c.boundaryZh:c.boundaryEn)}</span></span></label>`).join('')}</div></div>
+    <div class="cfgsec"><h4>2 · Playbook ${zh?'选择':'selection'}</h4>
+      <p>${zh?'Playbook 必须与已绑定能力兼容，否则保存被拒。':'A playbook must match a bound capability or saving is rejected.'}</p>
+      <div class="chipgrid small">${(state.registry?.playbooks||[]).map(pb=>`<label class="chip"><input type="checkbox" name="playbooks" value="${pb.id}" ${(sel.playbooks||[]).includes(pb.id)?'checked':''}><span><b>${esc(zh?pb.labelZh:pb.labelEn)}</b><span>${esc(pb.id)} · ${esc(pb.capabilityIds.join('/'))}</span></span></label>`).join('')}</div></div>
+    <div class="cfgsec"><h4>3 · ${zh?'工具权限（授权上限）':'Tool permissions (grant ceiling)'}</h4>
+      <p>${zh?'有效工具 = 授权 ∩ 能力提供 ∩ 沙箱钳制 ∩ 职责分离；被拦截项在下方装配预览写明原因。':'Effective tools = grants ∩ capability tools ∩ sandbox clamp ∩ separation of duties; blocks are explained below.'}</p>
+      <div class="chipgrid small">${(state.registry?.tools||[]).map(tool=>`<label class="chip"><input type="checkbox" name="permissions" value="${tool.id}" ${(sel.permissions||[]).includes(tool.id)?'checked':''}><span><b>${esc(zh?tool.labelZh:tool.labelEn)}</b><span>${esc(tool.id)}</span></span></label>`).join('')}</div></div>
+    <div class="formgrid">
+      <div class="field full"><label>${zh?'验证标准（每行一条，交付/裁决前逐项核对）':'Verification criteria (one per line)'}</label><textarea name="verificationCriteria" rows="3">${esc((sel.verificationCriteria||[]).join('\n'))}</textarea></div>
+      <div class="field full"><label>${zh?'额外技能（自由文本，不代替项目能力）':'Extra skills (free text, not project capabilities)'}</label><input name="skills" value="${esc((sel.skills||[]).join(', '))}" placeholder="feedback-triage, lint"></div>
+      <div class="field full"><label>${zh?'提示词':'Prompt'}</label><textarea name="prompt" rows="4">${esc(sel.prompt)}</textarea></div>
+    </div>
+    <div class="cfgsec"><h4>4 · ${zh?'运行时装配预览（后端 runtimePlan）':'Runtime assembly preview (backend runtimePlan)'}</h4>
+      <div class="plan">
+        <b>${zh?'装配顺序':'Assembly order'}</b>: ${esc((sel.runtimePlan?.assemblyOrder||[]).join(' → '))}<br>
+        <b>${zh?'有效工具':'Effective tools'}</b>: ${esc((sel.runtimePlan?.effectiveTools||[]).join(', ')||'—')}
+        ${(sel.runtimePlan?.conditionalTools||[]).map(x=>`<br><span class="warn">⚠ ${esc(x.tool)}: ${esc(zh?x.conditionZh:x.conditionEn)}</span>`).join('')}
+        ${(sel.runtimePlan?.blockedTools||[]).map(x=>`<br><span class="blocked">✕ ${esc(x.tool)}: ${esc(zh?x.reasonZh:x.reasonEn)}</span>`).join('')}
+        ${(sel.runtimePlan?.warnings||[]).map(x=>`<br><span class="warn">⚠ ${esc(x.capability)} · ${esc(x.runtimeStatus)}: ${esc(zh?x.boundaryZh:x.boundaryEn)}</span>`).join('')}
+        <br><b>${zh?'记忆注入':'Memory injection'}</b>: ${esc(sel.memoryScope)} · <b>${zh?'预算/温度':'Budget/temp'}</b>: ${esc(sel.budgetTokens)} tokens / ${esc(sel.temperature)}
+      </div></div>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:4px">
+      ${sel.isLead?'':`<button type="button" data-action="deleteAgent" data-arg="${esc(sel.id)}" style="margin-right:auto;color:#f87171">${zh?'删除成员':'Delete member'}</button>`}
+      <button class="primary">${zh?'保存配置':'Save config'}</button></div>
+  </form>`:`<p class="muted">${zh?'暂无 Agent':'No agents'}</p>`;
+  return `<div class="cfg">
+    <div class="cfghead"><button data-action="goMap">${t().back}</button>
+      <h2>${zh?'组织图 · Agent 配置':'Org chart · Agent config'}</h2>
+      <span class="muted">${zh?`5 Lead 槽位 + 成员共 ${state.agents.length} 个 · 启用 ${totalEnabled}`:`5 lead slots + members, ${state.agents.length} total · ${totalEnabled} enabled`}</span>
+      <span style="margin-left:auto;display:flex;gap:8px">
+      <button data-action="addAgent">+ ${zh?'新增成员':'Add member'}</button>
+      <button data-action="resetAgents">${zh?'恢复默认组织':'Reset defaults'}</button></span></div>
+    <div class="orgstrip">${org}</div>
+    <div class="cfgbody"><div class="agentlist">${list}</div><div class="agentedit">${f}</div></div>
+  </div>`;
+}
+function saveAgent(ev){
+  ev.preventDefault();
+  const id=ev.target.dataset.arg, fd=new FormData(ev.target);
+  const body={name:fd.get('name'),roleZh:fd.get('roleZh'),roleEn:fd.get('roleEn'),
+    dutyZh:fd.get('dutyZh'),dutyEn:fd.get('dutyEn'),model:fd.get('model'),
+    temperature:Number(fd.get('temperature')),budgetTokens:Number(fd.get('budgetTokens')),
+    capabilities:fd.getAll('capabilities'),playbooks:fd.getAll('playbooks'),
+    permissions:fd.getAll('permissions'),sandboxMode:fd.get('sandboxMode'),
+    memoryScope:fd.get('memoryScope'),verificationCriteria:fd.get('verificationCriteria'),
+    skills:fd.get('skills'),color:fd.get('color'),prompt:fd.get('prompt')};
+  if(fd.get('factory')) body.factory=fd.get('factory');
+  act(async()=>{ await api(`/api/agents/${id}`,{method:'POST',body}); toast(lang==='zh'?'配置已保存，总览已同步':'Saved — overview synced'); });
+  return false;
+}
+function addAgent(){
+  const sel=state.agents.find(a=>a.id===state.agentSel);
+  act(async()=>{
+    const r=await api('/api/agents',{method:'POST',body:{name:lang==='zh'?'新成员':'New member',factory:sel?sel.factory:'build-loop'}});
+    state.agentSel=r.agent.id;
+  });
+}
+function deleteAgent(id){
+  act(async()=>{ await api(`/api/agents/${id}`,{method:'DELETE'}); state.agentSel=null; toast(lang==='zh'?'成员已删除':'Member deleted'); });
+}
+function resetAgents(){
+  act(async()=>{ await api('/api/agents/reset',{method:'POST',body:{}}); state.agentSel=null; toast(lang==='zh'?'已恢复默认组织':'Defaults restored'); });
 }
 function openSandbox(id){
   const s=state.sandbox.sessions.find(x=>x.id===id), L=t();
@@ -465,13 +846,13 @@ function openSandbox(id){
   <p class="amber" style="margin-bottom:10px">${s.simulated?L.simulated:''}</p>
   <pre style="background:#101012;border:1px solid var(--line);border-radius:12px;padding:14px;white-space:pre-wrap;font:12px/1.6 ui-monospace,monospace">${esc(s.code||s.lines.join('\n'))}</pre>
   ${s.media?`<p class="muted" style="margin-top:10px">${esc(s.media.evidence||'')}</p>`:''}
-  <div style="text-align:right;margin-top:12px"><button onclick="closeModal()">${L.close}</button></div>`);
+  <div style="text-align:right;margin-top:12px"><button data-action="closeModal">${L.close}</button></div>`);
 }
 function openBudget(){
   const b=state.overview.budget, L=t();
   modal(`<h2>${L.budget}</h2><p class="muted">${L.spent} ${b.spentTokens} / ${b.limitTokens} tokens</p>
   ${b.entries.slice(-12).reverse().map(e=>`<div class="item" style="margin-top:8px"><div class="grow">${esc(e.action)}</div><span>${e.tokens}</span></div>`).join('')}
-  <div style="text-align:right;margin-top:12px"><button onclick="closeModal()">${L.close}</button></div>`);
+  <div style="text-align:right;margin-top:12px"><button data-action="closeModal">${L.close}</button></div>`);
 }
 async function doSearch(q){
   if(!q.trim())return;
@@ -480,11 +861,31 @@ async function doSearch(q){
     ${r.tickets.map(tk=>`<div class="item" style="margin-top:8px"><div class="grow"><b>${esc(tk.title)}</b><span class="muted">${esc(tk.status)}</span></div></div>`).join('')}
     ${r.feedback.map(f=>`<div class="item" style="margin-top:8px"><div class="grow"><b>${esc(f.title)}</b><span class="muted">feedback · ${f.score}</span></div></div>`).join('')}
     ${r.rules.map(x=>`<div class="item" style="margin-top:8px"><div class="grow"><b>${esc(x.title)}</b><span class="muted">rule</span></div></div>`).join('')}
-    ${!r.tickets.length&&!r.feedback.length&&!r.rules.length?`<div class="empty">${t().empty}</div>`:''}`);
+    ${!r.tickets.length&&!r.feedback.length&&!r.rules.length?`<div class="empty">${t().empty}</div>`:''}<div style="text-align:right;margin-top:12px"><button data-action="closeModal">${t().close}</button></div>`);
   }catch(e){ toast(e.message); }
 }
 document.addEventListener('keydown',e=>{ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){ e.preventDefault(); $('#search')?.focus(); }});
-load().then(()=>{ const h=location.hash.slice(1); if(['outer-loop','slop-patrol','build-loop','proof-lab','night-shift'].includes(h)){ state.view='factory'; state.factory=h; } render(); }).catch(e=>{ document.body.innerHTML=`<p style="padding:30px">${esc(e.message)}</p>`; });
+// 事件委托：一套代码本地/Muse 预览一致，不依赖内联 onclick 全局函数
+const ACTIONS={openFactory,openLead:i=>openLead(+i),openNewFactory,openProfile,openBudget,openSandbox,closeModal,goMap,setLang,approveAll,transition,verify,delTicket,convertFeedback,toggleRule:(id,v)=>toggleRule(id,v==='true'),runPatrol,enqueueNight,dequeueNight,toggleNight:v=>toggleNight(v==='true'),runNight,pickPreset,
+ nav:v=>v==='map'?goMap():v==='agents'?openAgents():openFactory(v),
+ toggleTicketForm:()=>{const f=document.getElementById('ticketForm');if(f)f.style.display=f.style.display==='none'?'flex':'none';},
+ closeOpenFactory:(f,reload)=>{closeModal();openFactory(f);if(reload)load().then(render);},
+ openAgents:()=>openAgents(),selectAgent:id=>{state.agentSel=id;render();},addAgent,deleteAgent,resetAgents,
+ toggleAgentEnabled:(id,v)=>act(()=>api(`/api/agents/${id}`,{method:'POST',body:{enabled:v==='true'}})),
+ closeOpenAgents:id=>{closeModal();openAgents(id);}};
+const SUBMITS={addTicket,addFeedback,addRule,saveNight,splitGoal,saveProfile,leadInstruction,saveAgent};
+document.addEventListener('click',e=>{
+  if(e.target.dataset&&e.target.dataset.backdrop){closeModal();return;}
+  const el=e.target.closest('[data-action]');if(!el)return;
+  const fn=ACTIONS[el.dataset.action];if(fn)fn(el.dataset.arg,el.dataset.arg2,e);
+});
+document.addEventListener('submit',e=>{const f=e.target.closest('[data-submit]');if(f&&SUBMITS[f.dataset.submit])SUBMITS[f.dataset.submit](e);});
+document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.change==='uploadAvatar')uploadAvatar(e.target);});
+document.addEventListener('keydown',e=>{if(e.target.dataset&&e.target.dataset.search&&e.key==='Enter')doSearch(e.target.value);});
+document.addEventListener('dragstart',e=>{const el=e.target.closest('[data-drag]');if(el)e.dataTransfer.setData('text/plain',el.dataset.drag);});
+document.addEventListener('dragover',e=>{if(e.target.closest('[data-drop]'))e.preventDefault();});
+document.addEventListener('drop',e=>{const el=e.target.closest('[data-drop]');if(el)dropTicket(e,el.dataset.drop);});
+load().then(()=>{ const h=location.hash.slice(1); if(h==='agents'){ state.view='agents'; } else if(['outer-loop','slop-patrol','build-loop','proof-lab','night-shift'].includes(h)){ state.view='factory'; state.factory=h; } render(); }).catch(e=>{ document.body.innerHTML=`<p style="padding:30px">${esc(e.message)}</p>`; });
 </script>
 </body>
 </html>

@@ -1,0 +1,10 @@
+# AI 软件工厂 — Cloudflare Workers 配置（部署壳，唯一源码在仓库根）
+name = "ai-software-factory"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ai-software-factory-db"
+database_id = "818f9852-c857-4806-967e-f5662a2500d0"
+migrations_dir = "migrations"

@@ -1,0 +1,5 @@
+CREATE TABLE IF NOT EXISTS factory_state (
+  id INTEGER PRIMARY KEY,
+  json TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+);

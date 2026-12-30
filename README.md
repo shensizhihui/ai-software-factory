@@ -94,17 +94,38 @@ test/                           13 个测试：门禁/拆活/验证/记忆/预�
 | GET | `/api/sandbox/sessions` | Computers 沙箱会话（本地模拟明示） |
 | GET | `/api/budget` | 预算汇总 |
 
+## 单源码架构（三端关系）
+
+本仓库是**唯一源码**，前端只维护一份 `public/index.html`，领域/服务层只维护一份 `src/`：
+
+- **本地版**：Node 直接跑本仓库（`npm start`），JSON 文件仓储。
+- **线上版**：仓库内 `deploy/cloudflare/` 只是部署壳，构建脚本把本仓库同一前端与
+  同一领域/服务层打包成单文件 Worker（Workers + D1 单行 JSON 状态），**不保留前端副本**，
+  改界面/功能只改本仓库再重新 build 部署，线上与本地永远一致。
+- **Muse Space 版**：体验入口，按本仓库同一源码与界面规范对齐，不另起实现。
+
 ## 部署上线
 
-Cloudflare 版在同级目录 `ai-software-factory-cf/`（Workers + D1）：
-构建脚本把本项目领域层与服务层打包成单文件 Worker，前端内嵌，
-状态存 D1 单行 JSON，逻辑与本地版一致、门禁真实；无 AI key 走本地规则降级。
+Cloudflare 部署壳在同级目录 `ai-software-factory-cf/`（Workers + D1）：
+状态存 D1 单行 JSON，门禁真实；无 AI key 走本地规则降级。
+
+部署已流水线化：合入 `main` 自动上线，不再手动部署。
+
+```text
+.github/workflows/deploy.yml   push main 触发：npm test -> 构建 -> wrangler deploy
+deploy/cloudflare/build.mjs    把本仓库同一前端+服务层打包成单文件 Worker
+deploy/cloudflare/wrangler.toml / migrations/   Worker 与 D1 配置
+```
+
+一次性配置：在 GitHub 仓库 Settings → Secrets and variables → Actions 添加
+`CLOUDFLARE_API_TOKEN`（Workers Scripts Edit + D1 Edit 权限）与 `CLOUDFLARE_ACCOUNT_ID`。
+之后每次 push 到 `main` 自动跑测试并部署到线上地址。
+
+本地手动部署（可选）：
 
 ```bash
-cd ../ai-software-factory-cf
-npm run build                 # 生成 src/worker.js
-npm run db:migrate:remote     # D1 建表（首次需先 wrangler d1 create 并填 database_id）
-npm run deploy                # wrangler deploy
+node deploy/cloudflare/build.mjs
+cd deploy/cloudflare && npx wrangler deploy
 ```
 
 线上地址：https://ai-software-factory.ai-job-assistant-app.workers.dev

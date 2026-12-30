@@ -71,7 +71,7 @@ Computers 四窗是透明度（信任来自可观察，不是汇报）；大头 
 
 ## 2. 组织与角色
 
-### 2.1 组织图（固定骨架）
+### 2.1 组织图（默认骨架，可配置）
 
 ```text
                     人（定目标 · 最后点头）
@@ -86,8 +86,9 @@ Computers 四窗是透明度（信任来自可观察，不是汇报）；大头 
 
 五位 Lead bots 与流水线一一对应：Daifuku→Outer loop、Crumb→Slop patrol、
 Matcha→Build loop、Gyoza→Proof lab、Katsu→Night shift。
-Build loop 详情 Working here 另有九成员视图：Lead / Explorer / Builder 1–3 /
+Build loop 详情 Working here 另有九成员视图：Matcha / Explorer / Builder 1–3 /
 App tester / Reviewer / Recorder / Gatekeeper（Gatekeeper 显示等你数）。
+以上是**默认组织**，不是定死的：全部 Agent 在配置中心可看可改（§2.5）。
 
 ### 2.2 每岗规格
 
@@ -116,6 +117,122 @@ App tester / Reviewer / Recorder / Gatekeeper（Gatekeeper 显示等你数）。
 四张子工单：架构摸底（Scout）→ 功能实现（Builder）→ 验证证明（Prover）→ 规则沉淀（Scribe），
 标题/描述/验收标准随 `lang=zh|en` 返回对应语言模板；父工单 role=leader、assignee=Matcha、budgetTokens=50000，
 拆活动作计量 1200 tokens 记在父工单与全局账本。
+
+### 2.5 Agent 配置中心（能力绑定与运行时装配）
+
+入口：左侧图标栏 ⬡（或 Lead 抽屉底部「配置这些 Agent」）。页面三段：
+顶部组织条（5 Lead 卡，点选编辑）、左侧按流水线分组的全部 Agent 列表
+（启用开关就地切换）、右侧编辑表单。真单屏，列表与表单各自内部滚动。
+
+配置不是自由文本标签堆叠。每个 Agent 的有效运行形态由**能力注册表**
+（`src/domain/capabilityRegistry.js`，唯一事实源）装配：先绑定项目能力，
+再选 playbook，再与工具授权、沙箱策略、职责分离规则求交，最后才生成
+`runtimePlan`。前端选项、后端校验、默认组织、总览/抽屉摘要都读同一注册表，
+禁止前端另写一套能力清单。
+
+#### 2.5.1 能力注册表（7 个项目能力）
+
+每项能力固定定义：`id`、来源项目、工厂层、双语说明、提供的工具、
+允许的沙箱模式、装配阶段、当前运行时状态。`runtimeStatus` 只允许：
+`local-logic`（本仓已有等价逻辑在跑）、`configured-only`（只完成绑定/提示词/
+计划，未挂载外部运行时）、`simulated`（本地模拟并明示）、`not-connected`
+（外部运行时未接）。不得把后三者写成已集成。
+
+| capability | 来源项目 / 层 | 提供工具 | 允许沙箱 | 当前边界 |
+|---|---|---|---|---|
+| `noodle` | poteto/noodle · 编排层 | read-code、run-command | readonly、container | `local-logic`：本仓队列/状态机/拆活在跑；外部 noodle 运行时未接 |
+| `pstack` | cursor/plugins pstack · 技能/playbook 层 | read-code、write-code、run-command | worktree、container | `configured-only`：playbook 选择与提示词已绑定；技能包未挂载执行 |
+| `how` | poteto/how · 理解层 | read-code | readonly、worktree | `configured-only`：理解岗职责/模板已绑定；代码库摸底运行时未接 |
+| `verification` | poteto/verification-skill-example · 验证模板层 | read-code、browser | readonly、container | `local-logic`：本仓门禁/报告在跑；外部模板未挂载 |
+| `playwright` | microsoft/playwright · 真操作层 | browser、run-command | worktree、container | `simulated`：证明窗/报告为本地模拟；真浏览器 runner 与录像未接 |
+| `bombadil` | antithesishq/bombadil · 对抗探索层 | browser、run-command | container | `not-connected`：只绑定对抗职责与计划；探索运行时未接 |
+| `brainmaxxing` | poteto/brainmaxxing · 记忆层 | read-code | readonly、worktree、container | `local-logic`：本仓规则沉淀/去重在跑；外部记忆运行时未接 |
+
+#### 2.5.2 Playbook、工具、权限与沙箱
+
+- **Playbook 注册表**：每个 playbook 固定 `id`、双语名、所属能力
+  `capabilityIds[]`、适用流水线。选择 playbook 时至少绑定其一项能力，
+  否则保存被拒（400 `PLAYBOOK_CAPABILITY_MISMATCH`）。默认按岗位预填：
+  反馈分诊/优先级/转单、规则巡检/教训沉淀、目标拆解、架构阅读、
+  功能实现/缺陷修复、浏览器证明、对抗探索、证据录制、合并门禁、
+  验证报告、夜班调度、晨报。
+- **工具注册表**：仅五类 `read-code`（读代码）、`write-code`（写代码）、
+  `run-command`（跑命令）、`browser`（浏览器）、`merge`（合并）。
+  Agent 的 `permissions[]` 是授权上限，不是有效权限。
+- **有效工具** = 授权 ∩ 已绑定能力提供的工具 ∩ 沙箱策略 ∩ 职责分离策略。
+  未被能力提供、被沙箱钳制或被职责规则拦截的授权保留在配置中，
+  但必须进入 `runtimePlan.blockedTools[]` 并写明原因，禁止静默生效。
+- **沙箱模式**：`readonly` 只读（钳制 write-code、browser、merge）；
+  `worktree` 独立工作树（可写/跑命令/浏览器，不可直接合并）；
+  `container` 容器隔离（可写/跑命令/浏览器，不可直接合并）。
+  当前 Computers 仍是本地模拟适配器；选 worktree/container 只生成目标
+  隔离计划，不等于已创建真实 worktree/容器，界面必须明示。
+- **职责分离**：Matcha 领队写代码永远拦截；同时拥有有效 write-code 与
+  merge 的组合拦截 merge；merge 仅 Gatekeeper 可进入有效集且仍需人的
+  Needs you 点头，Agent 不能自证、自批、自合并。浏览器工具在 readonly
+  下拦截。停用 Agent 的有效工具为空。
+
+#### 2.5.3 Agent 实体与默认绑定
+
+实体持久化于 `store.db.agents`（本地 JSON / 线上 D1 同形状）：
+`{id,name,factory,isLead,color,roleZh,roleEn,dutyZh,dutyEn,model,temperature,
+budgetTokens,capabilities[],playbooks[],permissions[],sandboxMode,
+verificationCriteria[],memoryScope,skills[],prompt,enabled}`。
+`skills[]` 仅保留为额外自由技能，项目能力必须走 `capabilities[]`；
+旧数据中的 `verification-skill` 迁移为 `verification`，缺失字段按默认岗位
+补齐且不覆盖用户已改值。
+
+默认绑定按岗位最小权限预填，例如：Daifuku=`how+noodle`/readonly/只读；
+Crumb=`brainmaxxing+noodle`/readonly/读+命令；Matcha=`noodle+pstack`/
+readonly/只读；Builder=`pstack`/worktree/读+写+命令；
+App tester=`playwright+verification`/container/读+浏览器+命令；
+Reviewer=`bombadil+playwright`/container/读+浏览器+命令；
+Gatekeeper=`verification+noodle`/readonly/读+合并（仍需人点头）；
+Gyoza/Prover=`verification+playwright`/container/读+浏览器+命令；
+Katsu/Scheduler=`noodle`/container/读+命令；Scribe/Reporter=
+`brainmaxxing`/readonly/只读。其余成员同理在注册表默认组织中逐人定义。
+
+字段约束：`temperature` 0–2；`budgetTokens` 为正整数单 Agent 上限；
+`verificationCriteria[]` 为该 Agent 交付/裁决前逐项核对标准；
+`memoryScope` 仅 `none|session|factory|global`，决定装配时注入哪一层
+记忆（none 不注入、session 仅本次、factory 本流水线、global 全厂规则）；
+`model` 留空 = 未配置该 Agent 模型（走全局 AI 配置/本地规则降级，明示）。
+
+#### 2.5.4 运行时装配顺序（runtimePlan）
+
+保存与读取时由后端按固定顺序生成派生 `runtimePlan`（不落库，避免与配置漂移）：
+1. 身份与槽位：factory、isLead、enabled；
+2. 能力绑定：校验 capability 存在，汇总能力状态与未接边界；
+3. Playbook 装配：校验 playbook 存在且与能力兼容；
+4. 工具授权求交：授权 ∩ 能力工具；
+5. 沙箱钳制：按 sandboxMode 移除不允许工具并记录 blocked 原因；
+6. 职责分离：领队不写代码、写者不合并、merge 需 Gatekeeper+人点头；
+7. 模型与预算：model/temperature/budgetTokens 形成调用上限；
+8. 验证门禁：verificationCriteria 注入交付/裁决清单；
+9. 记忆注入：按 memoryScope 选择注入层；
+10. 提示词装配：prompt + 能力/playbook/有效工具/验证标准/记忆范围摘要；
+11. 适配器解析：逐能力标注 local-logic/configured-only/simulated/
+    not-connected，未接运行时进入 `warnings[]`，不得伪装已运行。
+
+`GET /api/agents` 与增改响应返回配置 + `runtimePlan`；
+`GET /api/agents/:id/runtime-plan` 单独返回装配计划。配置中心右侧展示
+装配预览（有效工具、被拦截工具及原因、能力运行时状态、警告）；
+总览 Lead 卡与 Lead 抽屉同步显示能力、playbook、沙箱、有效工具与
+未接边界摘要。保存即持久化并同步总览、抽屉、Working here 与计数。
+
+#### 2.5.5 槽位、成员与校验
+
+- **Lead 槽位**：每条流水线一个 Lead，固定所属流水线、不可删除/移走
+  （409 `LEAD_NOT_DELETABLE` / `LEAD_FACTORY_FIXED`）；其余字段可改，
+  停用后总览置灰且有效工具为空。
+- **成员 Agent**：可新增、编辑、换流水线、删除、停用；新增默认按目标
+  流水线给最小权限只读绑定，再由用户扩权。
+- **校验**：名字必填 400 `NAME_REQUIRED`；流水线非法 400 `BAD_FACTORY`；
+  能力/playbook/工具/沙箱/记忆范围非法分别为 400 `BAD_CAPABILITY` /
+  `BAD_PLAYBOOK` / `BAD_PERMISSION` / `BAD_SANDBOX_MODE` /
+  `BAD_MEMORY_SCOPE`；playbook 与能力不兼容 400
+  `PLAYBOOK_CAPABILITY_MISMATCH`；温度/预算非法 400 `BAD_TEMPERATURE` /
+  `BAD_BUDGET`；Agent 不存在 404 `AGENT_NOT_FOUND`。
 
 ---
 
@@ -298,7 +415,13 @@ text 为文字头像+底色。持久化于 store，总览与顶栏同步。
 
 {leader:"Matcha（领队，只拆活不写代码）", roles:[{role,agent,scope}×4]}，见 §2。
 
-### 5.10 关系总览
+### 5.10 Agent 配置
+
+`store.db.agents[]`，字段与装配规则见 §2.5；`runtimePlan` 为派生值不落库。
+`isLead=true` 每厂恰一个（槽位不变量，删除/移厂被拒）；成员 `factory` 可变。
+未配置（null）时种入默认 21 个；旧形状启动时迁移补齐项目级字段。
+
+### 5.11 关系总览
 
 Ticket 1—N VerificationReport；Ticket N—1 Ticket(parent)；Feedback 1—0/1 Ticket；
 NightQueueItem N—1 Ticket；MemoryRule 独立（signature 唯一）；Budget entries 引用 ticketId 可空。
@@ -343,11 +466,19 @@ NightQueueItem N—1 Ticket；MemoryRule 独立（signature 唯一）；Budget e
 | GET | /api/profile | — | {profile} | — |
 | POST | /api/profile | Profile 字段子集 | {profile} | 400 BAD_AVATAR |
 | GET | /api/sandbox/sessions | — | {simulated,sessions[]}（§8） | — |
+| GET | /api/agents | — | {agents[]} 全部 Agent 配置 + runtimePlan（§2.5） | — |
+| GET | /api/agents/:id/runtime-plan | — | {agentId,runtimePlan} 装配计划 | 404 AGENT_NOT_FOUND |
+| POST | /api/agents | {name,factory?,roleZh?,...} 新增成员 | 201 {agent} | 400 NAME_REQUIRED/BAD_FACTORY |
+| POST | /api/agents/:id | 可编辑字段子集 | {agent} | 404 AGENT_NOT_FOUND；409 LEAD_FACTORY_FIXED |
+| DELETE | /api/agents/:id | — | {removed}（仅成员） | 404；409 LEAD_NOT_DELETABLE |
+| POST | /api/agents/reset | — | {agents[]} 恢复默认组织 | — |
 | GET | /api/budget | — | {limitTokens,spentTokens,remainingTokens,entries[最近50]} | — |
 
-错误码全表：TITLE_REQUIRED/GOAL_REQUIRED/UNKNOWN_STATUS/BAD_JSON/BAD_TIME/BAD_AVATAR（400）、
-SELF_VERIFICATION（403）、NOT_FOUND（404）、INVALID_TRANSITION/GATE_VERIFICATION_REQUIRED/
-ALREADY_CONVERTED/ALREADY_MERGED/ALREADY_QUEUED/NIGHT_DISABLED（409）、
+错误码全表：TITLE_REQUIRED/GOAL_REQUIRED/UNKNOWN_STATUS/BAD_JSON/BAD_TIME/BAD_AVATAR/
+NAME_REQUIRED/BAD_FACTORY/BAD_CAPABILITY/BAD_PLAYBOOK/PLAYBOOK_CAPABILITY_MISMATCH/
+BAD_PERMISSION/BAD_SANDBOX_MODE/BAD_MEMORY_SCOPE/BAD_TEMPERATURE/BAD_BUDGET（400）、
+SELF_VERIFICATION（403）、NOT_FOUND/AGENT_NOT_FOUND（404）、INVALID_TRANSITION/GATE_VERIFICATION_REQUIRED/
+ALREADY_CONVERTED/ALREADY_MERGED/ALREADY_QUEUED/NIGHT_DISABLED/LEAD_NOT_DELETABLE/LEAD_FACTORY_FIXED（409）、
 BUDGET_EXCEEDED（402）、BODY_TOO_LARGE（413）、INTERNAL（500）。
 
 ---
@@ -399,6 +530,12 @@ Build loop 主区五列看板与 Computers 按约 1.55:1 分高一屏完整。
 工单卡拖拽流转（非法/门禁拦截 toast 明示原因）、按钮流转、弹窗（New factory/人物卡编辑，
 毛玻璃+入场动效）、抽屉、toast、空状态虚线框+说明、焦点橙环、减动效支持、
 hash 直达工厂视图（如 #build-loop）。所有可点元素必须有真实功能，禁止假壳。
+点击语义定版：Lead 卡看人（分岗抽屉：成员、当前任务、历史、下指令），
+Factory 卡干活（进流水线工作区），New factory 下目标，GitHub 卡开仓库。
+Lead 抽屉当前/历史按岗取真实数据：Daifuku 待处理/已转反馈、Crumb 生效规则/巡检运行、
+Matcha 未合并工单/工单流转、Gyoza Proving 队列/验证报告、Katsu 夜班队列/晨报；
+下指令按岗路由：Daifuku 记反馈、Crumb 加规则、Matcha 拆活、
+Gyoza 建验证单并进 Proving、Katsu 建单入夜班队列。执行后抽屉刷新显示新数据。
 
 ### 7.6 人物卡
 
@@ -532,7 +669,15 @@ docs/design.md / spec.md   设计与规格
 test/                      node:test 13 个
 ```
 
-### 13.3 CI/CD 流水线
+### 13.3 开发流程（定版）
+
+1. 本地改代码（仓库唯一源码，先对本规格）；
+2. 同步到 Muse Space 预览，用户审看；
+3. 用户满意后才提交 PR 推送代码仓（token 推送，不逐次审批卡）；
+4. 合入 main 后流水线自动上线。
+未预览满意不推送、不上线；Muse 预览与仓库同一界面，不另起设计。
+
+### 13.4 CI/CD 流水线
 
 合入 main 自动上线，不手动部署、不逐次审批：push main（或 workflow_dispatch）→
 actions/checkout + setup-node 22 → `npm test` → `node deploy/cloudflare/build.mjs` →
@@ -540,13 +685,13 @@ cloudflare/wrangler-action deploy；并发组 deploy-production 防重叠；
 Secrets：CLOUDFLARE_API_TOKEN（Workers Scripts Edit + D1 Edit）、CLOUDFLARE_ACCOUNT_ID。
 推送走 GitHub token（repo+workflow 权限，安全存储），workflow 文件可由 token 推送。
 
-### 13.4 环境变量
+### 13.5 环境变量
 
 PORT（默认 4173）、DATA_FILE（默认 ./data/factory.json）、
 AI_API_KEY/AI_BASE_URL（默认 https://api.openai.com/v1）/AI_MODEL（不填走本地降级）、
 BUDGET_LIMIT_TOKENS（默认 1000000）。Node >= 18，零运行时依赖。
 
-### 13.5 测试策略
+### 13.6 测试策略
 
 node:test 13 个：状态机门禁、拆活四岗、验证打回/通过、记忆去重命中、预算拦截、
 五工厂（反馈/巡检/证明/夜班/人物卡/沙箱+Approve all/总览聚合）、HTTP 关键路径。

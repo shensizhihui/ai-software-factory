@@ -1,5 +1,8 @@
 # AI 软件工厂（AI Software Factory）
 
+**在线体验：https://ai-software-factory.ai-job-assistant-app.workers.dev**
+（Cloudflare Workers + D1 部署版；另有 Muse 版 Space「AI软件工厂」可直接体验）
+
 把「一个人指挥多个 Agent 写代码」做成一座可控工厂：**拆掉「等你」**——人只在 Needs you 出现，
 其余系统自己推进。领队只拆活、五条流水线各管一摊、**没证明不许合并**、**同一个错误只许犯一次**、
 夜里跑队列、早上看晨报。
@@ -90,6 +93,21 @@ test/                           13 个测试：门禁/拆活/验证/记忆/预�
 | GET/POST | `/api/profile` | 人物卡自定义 |
 | GET | `/api/sandbox/sessions` | Computers 沙箱会话（本地模拟明示） |
 | GET | `/api/budget` | 预算汇总 |
+
+## 部署上线
+
+Cloudflare 版在同级目录 `ai-software-factory-cf/`（Workers + D1）：
+构建脚本把本项目领域层与服务层打包成单文件 Worker，前端内嵌，
+状态存 D1 单行 JSON，逻辑与本地版一致、门禁真实；无 AI key 走本地规则降级。
+
+```bash
+cd ../ai-software-factory-cf
+npm run build                 # 生成 src/worker.js
+npm run db:migrate:remote     # D1 建表（首次需先 wrangler d1 create 并填 database_id）
+npm run deploy                # wrangler deploy
+```
+
+线上地址：https://ai-software-factory.ai-job-assistant-app.workers.dev
 
 ## 当前边界
 

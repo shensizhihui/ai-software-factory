@@ -24,6 +24,7 @@ function emptyDb() {
       avatarType: 'text', avatarValue: '', avatarColor: '#b45309',
     },
     budget: { spentTokens: 0, entries: [] },
+    agents: null, // null = 未配置，AgentService 首次启动种入默认五岗组织
   };
 }
 

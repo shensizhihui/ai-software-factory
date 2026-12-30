@@ -12,6 +12,73 @@ bombadil / brainmaxxing）。本项目为独立实现，只借鉴方法论，不
 正式集成前须逐项核对各项目 license（见 `docs/design.md` §11）。
 完整规格见 [docs/spec.md](docs/spec.md)，迭代先对规格再动手。
 
+
+## 核心逻辑（依据：土豆姐软件工厂配置 + 7 个参考项目；视频仅参考界面与交互）
+
+总原则：**拆掉「等你」**——人只下目标与在 Needs you 点头，其余系统推进；
+**没证明不许合并**；**同一个错误只许犯一次**。
+
+1. **组织图先行**：复述目标、画组织图、领队（Matcha）只拆活派活收活不写代码、每岗一摊责任可追溯。
+2. **技能包是操作系统**：pstack playbook 派活实现，how 先理解老代码，brainmaxxing 沉淀记忆改进技能。
+3. **没证明不合并**：五列看板 Planned → Building → Proving → Needs you → Merged，Proving 是核心工位；
+   真操作录 proof，人看证明点头，Gatekeeper 守门，验证者不自证。
+4. **同错只犯一次**：失败根因写成规则进 Memory，lint 固化并巡检存量，规则越长工厂越厚。
+5. **最后开夜班**：睡前 brief 入队，预算内跑队列，早上晨报验收。
+
+数据单向流动：**反馈 → 工单 → 证明 → 规则 → 夜班队列**。
+
+## 7 个参考项目如何融合（能力分层，不是复制代码）
+
+| 项目 | 类型 | 工厂层 | 融合方式 |
+|---|---|---|---|
+| noodle | 编排程序 | 编排层 | 领队拆活派活、队列与状态机调度 |
+| pstack | 技能包 | 操作系统层 | 60 技能 / 22 playbook / 24 原则，Builder 实现与 Matcha 拆活依据 |
+| how | 理解技能 | 理解层 | 改代码前读结构讲架构（Explorer / Daifuku） |
+| verification-skill | 验证模板 | 验证层 | 验收标准与 proof 格式（Gyoza / Prover / Gatekeeper） |
+| Playwright | 浏览器工具 | 操作层 | 真点击走用户路径并录证据（App tester / Recorder） |
+| bombadil | 探索工具 | 对抗层 | 属性随机探索试图搞坏（Reviewer） |
+| brainmaxxing | 记忆系统 | 记忆层 | 失败沉淀规则、技能改进（Crumb / Scribe / Reporter） |
+
+融合点在 **Agent 配置能力绑定**：每个 agent 在配置中心绑定项目能力、playbook、工具权限
+（读/写/命令/浏览器/合并）、沙箱模式（readonly/worktree/container）、模型/温度、预算上限、
+验证标准与记忆范围；后端能力注册表（`src/domain/capabilityRegistry.js`）生成 runtimePlan 装配预览：
+有效工具 = 授权 ∩ 能力提供 ∩ 沙箱钳制 ∩ 职责分离，被拦截项写明原因。
+
+## Agent 组织与配置
+
+五位 Lead（名字职责来自土豆姐配置）：Daifuku 管 Outer loop、Crumb 管 Slop patrol、
+Matcha 管 Build loop、Gyoza 管 Proof lab、Katsu 管 Night shift。
+成员为按职责拆分的默认编制（共 21 人，如 Ranker 打分、Router 转单、Linter 查规则、
+Scribe 沉淀、Prover 验证、Scheduler 调度、Reporter 晨报；Build 九成员覆盖拆活/理解/
+并行实现/真操作/对抗/证据/门禁）。成员是配置编制，不是独立进程。
+配置中心入口：总览「Agent 配置」、Lead 抽屉、详情侧栏；Lead 槽位固定不可删，
+其余名字/岗位/职责/能力/权限/沙箱/模型/预算/开关全可改，成员可增删，保存后总览同步。
+
+## 运行链路（从创建新工厂开始）
+
+1. 点虚线 New factory 输入目标 → 建父工单，Matcha 复述目标画组织图。
+2. 按 playbook 拆四岗子单带验收标准进 Planned，预算计量拦截。
+3. Building：Explorer 先讲架构，Builder 沙箱并行实现，Computers 四窗呈现过程，Crumb 同步巡检。
+4. Proving：真操作走用户路径、对抗探索、录 proof、逐项核验收；没过打回 Building 并沉淀规则。
+5. Needs you：人看证明 Approve，Gatekeeper 放行进 Merged，数据带更新。
+6. 未跑完交 Night shift 队列，预算内跑，Reporter 出晨报。
+
+## 真逻辑与模拟边界（如实标注，不冒充集成）
+
+- **真逻辑**：状态机门禁、领队拆活（有 AI key 走模型、无 key 本地规则降级明示）、反馈打分转单、
+  规则巡检、验证报告与打回率、记忆去重沉淀、预算拦截、夜班队列晨报、Agent 配置与能力装配校验、
+  双语/搜索、GitHub Actions 流水线部署。
+- **模拟明示**：验证为 mock 检查（Playwright 真录未接，界面标 simulated）、Computers 为本地模拟沙箱
+  （真 worktree/容器未接）、夜班手动触发（云端定时唤醒未接）、pstack/how 为 configured-only
+  （技能挂载与摸底执行未接）、bombadil 为 not-connected。接模型通路、真沙箱、Playwright、
+  夜班唤醒后才是完整真运行。
+
+## 开发流程（定版）
+
+本地改代码（先对 `docs/spec.md`）→ Muse 预览（搬仓库原文件，只换 API 适配）→
+满意后 PR 推送代码仓 → 合入 `main` 流水线自动测试部署上线。未预览满意不推送不上线。
+一套代码：本仓库唯一源码，前端一份 `public/index.html`，禁止三端各自重写。
+
 ## 五条流水线（各管一件事，不是五份看板）
 
 | 工厂 | Lead | 管什么 | 真实功能 |
@@ -31,7 +98,7 @@ bombadil / brainmaxxing）。本项目为独立实现，只借鉴方法论，不
 ```bash
 cd ai-software-factory
 npm start          # 默认 http://localhost:4173
-npm test           # 运行全部测试（node:test，13 个）
+npm test           # 运行全部测试（node:test，23 个）
 ```
 
 可选环境变量（见 `.env.example`）：`PORT`、`DATA_FILE`、
@@ -71,7 +138,7 @@ src/routes/router.js            REST API + 静态页
 public/index.html               单屏 Factory map 控制台（中英 i18n）
 docs/design.md                  详细设计文档
 docs/spec.md                    完整规格书（16 章：产品/组织/流水线/门禁/数据/API/界面/沙箱/夜班/预算/安全/工程/路线图/验收）
-test/                           13 个测试：门禁/拆活/验证/记忆/预算 + 五工厂/沙箱/HTTP
+test/                           23 个测试：门禁/拆活/验证/记忆/预算 + 五工厂/沙箱/HTTP + Agent 配置/能力绑定
 ```
 
 核心门禁写死在状态机：`proving -> needs_you` 与 `needs_you -> merged` 必须有最近一次
@@ -95,6 +162,7 @@ test/                           13 个测试：门禁/拆活/验证/记忆/预�
 | GET/POST | `/api/profile` | 人物卡自定义 |
 | GET | `/api/sandbox/sessions` | Computers 沙箱会话（本地模拟明示） |
 | GET | `/api/budget` | 预算汇总 |
+| GET/POST/DELETE | `/api/agents`，`/api/agents/:id`，`/api/agents/:id/runtime-plan` | Agent 配置中心与能力装配预览 |
 
 ## 单源码架构（三端关系）
 

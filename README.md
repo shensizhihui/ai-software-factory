@@ -1,10 +1,24 @@
 # AI 软件工厂（AI Software Factory）
 
-把「一个人指挥多个 Agent 写代码」做成一条可控流水线：领队只拆活、理解/开发/验证/记忆四岗分工、
-看板五列、**没证明不许合并**、**同一个错误只许犯一次**。
+把「一个人指挥多个 Agent 写代码」做成一座可控工厂：**拆掉「等你」**——人只在 Needs you 出现，
+其余系统自己推进。领队只拆活、五条流水线各管一摊、**没证明不许合并**、**同一个错误只许犯一次**、
+夜里跑队列、早上看晨报。
 
-灵感来自土豆姐（poteto）的软件工厂配置（noodle / pstack / how / verification-skill + Playwright + bombadil / brainmaxxing）。
-本项目为独立实现，只借鉴方法论，不复制上述项目代码；正式集成前须逐项核对各项目 license（见 `docs/design.md` §11）。
+灵感来自土豆姐（poteto）的软件工厂配置（noodle / pstack / how / verification-skill + Playwright +
+bombadil / brainmaxxing）。本项目为独立实现，只借鉴方法论，不复制上述项目代码；
+正式集成前须逐项核对各项目 license（见 `docs/design.md` §11）。
+
+## 五条流水线（各管一件事，不是五份看板）
+
+| 工厂 | Lead | 管什么 | 真实功能 |
+|---|---|---|---|
+| Outer loop | Daifuku | 输入 | 反馈收件箱打分排序、一键转工单标记来源 |
+| Slop patrol | Crumb | 存量质量 | 记忆规则启停、lint 式巡检真扫工单 |
+| Build loop | Matcha | 生产 | 五列看板拖拽流转、验证门禁、Approve all、Computers 四窗 |
+| Proof lab | Gyoza | 证明 | 验证报告中心、打回率、证明 token 占比 |
+| Night shift | Katsu | 时间 | 夜班队列、预算/开始时间、调度派工、晨报 |
+
+数据在工厂间流动：**反馈 → 工单 → 证明 → 规则 → 夜班队列**。
 
 ## 快速开始
 
@@ -13,40 +27,46 @@
 ```bash
 cd ai-software-factory
 npm start          # 默认 http://localhost:4173
-npm test           # 运行全部测试（node:test）
+npm test           # 运行全部测试（node:test，13 个）
 ```
 
-可选环境变量（见 `.env.example`）：
+可选环境变量（见 `.env.example`）：`PORT`、`DATA_FILE`、
+`AI_API_KEY` / `AI_BASE_URL` / `AI_MODEL`（不填则拆活走本地规则降级）、`BUDGET_LIMIT_TOKENS`。
 
-| 变量 | 说明 |
-|---|---|
-| `PORT` | 监听端口，默认 4173 |
-| `DATA_FILE` | 数据文件，默认 `./data/factory.json` |
-| `AI_API_KEY` / `AI_BASE_URL` / `AI_MODEL` | OpenAI 兼容模型接口；不填则拆活走本地规则降级 |
-| `BUDGET_LIMIT_TOKENS` | 全局 token 预算上限，默认 1000000 |
+## 界面
 
-## 演示流程（5 分钟）
+单屏 Factory map（不上下翻）：顶栏搜索（⌘K）与中/EN 切换、统计行与状态药丸
+（`N wait for a yes` / `✓ All approved`）、数据带三段（本月已合并橙色大数字 / 较上月倍数 /
+验证打回率、人物卡、最近五月柱状图）、Lead bots / Factories / GitHub 仓库三行卡。
+点工厂卡进入各自详情（左栏 Goal / Memory / Working here），点人物卡自定义显示名、
+中英文标签与头像（上传 / 预设 / 文字），点 New factory 下达目标由领队拆活。
+中英文切换即时生效并持久化，专有名词与用户输入保留原文。
 
-1. `npm start`，打开 `http://localhost:4173`。
-2. 输入目标（示例数据虚构，如「给示例商城加优惠券功能」），点「领队拆活」：
-   生成组织图与四张子工单（架构摸底 / 功能实现 / 验证证明 / 规则沉淀），落在 Planned 列。
-3. 把「功能实现」工单点「开始做」→ Building，再点「提交证明」→ Proving。
-4. 点「尝试进 Needs you（门禁）」：被拦截——没有验证报告，没证明不许合并。
-5. 点「验证失败(模拟)」：工单被打回 Building，页面下方记忆区自动多一条规则。
-6. 再次流转到 Proving，点「验证通过」：自动进 Needs you。
-7. 点「点头合并」→ Merged。顶部可见预算消耗（拆活与验证均计量）。
+Computers 四窗是沙箱会话的呈现（chat / code / proof / metrics）：当前为**本地模拟适配器**
+基于真实工单/验证/预算数据生成同形状内容并明示未接真实沙箱；
+接 worktree/容器与 Playwright 录制时替换 `src/services/sandboxService.js` 的 adapter 即可。
+
+## 演示流程
+
+1. 打开首页看 Factory map：几件事等你、其余在跑。
+2. Outer loop 新增一条反馈，看打分排序，点「转工单」。
+3. Build loop 把工单拖到 Building → Proving，点「尝试进 Needs you」被门禁拦截。
+4. 「验证失败(模拟)」打回并自动沉淀规则；Slop patrol 里能看到并跑巡检。
+5. 再次 Proving 后「验证通过」进 Needs you，总览药丸变 `1 wait for a yes`，点 Approve all 合并。
+6. Proof lab 看报告与打回率；Night shift 把工单入队、启用、跑一轮看晨报。
 
 ## 架构
 
 ```text
-server.js                  薄入口：组装并监听
-src/domain/stateMachine.js 五列状态机 + 门禁（纯函数）
-src/repositories/store.js  JSON 文件仓储（可换 Postgres）
-src/services/              工单 / 领队拆活 / 验证 / 记忆 / 预算 / 模型可插拔层
-src/routes/router.js       REST API + 静态看板
-public/index.html          黑金五列看板控制台
-docs/design.md             详细设计文档（架构图、数据模型、API、安全、夜班、路线图）
-test/factory.test.js       状态机门禁、拆活、验证打回、记忆沉淀、预算测试
+server.js                       薄入口：组装并监听
+src/domain/stateMachine.js      五列状态机 + 门禁（纯函数）
+src/repositories/store.js       JSON 文件仓储（可换 Postgres）
+src/services/                   工单/拆活/验证/记忆/预算/模型层
+                                + feedback/patrol/proof/night/profile/sandbox/overview
+src/routes/router.js            REST API + 静态页
+public/index.html               单屏 Factory map 控制台（中英 i18n）
+docs/design.md                  详细设计文档
+test/                           13 个测试：门禁/拆活/验证/记忆/预算 + 五工厂/沙箱/HTTP
 ```
 
 核心门禁写死在状态机：`proving -> needs_you` 与 `needs_you -> merged` 必须有最近一次
@@ -57,18 +77,23 @@ test/factory.test.js       状态机门禁、拆活、验证打回、记忆沉�
 
 | 方法 | 路径 | 说明 |
 |---|---|---|
-| GET | `/api/health` | 健康检查 |
-| GET | `/api/board` | 五列看板聚合 |
-| POST | `/api/goals` | 领队拆活 `{goal}` |
-| POST | `/api/tickets` | 新建工单 |
-| POST | `/api/tickets/:id/transition` | 状态流转 `{to}`（过门禁） |
-| POST | `/api/tickets/:id/verify` | 验证岗执行验证 |
-| GET | `/api/memory-rules` | 记忆规则列表 |
+| GET | `/api/health` · `/api/overview` · `/api/board` | 健康 / Factory map 聚合 / 五列看板 |
+| GET | `/api/search?q=` | 搜索工单/反馈/规则 |
+| POST | `/api/goals` | 领队拆活 `{goal, lang}` |
+| POST | `/api/approve-all` | 一次点头合并全部 Needs you |
+| POST/GET | `/api/tickets`，`/api/tickets/:id/transition|verify` | 工单与流转/验证（过门禁） |
+| GET/POST | `/api/feedback`，`/api/feedback/:id/convert` | Outer loop 反馈与转工单 |
+| GET/POST | `/api/memory-rules`，`/api/memory-rules/:id/toggle` | 规则与启停 |
+| GET/POST | `/api/patrol`，`/api/patrol/run` | Slop patrol 巡检 |
+| GET | `/api/proof` | Proof lab 报告与统计 |
+| GET/POST | `/api/night`，`/api/night/settings|queue|run` | Night shift 队列/设置/调度晨报 |
+| GET/POST | `/api/profile` | 人物卡自定义 |
+| GET | `/api/sandbox/sessions` | Computers 沙箱会话（本地模拟明示） |
 | GET | `/api/budget` | 预算汇总 |
 
-## 当前边界（MVP）
+## 当前边界
 
 - 验证为 mock 执行（按验收标准生成检查报告）；真实 Playwright 录制证据为二期。
-- 拆活无 AI key 时为本地规则模板；配 `AI_*` 后走模型拆活，失败自动降级。
-- 夜班队列、云端 sandbox、网络白名单为三期；预算账本与门禁已先行落地。
-- 示例数据全部虚构并标注，不含任何真实个人信息。
+- Computers 为本地模拟沙箱适配器；真实 worktree/容器隔离为二期，接口已预留。
+- 夜班本地手动调度（真实推进状态机与验证）；云端 cron 唤醒为三期。
+- 示例数据全部虚构，不含任何真实个人信息。

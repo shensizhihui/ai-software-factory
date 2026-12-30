@@ -9,6 +9,13 @@ const { MemoryService } = require('./src/services/memoryService');
 const { AiClient } = require('./src/services/aiClient');
 const { LeaderService } = require('./src/services/leaderService');
 const { VerificationService } = require('./src/services/verificationService');
+const { FeedbackService } = require('./src/services/feedbackService');
+const { PatrolService } = require('./src/services/patrolService');
+const { ProofService } = require('./src/services/proofService');
+const { NightService } = require('./src/services/nightService');
+const { ProfileService } = require('./src/services/profileService');
+const { SandboxService, LocalSimulatedSandboxAdapter } = require('./src/services/sandboxService');
+const { OverviewService } = require('./src/services/overviewService');
 const { createHandler } = require('./src/routes/router');
 
 function buildApp(overrides = {}) {
@@ -19,8 +26,16 @@ function buildApp(overrides = {}) {
   const ai = new AiClient(overrides.ai ?? config.ai);
   const leader = new LeaderService({ tickets, budget, ai });
   const verification = new VerificationService({ store, tickets, memory, budget });
-  const handler = createHandler({ tickets, leader, verification, memory, budget, ai });
-  return { store, tickets, budget, memory, ai, leader, verification, handler };
+  const feedback = new FeedbackService({ store, tickets });
+  const patrol = new PatrolService({ store, memory });
+  const proof = new ProofService({ store });
+  const night = new NightService({ store, tickets, verification });
+  const profile = new ProfileService(store);
+  const sandbox = new SandboxService(overrides.sandboxAdapter ?? new LocalSimulatedSandboxAdapter(store));
+  const overview = new OverviewService({ store, feedback, patrol, proof, night, budget });
+  const services = { tickets, leader, verification, memory, budget, ai, feedback, patrol, proof, night, profile, sandbox, overview };
+  const handler = createHandler(services);
+  return { store, ...services, handler };
 }
 
 if (require.main === module) {

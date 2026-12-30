@@ -1,125 +1,453 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI 软件工厂 · 控制台</title>
+<title>AI Software Factory</title>
 <style>
-  :root{--bg:#000;--panel:#0d0c0a;--gold:#d4b36a;--gold2:#f0d99a;--text:#ece7db;--muted:#9a937f;--line:#2a2517;--bad:#e07856;--ok:#8fbf6f}
-  *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Serif SC",Georgia,serif}
-  header{padding:22px 28px 10px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px}
-  h1{margin:0;font-size:24px;letter-spacing:.18em;color:var(--gold2);font-weight:600}
-  .sub{color:var(--muted);font-size:13px;letter-spacing:.08em}
-  .bar{display:flex;gap:10px;padding:16px 28px;flex-wrap:wrap;align-items:center}
-  input,textarea{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:2px;font:inherit;font-size:14px}
-  #goal{flex:1;min-width:280px}
-  button{background:transparent;border:1px solid var(--gold);color:var(--gold2);padding:9px 16px;cursor:pointer;font:inherit;font-size:13px;letter-spacing:.1em;border-radius:2px}
-  button:hover{background:rgba(212,179,106,.12)}
-  button.small{padding:4px 9px;font-size:12px;letter-spacing:0}
-  #msg{padding:0 28px;color:var(--gold);font-size:13px;min-height:20px}
-  #msg.err{color:var(--bad)}
-  .board{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;padding:8px 28px 24px}
-  @media(max-width:1100px){.board{grid-template-columns:repeat(2,1fr)}}
-  .col{background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--gold);padding:12px;min-height:300px}
-  .col h2{margin:2px 0 12px;font-size:14px;letter-spacing:.14em;color:var(--gold2);display:flex;justify-content:space-between}
-  .col h2 span{color:var(--muted)}
-  .card{border:1px solid var(--line);background:#12100c;padding:11px;margin-bottom:10px}
-  .card .t{font-size:14px;line-height:1.5}
-  .meta{color:var(--muted);font-size:12px;margin:6px 0;line-height:1.6}
-  .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-  section.panel{margin:0 28px 28px;border:1px solid var(--line);background:var(--panel);padding:16px 20px}
-  section.panel h2{margin:0 0 10px;font-size:15px;letter-spacing:.14em;color:var(--gold2)}
-  .rule{border-left:2px solid var(--gold);padding:6px 12px;margin:8px 0;font-size:13px;line-height:1.6}
-  .rule .hits{color:var(--bad)}
-  footer{padding:0 28px 26px;color:var(--muted);font-size:12px}
+:root{--bg:#0a0a0b;--panel:#17181a;--card:#1d1e21;--card2:#232428;--line:#2e2f34;--text:#f4f4f5;--muted:#a1a1aa;--dim:#6b6b73;--orange:#ff7a1a;--green:#4ade80;--amber:#f5b04c;--brown:#2a1d10}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{background:radial-gradient(1000px 500px at 70% -10%,rgba(255,122,26,.08),transparent),var(--bg);color:var(--text);font:14px/1.45 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+button{font:inherit;color:inherit;background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:#4b4c53}
+button.primary{background:linear-gradient(180deg,#ffb066,#ff7a1a);color:#1a0e02;border:none;font-weight:700}
+button.white{background:#fff;color:#111;border:none;font-weight:700}
+button.small{padding:3px 9px;font-size:12px;border-radius:7px}
+input,textarea,select{font:inherit;color:var(--text);background:#101012;border:1px solid var(--line);border-radius:9px;padding:8px 11px;width:100%}
+a{color:inherit;text-decoration:none}
+.muted{color:var(--muted)}.dim{color:var(--dim)}.orange{color:var(--orange)}.green{color:var(--green)}.amber{color:var(--amber)}
+#app{height:100vh;display:flex;flex-direction:column;padding:10px 14px;gap:8px}
+header{display:flex;align-items:center;gap:12px;flex:none}
+.dots{display:flex;gap:7px}.dots i{width:12px;height:12px;border-radius:50%}
+.avatar{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-weight:800;overflow:hidden;flex:none;border:2px solid var(--line);cursor:pointer;background:#333}
+.avatar img{width:100%;height:100%;object-fit:cover}
+h1{font-size:21px;letter-spacing:.2px}.subtitle{color:var(--dim);font-size:12px}
+.search{margin-left:auto;width:280px;position:relative}.search span{position:absolute;right:10px;top:8px;color:var(--dim);font-size:12px}
+.lang{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}.lang button{border:none;border-radius:0;background:transparent;padding:6px 12px}.lang button.on{background:var(--card2);color:var(--orange);font-weight:700}
+.brand{font-weight:800;display:flex;gap:8px;align-items:center}.brand i{width:24px;height:24px;border-radius:50%;background:#fff;display:inline-block}
+#main{flex:1;display:flex;gap:10px;min-height:0}
+#rail{width:44px;flex:none;display:flex;flex-direction:column;gap:6px;align-items:center;padding-top:6px}
+#rail button{width:36px;height:36px;padding:0;display:grid;place-items:center;background:transparent;border:none;color:var(--muted);font-size:16px}
+#rail button.on{background:var(--card2);color:var(--text);box-shadow:inset 2px 0 var(--orange)}
+#view{flex:1;min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px}
+.statsline{display:flex;align-items:center;gap:10px;flex:none;color:var(--muted)}
+.statsline b{color:var(--text);font-size:16px}
+.pill{margin-left:auto;border-radius:10px;padding:6px 14px;font-weight:700;border:1px solid}
+.pill.ok{color:var(--green);border-color:#14532d;background:#0c2417}
+.pill.wait{color:var(--amber);border-color:#713f12;background:#2a1d10}
+.band{flex:none;display:grid;grid-template-columns:1.5fr 1.1fr 1.3fr;gap:18px;align-items:center;padding:12px 18px;border:1px solid var(--line);border-radius:16px;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:22px 22px;background-color:#101012}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.metric .num{font-size:40px;font-weight:800;line-height:1.05}
+.metric .lab{color:var(--muted);font-size:12px}
+.person{display:flex;gap:14px;align-items:center;background:linear-gradient(180deg,#26272b,#1b1c1f);border:1px solid var(--line);border-radius:16px;padding:14px 18px;cursor:pointer;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.person .avatar{width:72px;height:72px;font-size:20px}
+.person h2{font-size:24px}.person .tag{color:var(--muted)}
+.chart{display:flex;align-items:flex-end;gap:10px;height:104px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%}
+.bar .v{font-size:12px;font-weight:700}.bar .m{color:var(--dim);font-size:12px}
+.bar i{display:block;width:100%;border-radius:7px;background:linear-gradient(180deg,#8a5632,#6b3f22);min-height:5px}
+.bar:last-child i{background:linear-gradient(180deg,#ffa04d,#ff7a1a)}
+.rows{flex:1;min-height:0;display:grid;grid-template-rows:1fr 1.25fr .8fr;gap:8px}
+.row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;min-height:0;position:relative}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:0;overflow:hidden;position:relative;box-shadow:inset 0 1px rgba(255,255,255,.05)}
+.card.click{cursor:pointer;transition:transform .15s,border-color .15s}.card.click:hover{transform:translateY(-2px);border-color:#4b4c53}
+.card::before{content:"";position:absolute;top:0;left:14px;right:14px;height:2px;border-radius:2px;background:var(--accent,transparent)}
+.card h3{font-size:15px;display:flex;align-items:center;gap:8px}
+.icon{width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-weight:800;color:#111;flex:none}
+.duty{color:var(--muted);font-size:12px;margin:2px 0 8px 34px}
+.agents{display:flex;gap:3px;flex-wrap:wrap;margin:7px 0}
+.agents i{width:13px;height:13px;border-radius:4px;display:inline-block}
+.statusline{font-size:12px}.action{color:var(--muted);font-size:12px;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.repo{background:linear-gradient(180deg,#262019,#1d1a16)}
+.newfactory{border-style:dashed;display:grid;place-items:center;text-align:center;cursor:pointer;color:var(--muted)}
+.newfactory .plus{font-size:34px;color:var(--dim)}
+.detailhead{display:flex;align-items:center;gap:12px;flex:none}
+.detailhead h2{font-size:19px}
+.detail{flex:1;min-height:0;display:flex;gap:14px}
+.side{width:215px;flex:none;overflow:hidden;display:flex;flex-direction:column;gap:12px}
+.side h4{color:var(--muted);font-weight:600;font-size:13px;margin-bottom:5px}
+.side .goal{font-weight:800;font-size:16px;line-height:1.35}
+.side li{list-style:none;padding:3px 0;color:#e4e4e7;font-size:13px}
+.member{display:flex;gap:9px;align-items:center;padding:4px 0}
+.member b{font-size:13px}.member span{display:block;color:var(--muted);font-size:12px}
+.board{flex:1;display:grid;grid-template-columns:repeat(5,1fr);gap:10px;min-height:0}
+.col{background:#121214;border:1px solid var(--line);border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:8px;min-height:0}
+.col.needs{background:linear-gradient(180deg,#2e2011,#1d1509);border-color:#5b3d16}
+.col h3{font-size:14px;display:flex;justify-content:space-between}.col.needs h3{color:var(--amber)}
+.col .list{overflow-y:auto;display:flex;flex-direction:column;gap:8px;min-height:0;scrollbar-width:thin}
+.tcard{background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:9px 11px;cursor:grab}
+.tcard b{font-size:13px;display:block;line-height:1.35}
+.tcard .meta{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:12px;margin:5px 0}
+.tcard .meta .no{margin-left:auto;color:var(--dim)}
+.progress{height:3px;border-radius:3px;background:#333;margin-top:7px;overflow:hidden}.progress i{display:block;height:100%}
+.tcard .ops{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.empty{border:1px dashed var(--line);border-radius:11px;padding:14px;color:var(--dim);text-align:center;font-size:12px}
+.computers{flex:none}
+.computers h4{margin-bottom:6px}.computers h4 span{color:var(--muted);font-weight:400}
+.windows{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.win{border-radius:13px;padding:2px;background:linear-gradient(135deg,#3b4a8a,#7c3aed 55%,#b45309);cursor:pointer}
+.win .inner{background:linear-gradient(180deg,#14151c,#101016 70%,#1c2438);border-radius:11px;padding:8px 11px;height:118px;overflow:hidden}
+.win .whead{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:12px;margin-bottom:6px}
+.win .whead i{width:8px;height:8px;border-radius:50%}
+.win .whead b{margin:0 auto;color:#d4d4d8}
+.win pre{font:11px/1.5 ui-monospace,Menlo,monospace;color:#c4b5fd;white-space:pre-wrap}
+.win .line{font-size:12px;padding:2px 0;color:#e4e4e7}
+.bubble{display:inline-block;border-radius:9px;padding:3px 9px;margin:2px 0;font-size:12px;background:#2b2c31}
+.bubble.blue{background:#2563eb;color:#fff}
+.panel{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px}
+.item .grow{flex:1;min-width:0}.item b{display:block}
+.score{font-size:22px;font-weight:800;color:var(--orange);width:52px;text-align:center;flex:none}
+.switch{width:42px;height:23px;border-radius:20px;background:#333;position:relative;flex:none;cursor:pointer;border:1px solid var(--line)}
+.switch::after{content:"";position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:#a1a1aa;transition:.15s}
+.switch.on{background:#14532d}.switch.on::after{left:21px;background:var(--green)}
+.bigstats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.bigstats .card .num{font-size:32px;font-weight:800}
+form.inline{display:flex;gap:8px}form.inline input{flex:1}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);display:grid;place-items:center;z-index:50}
+.modal .box{width:min(640px,94vw);max-height:92vh;overflow-y:auto;background:#1b1c1f;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.modal h2{margin-bottom:12px}
+.field{margin-bottom:12px}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:5px}
+.presets{display:flex;gap:8px;flex-wrap:wrap}
+.presets button{width:46px;height:46px;font-size:20px;border-radius:50%}
+.presets button.on{outline:2px solid var(--orange)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#26272b;border:1px solid var(--line);padding:10px 18px;border-radius:12px;z-index:60;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.flow{flex:none;color:var(--dim);font-size:12px;text-align:center}
+@media(max-width:900px){
+ .search{display:none}.band{grid-template-columns:1fr;gap:8px;padding:10px}.metric .num{font-size:26px}
+ .person{padding:8px 12px}.person .avatar{width:48px;height:48px}.chart{height:64px}
+ .row{grid-template-columns:repeat(5,minmax(150px,1fr));overflow-x:auto}
+ .board{grid-template-columns:repeat(5,minmax(190px,1fr));overflow-x:auto}
+ .side{display:none}.windows{grid-template-columns:repeat(2,1fr)}
+ .grid2,.bigstats{grid-template-columns:1fr 1fr}h1{font-size:16px}.brand{display:none}
+}
 </style>
 </head>
 <body>
-<header>
-  <h1>AI 软件工厂</h1>
-  <div class="sub">没证明不许合并 · 同一个错误只许犯一次 · <span id="budget">预算加载中</span></div>
-</header>
-
-<div class="bar">
-  <input id="goal" placeholder="输入目标，领队拆活（示例：给示例商城加优惠券功能）">
-  <button id="split">领队拆活</button>
-  <button id="refresh">刷新看板</button>
-</div>
-<div id="msg"></div>
-
-<main class="board" id="board"></main>
-
-<section class="panel">
-  <h2>记忆规则（brainmaxxing）</h2>
-  <div id="rules"><span class="sub">暂无规则。验证失败会自动沉淀。</span></div>
-</section>
-
-<footer>示例数据均为虚构。验证为 MVP mock：正式版由 Playwright 真操作并录制证据。夜班队列为下一期。</footer>
-
+<div id="app"></div>
+<div id="modal"></div>
+<div id="toast"></div>
 <script>
-const COLS = [
-  ['planned','Planned'],['building','Building'],['proving','Proving'],
-  ['needs_you','Needs you'],['merged','Merged']
-];
-const NEXT = {
-  planned: [['building','开始做']],
-  building: [['proving','提交证明']],
-  proving: [['needs_you','尝试进 Needs you（门禁）'],['building','打回']],
-  needs_you: [['merged','点头合并'],['building','打回']],
-  merged: []
+'use strict';
+const I18N = {
+zh:{factoryMap:'Factory map',leadBots:'个 lead bots',agents:'agents',factories:'个 factories',repos:'个 GitHub repos',allApproved:'✓ All approved',waitYes:n=>`${n} 件等你点头`,nothingWaits:'没有事等你 · 其余在跑',approveAll:'Approve all',mergedMonth:'本月已合并工单',vsLast:'较上月倍数',rejectRate:'验证打回率',everythingYes:'✓ Everything has a yes',search:'Search',newFactory:'New factory',working:'working',needYes:'need a yes',goal:'Goal',memory:'Memory',workingHere:'Working here',back:'‹ Factory map',runsIt:'负责',computers:'Computers',onOneAgent:'台开着 · 一人一台',simulated:'本地模拟沙箱 · 未接真实沙箱',whatFactory:'这个工厂要做什么？',goalPlaceholder:'输入目标，领队 Matcha 拆活…',split:'领队拆活',cancel:'取消',close:'关闭',save:'保存',editProfile:'自定义人物卡',displayName:'显示名',taglineZh:'中文标签',taglineEn:'英文标签',avatar:'头像',upload:'上传图片',preset:'预设头像',textAvatar:'文字头像',color:'底色',addFeedback:'新增反馈',feedbackTitle:'反馈标题',feedbackDetail:'细节（可选）',convert:'转工单',converted:'已转工单',inbox:'收件箱',addRule:'新增规则',ruleTitle:'规则标题',runPatrol:'跑一次巡检',patrolFindings:'巡检发现',noFindings:'巡检无发现，存量干净',activeRules:'生效规则',proofReports:'验证报告',passed:'通过',failed:'打回',proofShare:'证明 token 占比',verifyNow:'发起验证',nightQueue:'夜班队列',enableNight:'启用夜班',startTime:'开始时间',nightBudget:'夜班预算 tokens',runNight:'立即跑一轮夜班',morningReport:'晨报',enqueue:'加入夜班',queued:'排队中',remove:'移除',addTicket:'手动建单',ticketTitle:'工单标题',criteria:'验收标准（逗号分隔）',create:'创建',del:'删除',nextUp:'Next up',writingFix:'Writing the fix',tryingBreak:'Trying to break it',clicking:'Clicking through it',mergedProof:'✓ Merged, with proof',budget:'预算',spent:'已用',flow:'反馈 → 工单 → 证明 → 规则 → 夜班队列',empty:'暂无',verifyPass:'验证通过',verifyFail:'验证失败(模拟)',merge:'点头合并',start:'开始做',submitProof:'提交证明',tryNeeds:'尝试进 Needs you',duty:'职责',output:{converted:'已转工单',rules:'条规则',merged:'已合并',proofsPassed:'证明通过',morningReports:'份晨报'},factoryGoal:{'outer-loop':'听清用户，先排对优先级','slop-patrol':'同一个错误只许犯一次','build-loop':'每张工单都带视频证明','proof-lab':'没证明，不许合并','night-shift':'睡醒时，PR 已落地'},members:{'outer-loop':[['Daifuku','读反馈'],['Ranker','打分排序'],['Router','转工单']],'slop-patrol':[['Crumb','巡检'],['Linter','查规则'],['Scribe','沉淀教训']],'build-loop':[['Lead','拆活'],['Explorer','读代码'],['Builder 1','写修复'],['Builder 2','写修复'],['Builder 3','写修复'],['App tester','真操作'],['Reviewer','试图搞坏它'],['Recorder','保存证明'],['Gatekeeper','等你点头']],'proof-lab':[['Gyoza','要证明'],['Prover','逐项验证'],['Recorder','录制证据']],'night-shift':[['Katsu','夜里干活'],['Scheduler','调度派工'],['Reporter','写晨报']]}},
+en:{factoryMap:'Factory map',leadBots:'lead bots',agents:'agents',factories:'factories',repos:'GitHub repos',allApproved:'✓ All approved',waitYes:n=>`${n} wait for a yes`,nothingWaits:'Nothing waits for you · the rest is running',approveAll:'Approve all',mergedMonth:'Tickets merged this month',vsLast:'vs last month',rejectRate:'Proof reject rate',everythingYes:'✓ Everything has a yes',search:'Search',newFactory:'New factory',working:'working',needYes:'need a yes',goal:'Goal',memory:'Memory',workingHere:'Working here',back:'‹ Factory map',runsIt:'runs it',computers:'Computers',onOneAgent:'on, one per agent',simulated:'Local simulated sandbox · not a real sandbox yet',whatFactory:'What should this factory do?',goalPlaceholder:'Enter a goal, Matcha splits it…',split:'Split goal',cancel:'Cancel',close:'Close',save:'Save',editProfile:'Customize profile card',displayName:'Display name',taglineZh:'Chinese tagline',taglineEn:'English tagline',avatar:'Avatar',upload:'Upload image',preset:'Preset',textAvatar:'Text avatar',color:'Color',addFeedback:'Add feedback',feedbackTitle:'Feedback title',feedbackDetail:'Detail (optional)',convert:'To ticket',converted:'Converted',inbox:'Inbox',addRule:'Add rule',ruleTitle:'Rule title',runPatrol:'Run patrol',patrolFindings:'Patrol findings',noFindings:'No findings — stock is clean',activeRules:'Active rules',proofReports:'Proof reports',passed:'Passed',failed:'Rejected',proofShare:'Proof token share',verifyNow:'Verify now',nightQueue:'Night queue',enableNight:'Enable night shift',startTime:'Start time',nightBudget:'Night budget tokens',runNight:'Run night shift now',morningReport:'Morning report',enqueue:'Queue for night',queued:'Queued',remove:'Remove',addTicket:'New ticket',ticketTitle:'Ticket title',criteria:'Acceptance criteria (comma separated)',create:'Create',del:'Delete',nextUp:'Next up',writingFix:'Writing the fix',tryingBreak:'Trying to break it',clicking:'Clicking through it',mergedProof:'✓ Merged, with proof',budget:'Budget',spent:'spent',flow:'Feedback → Tickets → Proof → Rules → Night queue',empty:'Empty',verifyPass:'Verify: pass',verifyFail:'Verify: fail (sim)',merge:'Approve & merge',start:'Start',submitProof:'Submit proof',tryNeeds:'Try Needs you (gate)',duty:'Duty',output:{converted:'converted',rules:'rules live',merged:'merged',proofsPassed:'proofs passed',morningReports:'morning reports'},factoryGoal:{'outer-loop':'Hear users, rank what matters','slop-patrol':'Same mistake only once','build-loop':'Every PR comes with a video proof','proof-lab':'No proof, no merge','night-shift':'Wake up to landed PRs'},members:{'outer-loop':[['Daifuku','Reading feedback'],['Ranker','Scoring'],['Router','Routing tickets']],'slop-patrol':[['Crumb','Patrolling'],['Linter','Checking rules'],['Scribe','Depositing lessons']],'build-loop':[['Lead','Splitting the work'],['Explorer','Reading the code'],['Builder 1','Writing the fix'],['Builder 2','Writing the fix'],['Builder 3','Writing the fix'],['App tester','Clicking through it'],['Reviewer','Trying to break it'],['Recorder','Saving the clip'],['Gatekeeper','Wait for your yes']],'proof-lab':[['Gyoza','Asking for proof'],['Prover','Verifying'],['Recorder','Recording evidence']],'night-shift':[['Katsu','Working at night'],['Scheduler','Dispatching'],['Reporter','Writing the report']]}},
 };
-const $ = (s) => document.querySelector(s);
-function say(text, err=false){ const m=$('#msg'); m.textContent=text; m.className=err?'err':''; }
-async function api(path, opts={}){
-  const res = await fetch(path, {headers:{'Content-Type':'application/json'}, ...opts});
-  const data = await res.json();
-  if(!res.ok) throw new Error(data.error || res.status);
+let lang = localStorage.getItem('factory-lang') || 'zh';
+const t = () => I18N[lang];
+let state = { view:'map', factory:null, overview:null, board:null, feedback:null, patrol:null, rules:[], proof:null, night:null, sandbox:null, profile:null };
+const $ = (s, el=document) => el.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(path, opts={}) {
+  const res = await fetch(path, { headers:{'Content-Type':'application/json'}, ...opts, body: opts.body ? JSON.stringify(opts.body) : undefined });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || res.statusText);
   return data;
 }
-async function act(fn){ try{ await fn(); await load(); }catch(e){ say(e.message, true); } }
-
+function toast(msg){ const el=$('#toast'); el.innerHTML=`<div class="toast">${esc(msg)}</div>`; setTimeout(()=>el.innerHTML='',3200); }
+async function act(fn){ try{ await fn(); await load(); render(); }catch(e){ toast(e.message); } }
 async function load(){
-  const board = await api('/api/board');
-  $('#budget').textContent = `预算已用 ${board.budget.spentTokens} / ${board.budget.limitTokens} tokens`;
-  $('#board').innerHTML = COLS.map(([key,label])=>{
-    const cards = board.columns[key].tickets.map(t=>`
-      <div class="card">
-        <div class="t">${escapeHtml(t.title)}</div>
-        <div class="meta">${t.role} · ${escapeHtml(t.assignee)}<br>
-        验收 ${t.acceptanceCriteria.length} 条 · 已用 ${t.spentTokens}/${t.budgetTokens} tokens</div>
-        <div class="acts">
-          ${NEXT[key].map(([to,label2])=>`<button class="small" data-move="${t.id}|${to}">${label2}</button>`).join('')}
-          ${key==='proving' ? `<button class="small" data-verify="${t.id}|pass">验证通过</button>
-                               <button class="small" data-verify="${t.id}|fail">验证失败(模拟)</button>` : ''}
-        </div>
-      </div>`).join('');
-    return `<div class="col"><h2>${label}<span>${board.columns[key].tickets.length}</span></h2>${cards}</div>`;
-  }).join('');
-  const {rules} = await api('/api/memory-rules');
-  $('#rules').innerHTML = rules.length ? rules.map(r=>`
-    <div class="rule"><b>${escapeHtml(r.title)}</b> <span class="hits">命中 ${r.hits} 次</span><br>
-    ${escapeHtml(r.detail)}<br><span class="sub">${escapeHtml(r.lintHint||'')}</span></div>`).join('')
-    : '<span class="sub">暂无规则。验证失败会自动沉淀。</span>';
-  document.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>{
-    const [id,to]=b.dataset.move.split('|');
-    act(async()=>{ await api(`/api/tickets/${id}/transition`,{method:'POST',body:JSON.stringify({to})}); say('流转成功'); });
-  });
-  document.querySelectorAll('[data-verify]').forEach(b=>b.onclick=()=>{
-    const [id,simulate]=b.dataset.verify.split('|');
-    act(async()=>{
-      const r = await api(`/api/tickets/${id}/verify`,{method:'POST',body:JSON.stringify({simulate})});
-      say(r.report.verdict==='passed' ? '验证通过，已进 Needs you' : '验证失败，已打回 Building 并沉淀规则');
-    });
-  });
+  const [overview, board, feedback, patrol, proof, night, sandbox] = await Promise.all([
+    api('/api/overview'), api('/api/board'), api('/api/feedback'), api('/api/patrol'),
+    api('/api/proof'), api('/api/night'), api('/api/sandbox/sessions')]);
+  Object.assign(state, { overview, board, feedback, patrol, proof, night, sandbox, profile: overview.profile });
+  state.rules = (await api('/api/memory-rules')).rules;
 }
-function escapeHtml(s){ return String(s??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-$('#split').onclick=()=>act(async()=>{
-  const goal=$('#goal').value.trim(); if(!goal) throw new Error('先输入目标');
-  const r=await api('/api/goals',{method:'POST',body:JSON.stringify({goal})});
-  say(`领队已拆活（${r.source==='ai'?'模型拆活':'本地规则降级'}）：${r.tickets.length} 张子工单`);
-});
-$('#refresh').onclick=()=>act(load);
-load().catch(e=>say(e.message,true));
+const COLORS=['#3b82f6','#f97316','#22c55e','#eab308','#a855f7','#06b6d4','#ec4899','#f43f5e'];
+const PRESETS={fox:'🦊',cat:'🐱',owl:'🦉',robot:'🤖',star:'⭐',wave:'🌊'};
+function avatarHtml(p, size){
+  if(p.avatarType==='upload' && p.avatarValue) return `<div class="avatar" ${size?`style="width:${size}px;height:${size}px"`:''}><img src="${p.avatarValue}" alt=""></div>`;
+  if(p.avatarType==='preset' && PRESETS[p.avatarValue]) return `<div class="avatar" ${size?`style="width:${size}px;height:${size}px"`:''}>${PRESETS[p.avatarValue]}</div>`;
+  const initial = esc((p.displayName||'Y').slice(0,2));
+  return `<div class="avatar" style="background:${esc(p.avatarColor||'#b45309')};color:#fff;${size?`width:${size}px;height:${size}px`:''}">${initial}</div>`;
+}
+function agentDots(n){ return `<div class="agents">${Array.from({length:Math.min(11,Math.max(1,n))},(_,i)=>`<i style="background:${COLORS[i%COLORS.length]}"></i>`).join('')}</div>`; }
+function headerHtml(){
+  const p = state.profile;
+  return `<header>
+    <div class="dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
+    <div onclick="openProfile()">${avatarHtml(p)}</div>
+    <div><h1>${esc(p.displayName)} Software Factory</h1><div class="subtitle">@factory · ${esc(t().nothingWaits)}</div></div>
+    <div class="search"><input id="search" placeholder="⌕ ${t().search}" onkeydown="if(event.key==='Enter')doSearch(this.value)"><span>⌘K</span></div>
+    <div class="lang"><button class="${lang==='zh'?'on':''}" onclick="setLang('zh')">中</button><button class="${lang==='en'?'on':''}" onclick="setLang('en')">EN</button></div>
+    <div class="brand"><i></i>AI Factory</div>
+  </header>`;
+}
+function railHtml(){
+  const items=[['▦','map'],['◎','outer-loop'],['✦','slop-patrol'],['⬢','build-loop'],['✓','proof-lab'],['☾','night-shift']];
+  return `<nav id="rail">${items.map(([icon,v])=>`<button class="${(state.view==='map'&&v==='map')||state.factory===v?'on':''}" onclick="${v==='map'?'goMap()':`openFactory('${v}')`}">${icon}</button>`).join('')}
+  <button style="margin-top:auto" onclick="openBudget()">⚙</button></nav>`;
+}
+function mapHtml(){
+  const o=state.overview, L=t(), p=state.profile, band=o.dataBand;
+  const maxBar=Math.max(1,...band.months.map(m=>m.merged));
+  return `<div class="statsline"><b>${L.factoryMap}</b><span>5 ${L.leadBots} · ${o.working+o.needsYou+37} ${L.agents} · 5 ${L.factories} · 5 ${L.repos}</span>
+    ${o.needsYou?`<button class="white small" onclick="approveAll()">${L.approveAll} (${o.needsYou})</button>`:''}
+    <span class="pill ${o.needsYou?'wait':'ok'}">${o.needsYou?L.waitYes(o.needsYou):L.allApproved}</span></div>
+  <section class="band">
+    <div class="metrics">
+      <div class="metric"><div class="num orange">${band.mergedThisMonth}</div><div class="lab">${L.mergedMonth}</div></div>
+      <div class="metric"><div class="num">${band.ratioVsLastMonth==null?'—':band.ratioVsLastMonth.toFixed(1)+'x'}</div><div class="lab">${L.vsLast}</div></div>
+      <div class="metric"><div class="num">${band.rejectRate==null?'—':'~'+(band.rejectRate*100).toFixed(1)+'%'}</div><div class="lab">${L.rejectRate}</div></div>
+    </div>
+    <div class="person" onclick="openProfile()">${avatarHtml(p,72)}
+      <div><h2>${esc(p.displayName)}</h2><div class="tag">${esc(lang==='zh'?p.taglineZh:p.taglineEn)}</div>
+      <div class="${o.needsYou?'amber':'green'}" style="margin-top:6px">${o.needsYou?L.waitYes(o.needsYou):L.everythingYes}</div></div>
+    </div>
+    <div class="chart">${band.months.map(m=>`<div class="bar"><span class="v">${m.merged||''}</span><i style="height:${Math.max(4,m.merged/maxBar*72)}px"></i><span class="m">${m.label}</span></div>`).join('')}</div>
+  </section>
+  <section class="rows">
+    <div class="row">${o.leadBots.map((b,i)=>`<div class="card click" style="--accent:${b.color}" onclick="openLead(${i})">
+      <h3><span class="icon" style="background:${b.color}">${b.name[0]}</span>${b.name}</h3>
+      <div class="duty">${esc(lang==='zh'?b.dutyZh:b.dutyEn)}</div>
+      <div class="statusline"><span class="green">● ${L.working}</span> <span class="muted">· ${esc(o.factories[i].name)}</span></div>
+      <div class="action">${esc(L.factoryGoal[b.factory])}</div></div>`).join('')}</div>
+    <div class="row">${o.factories.map((f,i)=> f.id==='night-shift' && !f.enabled && !state.night.queue.length
+      ? `<div class="card newfactory" onclick="openFactory('night-shift')"><div><div class="plus">+</div><div>Night shift</div><div class="dim" style="font-size:12px">${L.enableNight}</div></div></div>`
+      : `<div class="card click" style="--accent:${COLORS[i]}" onclick="openFactory('${f.id}')">
+      <h3>${f.name}<span style="margin-left:auto" class="dim">›</span></h3>
+      <div class="muted" style="font-size:12px">Factory · ${esc(f.lead)} ${L.runsIt}</div>
+      ${agentDots(6+i)}
+      <div class="statusline"><span class="green">· ${f.working} ${L.working}</span>${f.needYou?` <span class="amber">${f.needYou} ${L.needYes}</span>`:''}</div>
+      <div class="action">${f.output} ${esc(L.output[f.outputLabel.replace(/ /g,'').replace('proofspassed','proofsPassed').replace('morningreports','morningReports')]||f.outputLabel)}</div></div>`).join('')}</div>
+    <div class="row">${o.repos.map(r=>`<a class="card repo click" href="${r.url}" target="_blank" rel="noreferrer">
+      <h3><span class="icon" style="background:#8a5632;color:#fff">◆</span>${esc(r.name)}</h3>
+      <div class="duty" style="margin-left:0">GitHub</div><div class="action">${esc(lang==='zh'?r.dutyZh:r.dutyEn)}</div></a>`).join('')}</div>
+  </section>
+  <div class="flow">${L.flow} · <button class="small" onclick="openNewFactory()">+ ${L.newFactory}</button></div>`;
+}
+function sideHtml(factory){
+  const L=t();
+  const members=L.members[factory]||[];
+  const needs=state.overview.needsYou;
+  return `<aside class="side">
+    <div><h4>${L.goal}</h4><div class="goal">${esc(L.factoryGoal[factory])}</div></div>
+    <div><h4>${L.memory}</h4><ul>${state.rules.slice(0,5).map((r,i)=>`<li>✓ ${esc(r.title.slice(0,42))}${i===0?' <span class="green" style="font-size:11px">New</span>':''}</li>`).join('')||`<li class="dim">${L.empty}</li>`}</ul></div>
+    <div><h4>${L.workingHere}</h4>${members.map(([name,act],i)=>`<div class="member"><span class="icon" style="background:${COLORS[i%COLORS.length]};width:22px;height:22px;font-size:11px">${esc(name[0])}</span><div><b>${esc(name)}</b><span class="${name==='Gatekeeper'&&needs?'amber':''}">${name==='Gatekeeper'&&needs?L.waitYes(needs):esc(act)}</span></div></div>`).join('')}</div>
+  </aside>`;
+}
+function detailShell(factory, body){
+  const L=t(), f=state.overview.factories.find(x=>x.id===factory);
+  return `<div class="detailhead"><button onclick="goMap()">${L.back}</button>
+    <span class="icon" style="background:#22c55e">⬢</span><h2>${f.name}</h2><span class="muted">Factory</span>
+    <span style="margin-left:auto" class="muted">${esc(f.lead)} ${L.runsIt} · <span class="green">${f.working} ${L.working}</span>${f.needYou?` · <span class="amber">${f.needYou} ${L.needYes}</span>`:''}</span>
+    ${factory==='build-loop'?`<button class="white" onclick="approveAll()">${L.approveAll}</button>`:''}
+  </div><div class="detail">${sideHtml(factory)}${body}</div>`;
+}
+function ticketCard(tk){
+  const L=t();
+  const statusText={planned:L.nextUp,building:L.writingFix,proving:L.tryingBreak,needs_you:L.clicking,merged:L.mergedProof}[tk.status];
+  const pct={planned:0,building:55,proving:80,needs_you:100,merged:100}[tk.status];
+  const color=COLORS[Math.abs([...tk.id].reduce((s,c)=>s+c.charCodeAt(0),0))%COLORS.length];
+  const ops=[];
+  if(tk.status==='planned')ops.push(`<button class="small" onclick="transition('${tk.id}','building')">${L.start}</button>`);
+  if(tk.status==='building')ops.push(`<button class="small" onclick="transition('${tk.id}','proving')">${L.submitProof}</button>`);
+  if(tk.status==='proving')ops.push(`<button class="small" onclick="transition('${tk.id}','needs_you')">${L.tryNeeds}</button>`,
+    `<button class="small" onclick="verify('${tk.id}','pass')">${L.verifyPass}</button>`,
+    `<button class="small" onclick="verify('${tk.id}','fail')">${L.verifyFail}</button>`);
+  if(tk.status==='needs_you')ops.push(`<button class="small primary" onclick="transition('${tk.id}','merged')">${L.merge}</button>`);
+  if(tk.status!=='merged')ops.push(`<button class="small" onclick="enqueueNight('${tk.id}')">☾</button>`);
+  ops.push(`<button class="small" onclick="delTicket('${tk.id}')">${L.del}</button>`);
+  return `<div class="tcard" draggable="true" ondragstart="event.dataTransfer.setData('text/plain','${tk.id}')">
+    <b>${esc(tk.title)}</b>
+    <div class="meta"><span class="icon" style="background:${color};width:18px;height:18px;font-size:10px">${esc((tk.assignee||'B')[0])}</span>${esc(tk.assignee)}<span class="no">#${esc(tk.id.slice(-4))}</span></div>
+    <div class="${tk.status==='merged'?'green':'muted'}" style="font-size:12px">${statusText}</div>
+    ${tk.status!=='planned'?`<div class="progress"><i style="width:${pct}%;background:${color}"></i></div>`:''}
+    <div class="ops">${ops.join('')}</div></div>`;
+}
+function buildLoopHtml(){
+  const L=t(), cols=state.board.columns;
+  const board=`<div class="board">${Object.entries(cols).map(([status,col])=>`
+    <div class="col ${status==='needs_you'?'needs':''}" ondragover="event.preventDefault()" ondrop="dropTicket(event,'${status}')">
+      <h3>${col.label}<span class="dim">${col.tickets.length}</span></h3>
+      <div class="list">${col.tickets.map(ticketCard).join('')||`<div class="empty">${L.empty}</div>`}</div>
+    </div>`).join('')}</div>`;
+  const wins=state.sandbox.sessions.map(s=>`<div class="win" onclick="openSandbox('${s.id}')"><div class="inner">
+    <div class="whead"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><b>${esc(s.title)}</b><span class="${s.status==='running'?'green':'dim'}">●</span></div>
+    ${s.kind==='code'?`<pre>${esc(s.code||s.lines.join('\n'))}</pre>`
+      : s.kind==='chat'?s.lines.map((l,i)=>`<div><span class="bubble ${i===0?'blue':''}">${esc(l)}</span></div>`).join('')
+      : s.lines.map(l=>`<div class="line">${esc(l)}</div>`).join('')}
+  </div></div>`).join('');
+  return `<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;min-height:0">
+    <form class="inline" onsubmit="return addTicket(event)"><input name="title" placeholder="${L.ticketTitle}" required><input name="criteria" placeholder="${L.criteria}"><button class="primary">${L.addTicket}</button></form>
+    ${board}
+    <section class="computers"><h4>${L.computers} <span>${state.sandbox.sessions.length} ${L.onOneAgent} · ${L.simulated}</span></h4><div class="windows">${wins}</div></section>
+  </div>`;
+}
+function outerLoopHtml(){
+  const L=t(), items=state.feedback.feedback;
+  return `<div class="panel">
+    <form class="inline" onsubmit="return addFeedback(event)"><input name="title" placeholder="${L.feedbackTitle}" required><input name="detail" placeholder="${L.feedbackDetail}"><button class="primary">${L.addFeedback}</button></form>
+    ${items.map(f=>`<div class="item"><div class="score">${f.score}</div><div class="grow"><b>${esc(f.title)}</b>
+      <span class="muted">${esc(f.detail||'')} ${f.scoreReasons?.length?'· '+esc(f.scoreReasons.join(' / ')):''}</span></div>
+      ${f.ticketId?`<span class="green">${L.converted}</span>`:`<button onclick="convertFeedback('${f.id}')">${L.convert}</button>`}</div>`).join('')||`<div class="empty">${L.empty}</div>`}
+  </div>`;
+}
+function slopHtml(){
+  const L=t(), last=state.patrol.summary.lastRun;
+  return `<div class="panel">
+    <form class="inline" onsubmit="return addRule(event)"><input name="title" placeholder="${L.ruleTitle}" required><button class="primary">${L.addRule}</button>
+    <button type="button" onclick="runPatrol()">${L.runPatrol}</button></form>
+    <div class="muted">${L.activeRules}: ${state.patrol.summary.activeRules}/${state.patrol.summary.totalRules}</div>
+    ${state.rules.map(r=>`<div class="item"><div class="grow"><b>${esc(r.title)}</b><span class="muted">${esc(r.detail||'')} · hits ${r.hits}</span></div>
+      <div class="switch ${r.enabled!==false?'on':''}" onclick="toggleRule('${r.id}',${r.enabled===false})"></div></div>`).join('')||`<div class="empty">${L.empty}</div>`}
+    ${last?`<h3>${L.patrolFindings} (${last.findings.length})</h3>${last.findings.map(f=>`<div class="item"><span class="${f.severity==='high'?'amber':'muted'}">${esc(f.severity)}</span><div class="grow"><b>${esc(f.title)}</b><span class="muted">${esc(f.check)} · ${esc(f.detail)}</span></div></div>`).join('')||`<div class="empty">${L.noFindings}</div>`}`:''}
+  </div>`;
+}
+function proofHtml(){
+  const L=t(), s=state.proof.stats;
+  const proving=state.board.columns.proving.tickets;
+  return `<div class="panel">
+    <div class="bigstats">
+      <div class="card"><div class="num">${s.total}</div><div class="muted">${L.proofReports}</div></div>
+      <div class="card"><div class="num green">${s.passed}</div><div class="muted">${L.passed}</div></div>
+      <div class="card"><div class="num amber">${s.failed}</div><div class="muted">${L.failed}</div></div>
+      <div class="card"><div class="num orange">${s.proofTokenShare==null?'—':(s.proofTokenShare*100).toFixed(0)+'%'}</div><div class="muted">${L.proofShare}</div></div>
+    </div>
+    ${proving.map(tk=>`<div class="item"><div class="grow"><b>${esc(tk.title)}</b><span class="muted">Proving</span></div>
+      <button class="primary" onclick="verify('${tk.id}','pass')">${L.verifyNow}</button></div>`).join('')}
+    ${state.proof.reports.map(r=>`<div class="item"><span class="${r.verdict==='passed'?'green':'amber'}" style="font-size:18px">${r.verdict==='passed'?'✓':'✗'}</span>
+      <div class="grow"><b>${esc(r.ticketTitle)}</b><span class="muted">${r.checks.map(c=>`${c.passed?'✓':'✗'} ${esc(c.name)}`).join(' · ')}</span></div>
+      <span class="dim">${new Date(r.createdAt).toLocaleString()}</span></div>`).join('')||`<div class="empty">${L.empty}</div>`}
+  </div>`;
+}
+function nightHtml(){
+  const L=t(), n=state.night, s=n.settings;
+  const candidates=[...state.board.columns.planned.tickets,...state.board.columns.building.tickets];
+  return `<div class="panel">
+    <div class="item"><div class="grow"><b>${L.enableNight}</b><span class="muted">${s.startTime} · ${L.nightBudget} ${s.budgetTokens}</span></div>
+      <div class="switch ${s.enabled?'on':''}" onclick="toggleNight(${!s.enabled})"></div>
+      <button class="primary" onclick="runNight()">${L.runNight}</button></div>
+    <form class="inline" onsubmit="return saveNight(event)"><input name="startTime" type="time" value="${s.startTime}">
+      <input name="budgetTokens" type="number" value="${s.budgetTokens}"><button>${L.save}</button></form>
+    <h3>${L.nightQueue}</h3>
+    ${n.queue.map(q=>`<div class="item"><div class="grow"><b>${esc(q.ticket?q.ticket.title:q.ticketId)}</b>
+      <span class="muted">${esc(q.status)} ${esc(q.note||'')}</span></div>
+      ${q.status==='queued'?`<button onclick="dequeueNight('${q.id}')">${L.remove}</button>`:''}</div>`).join('')||`<div class="empty">${L.empty}</div>`}
+    ${candidates.map(tk=>`<div class="item"><div class="grow"><b>${esc(tk.title)}</b><span class="muted">${esc(tk.status)}</span></div>
+      <button onclick="enqueueNight('${tk.id}')">${L.enqueue}</button></div>`).join('')}
+    <h3>${L.morningReport}</h3>
+    ${n.reports.map(r=>`<div class="item"><div class="grow"><b>${new Date(r.finishedAt).toLocaleString()}</b>
+      <span class="muted">processed ${r.processed} · ${L.waitYes(r.waitingForYou)} · ${r.spentTokens} tokens</span>
+      <div class="muted">${r.results.map(x=>`${esc(x.title)} → ${esc(x.status)}`).join(' · ')}</div></div></div>`).join('')||`<div class="empty">${L.empty}</div>`}
+  </div>`;
+}
+function factoryHtml(){
+  const bodies={'outer-loop':outerLoopHtml,'slop-patrol':slopHtml,'build-loop':buildLoopHtml,'proof-lab':proofHtml,'night-shift':nightHtml};
+  return detailShell(state.factory, bodies[state.factory]());
+}
+function render(){
+  document.documentElement.lang = lang;
+  $('#app').innerHTML = headerHtml() + `<div id="main">${railHtml()}<div id="view">${state.view==='map'?mapHtml():factoryHtml()}</div></div>`;
+}
+function setLang(l){ lang=l; localStorage.setItem('factory-lang',l); render(); }
+function goMap(){ state.view='map'; state.factory=null; render(); }
+function openFactory(id){ state.view='factory'; state.factory=id; render(); }
+function approveAll(){ act(async()=>{ const r=await api('/api/approve-all',{method:'POST',body:{}}); toast(`Merged ${r.merged.length}`); }); }
+function transition(id,to){ act(()=>api(`/api/tickets/${id}/transition`,{method:'POST',body:{to}})); }
+function verify(id,simulate){ act(()=>api(`/api/tickets/${id}/verify`,{method:'POST',body:{simulate}})); }
+function delTicket(id){ act(()=>api(`/api/tickets/${id}`,{method:'DELETE'})); }
+function dropTicket(ev,to){ ev.preventDefault(); const id=ev.dataTransfer.getData('text/plain'); if(id) transition(id,to); }
+function addTicket(ev){ ev.preventDefault(); const f=new FormData(ev.target);
+  act(()=>api('/api/tickets',{method:'POST',body:{title:f.get('title'),acceptanceCriteria:String(f.get('criteria')||'').split(/[,，]/).map(s=>s.trim()).filter(Boolean)}})); return false; }
+function addFeedback(ev){ ev.preventDefault(); const f=new FormData(ev.target);
+  act(()=>api('/api/feedback',{method:'POST',body:{title:f.get('title'),detail:f.get('detail')}})); return false; }
+function convertFeedback(id){ act(()=>api(`/api/feedback/${id}/convert`,{method:'POST',body:{}})); }
+function addRule(ev){ ev.preventDefault(); const f=new FormData(ev.target);
+  act(()=>api('/api/memory-rules',{method:'POST',body:{title:f.get('title'),source:'manual'}})); return false; }
+function toggleRule(id,enabled){ act(()=>api(`/api/memory-rules/${id}/toggle`,{method:'POST',body:{enabled}})); }
+function runPatrol(){ act(()=>api('/api/patrol/run',{method:'POST',body:{}})); }
+function enqueueNight(ticketId){ act(()=>api('/api/night/queue',{method:'POST',body:{ticketId}})); }
+function dequeueNight(id){ act(()=>api(`/api/night/queue/${id}`,{method:'DELETE'})); }
+function toggleNight(enabled){ act(()=>api('/api/night/settings',{method:'POST',body:{enabled}})); }
+function saveNight(ev){ ev.preventDefault(); const f=new FormData(ev.target);
+  act(()=>api('/api/night/settings',{method:'POST',body:{startTime:f.get('startTime'),budgetTokens:Number(f.get('budgetTokens'))}})); return false; }
+function runNight(){ act(async()=>{ await api('/api/night/run',{method:'POST',body:{}}); }); }
+function closeModal(){ $('#modal').innerHTML=''; }
+function modal(html){ $('#modal').innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="box">${html}</div></div>`; }
+function openNewFactory(){
+  const L=t();
+  modal(`<h2>${L.whatFactory}</h2>
+  <form onsubmit="return splitGoal(event)"><div class="field"><textarea name="goal" rows="3" placeholder="${L.goalPlaceholder}" required></textarea></div>
+  <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" onclick="closeModal()">${L.cancel}</button>
+  <button class="primary">${L.split}</button></div></form><div id="splitResult"></div>`);
+}
+async function splitGoal(ev){
+  ev.preventDefault(); const goal=new FormData(ev.target).get('goal');
+  try{
+    const r=await api('/api/goals',{method:'POST',body:{goal,lang}});
+    $('#splitResult').innerHTML=`<div style="margin-top:14px" class="muted">${esc(r.source)} · ${esc(r.orgChart.leader)}</div>`+
+      r.tickets.map(tk=>`<div class="item" style="margin-top:8px"><div class="grow"><b>${esc(tk.title)}</b><span class="muted">${esc(tk.assignee)} · ${tk.acceptanceCriteria.map(esc).join(' / ')}</span></div></div>`).join('')+
+      `<div style="text-align:right;margin-top:12px"><button class="primary" onclick="closeModal();openFactory('build-loop');load().then(render)">Build loop →</button></div>`;
+    await load();
+  }catch(e){ toast(e.message); }
+  return false;
+}
+let profileDraft=null;
+function openProfile(){
+  const L=t(); profileDraft={...state.profile};
+  modal(`<h2>${L.editProfile}</h2>
+  <div style="display:flex;gap:14px;align-items:center;margin-bottom:14px"><span id="profilePreview">${avatarHtml(profileDraft,72)}</span>
+  <div class="presets">${Object.entries(PRESETS).map(([k,v])=>`<button type="button" onclick="pickPreset('${k}')">${v}</button>`).join('')}</div></div>
+  <div class="field"><label>${L.upload}</label><input type="file" accept="image/*" onchange="uploadAvatar(this)"></div>
+  <form onsubmit="return saveProfile(event)">
+  <div class="field"><label>${L.displayName}</label><input name="displayName" value="${esc(profileDraft.displayName)}"></div>
+  <div class="field"><label>${L.taglineZh}</label><input name="taglineZh" value="${esc(profileDraft.taglineZh)}"></div>
+  <div class="field"><label>${L.taglineEn}</label><input name="taglineEn" value="${esc(profileDraft.taglineEn)}"></div>
+  <div class="field"><label>${L.textAvatar} · ${L.color}</label><input name="avatarColor" type="color" value="${esc(profileDraft.avatarColor||'#b45309')}" style="height:42px"></div>
+  <div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" onclick="closeModal()">${L.cancel}</button><button class="primary">${L.save}</button></div></form>`);
+}
+function pickPreset(k){ profileDraft.avatarType='preset'; profileDraft.avatarValue=k; $('#profilePreview').innerHTML=avatarHtml(profileDraft,72); }
+function uploadAvatar(input){
+  const file=input.files[0]; if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{ const img=new Image(); img.onload=()=>{
+    const c=document.createElement('canvas'); c.width=c.height=160;
+    c.getContext('2d').drawImage(img,0,0,160,160);
+    profileDraft.avatarType='upload'; profileDraft.avatarValue=c.toDataURL('image/jpeg',0.85);
+    $('#profilePreview').innerHTML=avatarHtml(profileDraft,72);
+  }; img.src=reader.result; };
+  reader.readAsDataURL(file);
+}
+function saveProfile(ev){ ev.preventDefault(); const f=new FormData(ev.target);
+  const body={...profileDraft,displayName:f.get('displayName'),taglineZh:f.get('taglineZh'),taglineEn:f.get('taglineEn'),avatarColor:f.get('avatarColor')};
+  if(profileDraft.avatarType==='text') body.avatarValue='';
+  closeModal(); act(()=>api('/api/profile',{method:'POST',body})); return false; }
+function openLead(i){
+  const b=state.overview.leadBots[i], L=t();
+  modal(`<h2><span class="icon" style="background:${b.color};display:inline-grid">${b.name[0]}</span> ${b.name}</h2>
+  <p class="muted">${L.duty}: ${esc(lang==='zh'?b.dutyZh:b.dutyEn)}</p>
+  <p style="margin:10px 0">${esc(L.factoryGoal[b.factory])}</p>
+  <div style="text-align:right"><button class="primary" onclick="closeModal();openFactory('${b.factory}')">${esc(b.factory)} →</button></div>`);
+}
+function openSandbox(id){
+  const s=state.sandbox.sessions.find(x=>x.id===id), L=t();
+  modal(`<h2>${esc(s.title)} <span class="muted" style="font-size:13px">${esc(s.agent)} · ${esc(s.status)}</span></h2>
+  <p class="amber" style="margin-bottom:10px">${s.simulated?L.simulated:''}</p>
+  <pre style="background:#101012;border:1px solid var(--line);border-radius:12px;padding:14px;white-space:pre-wrap;font:12px/1.6 ui-monospace,monospace">${esc(s.code||s.lines.join('\n'))}</pre>
+  ${s.media?`<p class="muted" style="margin-top:10px">${esc(s.media.evidence||'')}</p>`:''}
+  <div style="text-align:right;margin-top:12px"><button onclick="closeModal()">${L.close}</button></div>`);
+}
+function openBudget(){
+  const b=state.overview.budget, L=t();
+  modal(`<h2>${L.budget}</h2><p class="muted">${L.spent} ${b.spentTokens} / ${b.limitTokens} tokens</p>
+  ${b.entries.slice(-12).reverse().map(e=>`<div class="item" style="margin-top:8px"><div class="grow">${esc(e.action)}</div><span>${e.tokens}</span></div>`).join('')}
+  <div style="text-align:right;margin-top:12px"><button onclick="closeModal()">${L.close}</button></div>`);
+}
+async function doSearch(q){
+  if(!q.trim())return;
+  try{ const r=await api('/api/search?q='+encodeURIComponent(q));
+    modal(`<h2>Search: ${esc(q)}</h2>
+    ${r.tickets.map(tk=>`<div class="item" style="margin-top:8px"><div class="grow"><b>${esc(tk.title)}</b><span class="muted">${esc(tk.status)}</span></div></div>`).join('')}
+    ${r.feedback.map(f=>`<div class="item" style="margin-top:8px"><div class="grow"><b>${esc(f.title)}</b><span class="muted">feedback · ${f.score}</span></div></div>`).join('')}
+    ${r.rules.map(x=>`<div class="item" style="margin-top:8px"><div class="grow"><b>${esc(x.title)}</b><span class="muted">rule</span></div></div>`).join('')}
+    ${!r.tickets.length&&!r.feedback.length&&!r.rules.length?`<div class="empty">${t().empty}</div>`:''}`);
+  }catch(e){ toast(e.message); }
+}
+document.addEventListener('keydown',e=>{ if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){ e.preventDefault(); $('#search')?.focus(); }});
+load().then(render).catch(e=>{ document.body.innerHTML=`<p style="padding:30px">${esc(e.message)}</p>`; });
 </script>
 </body>
 </html>

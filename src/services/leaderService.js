@@ -19,6 +19,14 @@ const LEADER_PROMPT = [
 ].join('\n');
 
 /** 本地规则降级拆活：四岗流水线模板（示例骨架，验收标准须人工补全细化） */
+function ruleBasedSplitEn(goal) {
+  return [
+    { title: `Map the code: ${goal}`, description: 'Module map, dependencies, danger zones first (how).', acceptanceCriteria: ['Module map and dependency list produced', 'Blast radius marked'], role: 'understand', assignee: 'Scout' },
+    { title: `Build: ${goal}`, description: 'Implement per playbook; obey memory rules; report honestly if stuck.', acceptanceCriteria: [`Goal reproducible by real operation: ${goal}`, 'Related tests pass'], role: 'build', assignee: 'Builder' },
+    { title: `Prove: ${goal}`, description: 'Do not trust the builder: verify each criterion with evidence.', acceptanceCriteria: ['Every criterion has a check result', 'Failures have repro steps'], role: 'verify', assignee: 'Prover' },
+    { title: `Remember: ${goal}`, description: 'Deposit failures and corrections as rules + lint hints + memory.', acceptanceCriteria: ['New lessons deposited or confirmed none'], role: 'memory', assignee: 'Scribe' },
+  ];
+}
 function ruleBasedSplit(goal) {
   return [
     {
@@ -60,7 +68,7 @@ class LeaderService {
   }
 
   /** 目标 -> 父工单 + 组织图 + 子工单。AI 可用时用模型拆，失败/无 key 降级本地规则。 */
-  async splitGoal(goalInput) {
+  async splitGoal(goalInput, lang = 'zh') {
     const goal = String(goalInput || '').trim();
     if (!goal) throw new GateError('目标不能为空', 'GOAL_REQUIRED', 400);
 
@@ -83,7 +91,7 @@ class LeaderService {
         }
       }
     }
-    if (!drafts) drafts = ruleBasedSplit(goal);
+    if (!drafts) drafts = lang === 'en' ? ruleBasedSplitEn(goal) : ruleBasedSplit(goal);
 
     const parent = this.tickets.create({
       title: `目标：${goal}`,

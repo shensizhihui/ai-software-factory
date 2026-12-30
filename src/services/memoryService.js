@@ -40,6 +40,7 @@ class MemoryService {
       detail,
       lintHint,
       source,
+      enabled: true,
       hits: 1,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),

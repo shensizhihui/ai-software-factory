@@ -1,1 +1,14 @@
-{"description":"AI 软件开发系统平台 MVP：五列看板 + 状态机门禁 + 领队拆活 + 验证打回 + 记忆沉淀","engines":{"node":">=18"},"name":"ai-software-factory","private":true,"scripts":{"start":"node server.js","test":"node --test"},"type":"commonjs","version":"0.1.0"}
+{
+  "description": "AI 软件工厂：Factory map 单屏总览、五条流水线、没证明不许合并、夜班晨报、中英双语",
+  "engines": {
+    "node": ">=18"
+  },
+  "name": "ai-software-factory",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "type": "commonjs",
+  "version": "0.2.0"
+}

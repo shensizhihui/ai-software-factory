@@ -234,6 +234,16 @@ stateDiagram-v2
 | GET | `/api/memory-rules` | 记忆规则列表 |
 | POST | `/api/memory-rules` | 手动沉淀规则 `{title, detail, lintHint}` |
 | GET | `/api/budget` | 预算汇总与账本 |
+| GET | `/api/overview` | Factory map 聚合：数据带/Lead bots/五工厂/GitHub 仓库/人物卡 |
+| GET | `/api/search?q=` | 搜索工单/反馈/规则 |
+| POST | `/api/approve-all` | 一次点头合并全部 Needs you（逐张过门禁） |
+| GET/POST | `/api/feedback`，`POST /api/feedback/:id/convert` | Outer loop 反馈打分与转工单 |
+| POST | `/api/memory-rules/:id/toggle` | 规则启停 |
+| GET/POST | `/api/patrol`，`/api/patrol/run` | Slop patrol 巡检 |
+| GET | `/api/proof` | Proof lab 报告/打回率/证明 token 占比 |
+| GET/POST | `/api/night`，`/api/night/settings|queue|run` | Night shift 设置/队列/调度晨报 |
+| GET/POST | `/api/profile` | 人物卡自定义（显示名/双语标签/头像） |
+| GET | `/api/sandbox/sessions` | Computers 沙箱会话（adapter 接口，本地模拟明示） |
 
 ---
 
@@ -350,7 +360,7 @@ MVP 阶段：预算账本与门禁已实现；夜班队列、cron、晨报为下
 
 | 期 | 内容 | 验收标准 |
 |---|---|---|
-| MVP（本期） | 五列看板 + 状态机门禁 + 领队拆活（AI/降级）+ 验证报告与打回 + 记忆沉淀 + 预算计数 + 测试 | 无 key 可完整演示：拆活→流转→验证失败打回→沉淀规则→验证通过→合并 |
+| MVP（本期） | Factory map 单屏总览 + 五工厂各异功能 + 状态机门禁 + 领队拆活 + 验证/记忆/预算 + 人物卡 + 中英 i18n + 沙箱模拟适配器 + 13 测试 | 无 key 可完整演示：反馈→工单→证明→规则→夜班队列→晨报 |
 | 二期 | 真实 Playwright 验证 runner（录视频）、worktree 隔离执行、how 摸底产出知识库 | 一张真实工单全程留证据视频 |
 | 三期 | 夜班队列 + cron + 晨报 + 云端 sandbox + 网络白名单 | 睡前交代、早上收到晨报且花费不超预算 |
 | 四期 | pstack playbooks 挂载、bombadil 属性测试、多仓库、多人协作与权限 | 第二个项目接入不改核心代码 |
@@ -378,3 +388,56 @@ MVP 阶段：预算账本与门禁已实现；夜班队列、cron、晨报为下
 4. 点「验证」选模拟失败：工单被打回 Building，记忆区自动多一条规则。
 5. 再次流转到 Proving，验证通过：自动进 Needs you。
 6. 点「合并」进 Merged；尝试跳过验证直接合并会被门禁拒绝。
+
+---
+
+## 14. Factory map 与五工厂（与 Muse Space 对齐版）
+
+### 14.1 核心思想
+
+1. **拆掉「等你」**：人只在 Needs you 出现；总览第一眼回答「几件事等你 · 其余在跑」，
+   Approve all 是人的主操作，状态药丸 `N wait for a yes` / `✓ All approved` 由真实数据驱动。
+2. **组织图先行**：领队（Matcha）只拆活不写代码，一个机器人一摊、责任可追溯；
+   五位 Lead bots（Daifuku/Crumb/Matcha/Gyoza/Katsu）各管一条流水线。
+3. **没证明不许合并**：Proving 是核心工位，proof 是一等公民（报告/检查项/证据），
+   Proof lab 统计打回率与证明 token 占比——大头 token 花在证明上是设计意图。
+4. **同一个错误只许犯一次**：失败必沉淀为规则 + 检查建议 + 记忆；Slop patrol 守存量，
+   Memory 清单是工厂的宪法且持续生长（最新规则标 New）。
+5. **夜班是终局**：Night shift 是时间维度的工厂——白天定目标、夜里跑队列、早上看晨报，
+   预算封顶顺延，未启用时明示。
+6. **Computers 是透明度**：四窗（chat/code/proof/metrics）是沙箱会话的真实内容呈现，
+   信任来自可观察而非汇报。
+
+### 14.2 五工厂分工与数据流动
+
+| 工厂 | Lead | 管 | 输入 → 输出 |
+|---|---|---|---|
+| Outer loop | Daifuku | 输入 | 用户反馈 → 打分排序 → 工单（标记来源） |
+| Slop patrol | Crumb | 存量质量 | 规则启停 + 巡检扫描 → 发现清单 |
+| Build loop | Matcha | 生产 | 工单五列流转 → Needs you / Merged |
+| Proof lab | Gyoza | 证明 | Proving 工单 → 验证报告/打回率 |
+| Night shift | Katsu | 时间 | 队列工单 → 夜里推进 → 晨报 |
+
+流动：反馈 → 工单 → 证明 → 规则 → 夜班队列。每个详情视图只有自己的功能，
+不共用同一看板换标题；总览只是地图和入口，不堆表单与面板。
+
+### 14.3 界面与 i18n
+
+单屏不上下翻：macOS 窗口外壳、窄图标栏、数据带三段（橙色大数字/人物卡/五月柱状图）、
+三行五列卡片；详情为左栏 Goal/Memory/Working here + 各自主区；新建工厂与人物卡编辑走弹窗。
+中英文 i18n 字典覆盖全部 UI 文案，顶栏切换即时生效并持久化（localStorage），
+专有名词（Factory map、Lead bots、工厂名、仓库名）与用户输入保留原文；
+领队拆活模板随语言返回。
+
+### 14.4 沙箱适配器
+
+`src/services/sandboxService.js` 定义 adapter 接口：
+`listSessions() -> [{id, agent, kind: chat|code|proof|metrics, status, ticketId, startedAt, title, lines[], code?, media?, simulated}]`。
+当前 `LocalSimulatedSandboxAdapter` 基于真实工单/验证/预算生成同形状内容并明示 `simulated=true`，
+不冒充真实执行。接真实沙箱时替换 adapter：chat=agent 消息流、code=worktree 文件/diff、
+proof=Playwright 录制视频与截图 URL、metrics=合并统计（本就是真实数据）。
+
+### 14.5 人物卡
+
+显示名、中英文标签、头像（上传图片压缩为 dataURL / 预设 / 文字头像+底色）可自定义，
+持久化于 JSON store，总览人物卡与顶栏头像同步。

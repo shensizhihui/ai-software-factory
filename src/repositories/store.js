@@ -12,6 +12,17 @@ function emptyDb() {
     tickets: [],
     verifications: [],
     memoryRules: [],
+    feedback: [],
+    patrolRuns: [],
+    nightQueue: [],
+    nightSettings: { enabled: false, startTime: '22:30', budgetTokens: 200000 },
+    nightReports: [],
+    profile: {
+      displayName: 'You',
+      taglineZh: '定目标，拍板说了算',
+      taglineEn: 'Sets the goal, has the last word',
+      avatarType: 'text', avatarValue: '', avatarColor: '#b45309',
+    },
     budget: { spentTokens: 0, entries: [] },
   };
 }
@@ -26,7 +37,7 @@ class Store {
     this.db = emptyDb();
     if (dataFile && dataFile !== ':memory:' && fs.existsSync(dataFile)) {
       try {
-        this.db = { ...emptyDb(), ...JSON.parse(fs.readFileSync(dataFile, 'utf8')) };
+        const parsed = JSON.parse(fs.readFileSync(dataFile, 'utf8')); this.db = { ...emptyDb(), ...parsed, nightSettings: { ...emptyDb().nightSettings, ...(parsed.nightSettings||{}) }, profile: { ...emptyDb().profile, ...(parsed.profile||{}) } };
       } catch {
         this.db = emptyDb();
       }

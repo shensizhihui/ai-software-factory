@@ -52,12 +52,28 @@ class TicketService {
     return this.store.db.verifications.find((v) => v.id === ticket.lastVerificationId) || null;
   }
 
+  remove(id) {
+    const idx = this.store.db.tickets.findIndex((t) => t.id === id);
+    if (idx < 0) throw new GateError(`工单不存在: ${id}`, 'NOT_FOUND', 404);
+    const [removed] = this.store.db.tickets.splice(idx, 1);
+    this.store.save();
+    return removed;
+  }
+
+  /** Approve all：人的主操作，一次点头合并全部 Needs you（仍逐张过门禁） */
+  approveAll(actor = 'user') {
+    const merged = [];
+    for (const t of this.list('needs_you')) merged.push(this.transition(t.id, 'merged', actor, 'Approve all'));
+    return merged;
+  }
+
   /** 状态流转：先过状态机门禁，再落审计 */
   transition(id, to, actor = 'user', reason = '') {
     const ticket = this.get(id);
     assertTransition(ticket, to, this.lastVerification(ticket));
     const from = ticket.status;
     ticket.status = to;
+    if (to === 'merged') ticket.mergedAt = new Date().toISOString();
     ticket.updatedAt = new Date().toISOString();
     ticket.history.push({ from, to, actor, reason, at: ticket.updatedAt });
     this.store.save();

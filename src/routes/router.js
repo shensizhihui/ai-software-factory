@@ -24,7 +24,7 @@ function readBody(req) {
 
 /** 组装 HTTP handler；服务全部注入，便于测试替换 */
 function createHandler(svc) {
-  const { tickets, leader, verification, memory, budget, ai, feedback, patrol, proof, night, profile, sandbox, overview } = svc;
+  const { tickets, leader, verification, memory, budget, ai, feedback, patrol, proof, night, profile, sandbox, overview, agents } = svc;
   const indexHtml = path.join(__dirname, '..', '..', 'public', 'index.html');
 
   return async function handler(req, res) {
@@ -97,6 +97,15 @@ function createHandler(svc) {
       if (method === 'POST' && p === '/api/profile') return sendJson(res, 200, { profile: profile.update(await readBody(req)) });
       if (method === 'GET' && p === '/api/sandbox/sessions') return sendJson(res, 200, sandbox.listSessions());
       if (method === 'GET' && p === '/api/budget') return sendJson(res, 200, budget.summary());
+      // Agent 配置中心：5 Lead 槽位固定可改，成员可增删
+      if (method === 'GET' && p === '/api/agents') return sendJson(res, 200, { agents: agents.list(), registry: agents.registry() });
+      const agentPlanM = p.match(/^\/api\/agents\/([^/]+)\/runtime-plan$/);
+      if (agentPlanM && method === 'GET') { const a = agents.get(decodeURIComponent(agentPlanM[1])); return sendJson(res, 200, { agentId: a.id, runtimePlan: a.runtimePlan }); }
+      if (method === 'POST' && p === '/api/agents') return sendJson(res, 201, { agent: agents.create(await readBody(req)) });
+      if (method === 'POST' && p === '/api/agents/reset') return sendJson(res, 200, { agents: agents.reset() });
+      const agentM = p.match(/^\/api\/agents\/([^/]+)$/);
+      if (agentM && method === 'POST') return sendJson(res, 200, { agent: agents.update(decodeURIComponent(agentM[1]), await readBody(req)) });
+      if (agentM && method === 'DELETE') return sendJson(res, 200, { removed: agents.remove(decodeURIComponent(agentM[1])) });
 
       const m = p.match(/^\/api\/tickets\/([^/]+)(\/(transition|verify|verifications))?$/);
       if (m) {

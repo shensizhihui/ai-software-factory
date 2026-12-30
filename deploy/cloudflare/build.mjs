@@ -16,6 +16,7 @@ function strip(rel) {
   return readFileSync(join(localRoot, rel), 'utf8')
     .replace(/^'use strict';\n/gm, '')
     .replace(/^const .*require\(.*\);\n/gm, '')
+    .replace(/^module\.exports = \{[\s\S]*?\};\n?/gm, '')
     .replace(/^module\.exports = .*;\n?/gm, '');
 }
 

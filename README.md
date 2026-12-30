@@ -39,7 +39,7 @@ bombadil / brainmaxxing）。本项目为独立实现，只借鉴方法论，不
 | bombadil | 探索工具 | 对抗层 | 属性随机探索试图搞坏（Reviewer） |
 | brainmaxxing | 记忆系统 | 记忆层 | 失败沉淀规则、技能改进（Crumb / Scribe / Reporter） |
 
-融合点在 **Agent 配置能力绑定**：每个 agent 在配置中心绑定项目能力、playbook、工具权限
+融合点在 **Agent 配置能力绑定**（总览不再展示 GitHub 五卡）：每个 agent 在配置中心绑定项目能力、playbook、工具权限
 （读/写/命令/浏览器/合并）、沙箱模式（readonly/worktree/container）、模型/温度、预算上限、
 验证标准与记忆范围；后端能力注册表（`src/domain/capabilityRegistry.js`）生成 runtimePlan 装配预览：
 有效工具 = 授权 ∩ 能力提供 ∩ 沙箱钳制 ∩ 职责分离，被拦截项写明原因。
@@ -108,7 +108,7 @@ npm test           # 运行全部测试（node:test，23 个）
 
 单屏 Factory map（不上下翻）：顶栏搜索（⌘K）与中/EN 切换、统计行与状态药丸
 （`N wait for a yes` / `✓ All approved`）、数据带三段（本月已合并橙色大数字 / 较上月倍数 /
-验证打回率、人物卡、最近五月柱状图）、Lead bots / Factories / GitHub 仓库三行卡。
+验证打回率、人物卡、最近五月柱状图）、Lead bots / Factories 两行卡（GitHub 仓库行已按需求移除）。
 点工厂卡进入各自详情（左栏 Goal / Memory / Working here），点人物卡自定义显示名、
 中英文标签与头像（上传 / 预设 / 文字），点 New factory 下达目标由领队拆活。
 中英文切换即时生效并持久化，专有名词与用户输入保留原文。

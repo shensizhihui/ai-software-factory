@@ -16,6 +16,7 @@ const { NightService } = require('./src/services/nightService');
 const { ProfileService } = require('./src/services/profileService');
 const { SandboxService, LocalSimulatedSandboxAdapter } = require('./src/services/sandboxService');
 const { OverviewService } = require('./src/services/overviewService');
+const { AgentService } = require('./src/services/agentService');
 const { createHandler } = require('./src/routes/router');
 
 function buildApp(overrides = {}) {
@@ -32,8 +33,9 @@ function buildApp(overrides = {}) {
   const night = new NightService({ store, tickets, verification });
   const profile = new ProfileService(store);
   const sandbox = new SandboxService(overrides.sandboxAdapter ?? new LocalSimulatedSandboxAdapter(store));
-  const overview = new OverviewService({ store, feedback, patrol, proof, night, budget });
-  const services = { tickets, leader, verification, memory, budget, ai, feedback, patrol, proof, night, profile, sandbox, overview };
+  const agents = new AgentService(store);
+  const overview = new OverviewService({ store, feedback, patrol, proof, night, budget, agents });
+  const services = { tickets, leader, verification, memory, budget, ai, feedback, patrol, proof, night, profile, sandbox, overview, agents };
   const handler = createHandler(services);
   return { store, ...services, handler };
 }

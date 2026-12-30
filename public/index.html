@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 软件工厂 · 控制台</title>
+<style>
+  :root{--bg:#000;--panel:#0d0c0a;--gold:#d4b36a;--gold2:#f0d99a;--text:#ece7db;--muted:#9a937f;--line:#2a2517;--bad:#e07856;--ok:#8fbf6f}
+  *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Serif SC",Georgia,serif}
+  header{padding:22px 28px 10px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px}
+  h1{margin:0;font-size:24px;letter-spacing:.18em;color:var(--gold2);font-weight:600}
+  .sub{color:var(--muted);font-size:13px;letter-spacing:.08em}
+  .bar{display:flex;gap:10px;padding:16px 28px;flex-wrap:wrap;align-items:center}
+  input,textarea{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:10px 12px;border-radius:2px;font:inherit;font-size:14px}
+  #goal{flex:1;min-width:280px}
+  button{background:transparent;border:1px solid var(--gold);color:var(--gold2);padding:9px 16px;cursor:pointer;font:inherit;font-size:13px;letter-spacing:.1em;border-radius:2px}
+  button:hover{background:rgba(212,179,106,.12)}
+  button.small{padding:4px 9px;font-size:12px;letter-spacing:0}
+  #msg{padding:0 28px;color:var(--gold);font-size:13px;min-height:20px}
+  #msg.err{color:var(--bad)}
+  .board{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;padding:8px 28px 24px}
+  @media(max-width:1100px){.board{grid-template-columns:repeat(2,1fr)}}
+  .col{background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--gold);padding:12px;min-height:300px}
+  .col h2{margin:2px 0 12px;font-size:14px;letter-spacing:.14em;color:var(--gold2);display:flex;justify-content:space-between}
+  .col h2 span{color:var(--muted)}
+  .card{border:1px solid var(--line);background:#12100c;padding:11px;margin-bottom:10px}
+  .card .t{font-size:14px;line-height:1.5}
+  .meta{color:var(--muted);font-size:12px;margin:6px 0;line-height:1.6}
+  .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+  section.panel{margin:0 28px 28px;border:1px solid var(--line);background:var(--panel);padding:16px 20px}
+  section.panel h2{margin:0 0 10px;font-size:15px;letter-spacing:.14em;color:var(--gold2)}
+  .rule{border-left:2px solid var(--gold);padding:6px 12px;margin:8px 0;font-size:13px;line-height:1.6}
+  .rule .hits{color:var(--bad)}
+  footer{padding:0 28px 26px;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <h1>AI 软件工厂</h1>
+  <div class="sub">没证明不许合并 · 同一个错误只许犯一次 · <span id="budget">预算加载中</span></div>
+</header>
+
+<div class="bar">
+  <input id="goal" placeholder="输入目标，领队拆活（示例：给示例商城加优惠券功能）">
+  <button id="split">领队拆活</button>
+  <button id="refresh">刷新看板</button>
+</div>
+<div id="msg"></div>
+
+<main class="board" id="board"></main>
+
+<section class="panel">
+  <h2>记忆规则（brainmaxxing）</h2>
+  <div id="rules"><span class="sub">暂无规则。验证失败会自动沉淀。</span></div>
+</section>
+
+<footer>示例数据均为虚构。验证为 MVP mock：正式版由 Playwright 真操作并录制证据。夜班队列为下一期。</footer>
+
+<script>
+const COLS = [
+  ['planned','Planned'],['building','Building'],['proving','Proving'],
+  ['needs_you','Needs you'],['merged','Merged']
+];
+const NEXT = {
+  planned: [['building','开始做']],
+  building: [['proving','提交证明']],
+  proving: [['needs_you','尝试进 Needs you（门禁）'],['building','打回']],
+  needs_you: [['merged','点头合并'],['building','打回']],
+  merged: []
+};
+const $ = (s) => document.querySelector(s);
+function say(text, err=false){ const m=$('#msg'); m.textContent=text; m.className=err?'err':''; }
+async function api(path, opts={}){
+  const res = await fetch(path, {headers:{'Content-Type':'application/json'}, ...opts});
+  const data = await res.json();
+  if(!res.ok) throw new Error(data.error || res.status);
+  return data;
+}
+async function act(fn){ try{ await fn(); await load(); }catch(e){ say(e.message, true); } }
+
+async function load(){
+  const board = await api('/api/board');
+  $('#budget').textContent = `预算已用 ${board.budget.spentTokens} / ${board.budget.limitTokens} tokens`;
+  $('#board').innerHTML = COLS.map(([key,label])=>{
+    const cards = board.columns[key].tickets.map(t=>`
+      <div class="card">
+        <div class="t">${escapeHtml(t.title)}</div>
+        <div class="meta">${t.role} · ${escapeHtml(t.assignee)}<br>
+        验收 ${t.acceptanceCriteria.length} 条 · 已用 ${t.spentTokens}/${t.budgetTokens} tokens</div>
+        <div class="acts">
+          ${NEXT[key].map(([to,label2])=>`<button class="small" data-move="${t.id}|${to}">${label2}</button>`).join('')}
+          ${key==='proving' ? `<button class="small" data-verify="${t.id}|pass">验证通过</button>
+                               <button class="small" data-verify="${t.id}|fail">验证失败(模拟)</button>` : ''}
+        </div>
+      </div>`).join('');
+    return `<div class="col"><h2>${label}<span>${board.columns[key].tickets.length}</span></h2>${cards}</div>`;
+  }).join('');
+  const {rules} = await api('/api/memory-rules');
+  $('#rules').innerHTML = rules.length ? rules.map(r=>`
+    <div class="rule"><b>${escapeHtml(r.title)}</b> <span class="hits">命中 ${r.hits} 次</span><br>
+    ${escapeHtml(r.detail)}<br><span class="sub">${escapeHtml(r.lintHint||'')}</span></div>`).join('')
+    : '<span class="sub">暂无规则。验证失败会自动沉淀。</span>';
+  document.querySelectorAll('[data-move]').forEach(b=>b.onclick=()=>{
+    const [id,to]=b.dataset.move.split('|');
+    act(async()=>{ await api(`/api/tickets/${id}/transition`,{method:'POST',body:JSON.stringify({to})}); say('流转成功'); });
+  });
+  document.querySelectorAll('[data-verify]').forEach(b=>b.onclick=()=>{
+    const [id,simulate]=b.dataset.verify.split('|');
+    act(async()=>{
+      const r = await api(`/api/tickets/${id}/verify`,{method:'POST',body:JSON.stringify({simulate})});
+      say(r.report.verdict==='passed' ? '验证通过，已进 Needs you' : '验证失败，已打回 Building 并沉淀规则');
+    });
+  });
+}
+function escapeHtml(s){ return String(s??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+$('#split').onclick=()=>act(async()=>{
+  const goal=$('#goal').value.trim(); if(!goal) throw new Error('先输入目标');
+  const r=await api('/api/goals',{method:'POST',body:JSON.stringify({goal})});
+  say(`领队已拆活（${r.source==='ai'?'模型拆活':'本地规则降级'}）：${r.tickets.length} 张子工单`);
+});
+$('#refresh').onclick=()=>act(load);
+load().catch(e=>say(e.message,true));
+</script>
+</body>
+</html>

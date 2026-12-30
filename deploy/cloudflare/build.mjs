@@ -33,6 +33,8 @@ const parts = [
   'src/services/nightService.js',
   'src/services/profileService.js',
   'src/services/sandboxService.js',
+  'src/domain/capabilityRegistry.js',
+  'src/services/agentService.js',
   'src/services/overviewService.js',
 ].map(strip);
 
@@ -59,6 +61,7 @@ function emptyDb() {
       avatarType: 'text', avatarValue: '', avatarColor: '#b45309',
     },
     budget: { spentTokens: 0, entries: [] },
+    agents: null,
   };
 }
 function newId(prefix) {
@@ -86,8 +89,9 @@ function buildServices(db, env) {
   const night = new NightService({ store, tickets, verification });
   const profile = new ProfileService(store);
   const sandbox = new SandboxService(new LocalSimulatedSandboxAdapter(store));
-  const overview = new OverviewService({ store, feedback, patrol, proof, night, budget });
-  return { tickets, leader, verification, memory, budget, ai, feedback, patrol, proof, night, profile, sandbox, overview };
+  const agents = new AgentService(store);
+  const overview = new OverviewService({ store, feedback, patrol, proof, night, budget, agents });
+  return { tickets, leader, verification, memory, budget, ai, feedback, patrol, proof, night, profile, sandbox, overview, agents };
 }
 
 const json = (data, status = 200) =>
@@ -124,7 +128,7 @@ export default {
 
     const db = await loadDb(env);
     const svc = buildServices(db, env);
-    const { tickets, leader, verification, memory, budget, ai, feedback, patrol, proof, night, profile, sandbox, overview } = svc;
+    const { tickets, leader, verification, memory, budget, ai, feedback, patrol, proof, night, profile, sandbox, overview, agents } = svc;
     let body = {};
     if (method === 'POST' || method === 'PUT' || method === 'PATCH') {
       const text = await request.text();
@@ -132,7 +136,7 @@ export default {
       if (text) { try { body = JSON.parse(text); } catch { return json({ error: '请求体不是合法 JSON', code: 'BAD_JSON' }, 400); } }
     }
     try {
-      let res = null;
+      let res = null; let m;
       if (method === 'GET' && p === '/api/health') res = json({ ok: true, version: '0.2.0', aiConfigured: ai.configured, runtime: 'cloudflare-workers' });
       else if (method === 'GET' && p === '/api/overview') res = json(overview.overview());
       else if (method === 'GET' && p === '/api/board') {
@@ -168,12 +172,19 @@ export default {
       else if (method === 'POST' && p === '/api/profile') res = json({ profile: profile.update(body) });
       else if (method === 'GET' && p === '/api/sandbox/sessions') res = json(sandbox.listSessions());
       else if (method === 'GET' && p === '/api/budget') res = json(budget.summary());
+      else if (method === 'GET' && p === '/api/agents') res = json({ agents: agents.list(), registry: agents.registry() });
+      else if (method === 'GET' && (m = p.match(/^\\/api\\/agents\\/([^/]+)\\/runtime-plan$/))) { const a = agents.get(decodeURIComponent(m[1])); res = json({ agentId: a.id, runtimePlan: a.runtimePlan }); }
+      else if (method === 'POST' && p === '/api/agents') res = json({ agent: agents.create(body) }, 201);
+      else if (method === 'POST' && p === '/api/agents/reset') res = json({ agents: agents.reset() });
       else {
-        let m;
         if (method === 'POST' && (m = p.match(/^\\/api\\/feedback\\/([^/]+)\\/convert$/)))
           res = json(feedback.convert(decodeURIComponent(m[1])));
         else if (method === 'POST' && (m = p.match(/^\\/api\\/memory-rules\\/([^/]+)\\/toggle$/)))
           res = json({ rule: patrol.setRuleEnabled(decodeURIComponent(m[1]), body.enabled) });
+        else if (method === 'POST' && (m = p.match(/^\\/api\\/agents\\/([^/]+)$/)))
+          res = json({ agent: agents.update(decodeURIComponent(m[1]), body) });
+        else if (method === 'DELETE' && (m = p.match(/^\\/api\\/agents\\/([^/]+)$/)))
+          res = json({ removed: agents.remove(decodeURIComponent(m[1])) });
         else if (method === 'DELETE' && (m = p.match(/^\\/api\\/night\\/queue\\/([^/]+)$/)))
           res = json({ removed: night.dequeue(decodeURIComponent(m[1])) });
         else if ((m = p.match(/^\\/api\\/tickets\\/([^/]+)(\\/(transition|verify|verifications))?$/))) {
